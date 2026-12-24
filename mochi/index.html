@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>餅つき もち米・食材＆予算 計算シミュレーター | くらしの行事計算帳</title>
   <meta name="description" content="餅つきの大人・子ども・幼児の人数から、必要なもち米（kg・升・合・袋数）、あんこ・きなこ等のトッピング、お雑煮・豚汁、備品と予算を一発計算。買い出しから前日浸水・当日までの時系列段取りチェックリスト付き。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@
       color: var(--text-main);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 84px;
+      padding-bottom: 124px;
     }
 
     @media (min-width: 900px) {
@@ -70,7 +70,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(244, 246, 243, 0.9);
+      background: rgba(244, 246, 243, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(220, 226, 220, 0.8);
@@ -80,42 +80,50 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 66px;
-      gap: 16px;
+      height: 62px;
+      gap: 12px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--font-serif);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 9px;
       background: var(--sage);
       color: #fff;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.86rem;
+      gap: 18px;
+      font-size: 0.85rem;
       color: var(--text-sub);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .header-nav a:hover { color: var(--sage); }
 
     @media (max-width: 680px) {
+      .header-inner { height: 56px; gap: 8px; }
+      .brand { font-size: 0.94rem; gap: 7px; }
+      .brand-icon { width: 26px; height: 26px; border-radius: 7px; }
+      .header-nav { gap: 12px; font-size: 0.78rem; }
       .header-nav .hide-sm { display: none; }
     }
 
@@ -168,7 +176,7 @@
       max-width: 680px;
     }
 
-    /* Main 2-Column Workspace (Left 33% Input / Right 67% Shopping List) */
+    /* Main 2-Column Workspace */
     .workspace {
       display: grid;
       grid-template-columns: 1fr;
@@ -183,7 +191,7 @@
       }
       .input-panel {
         position: sticky;
-        top: 84px;
+        top: 80px;
       }
     }
 
@@ -211,13 +219,8 @@
 
     .panel-title svg { color: var(--sage); }
 
-    .field-group {
-      margin-bottom: 22px;
-    }
-
-    .field-group:last-child {
-      margin-bottom: 0;
-    }
+    .field-group { margin-bottom: 22px; }
+    .field-group:last-child { margin-bottom: 0; }
 
     .field-label {
       display: flex;
@@ -279,11 +282,7 @@
       transition: all 0.15s ease;
     }
 
-    .step-btn:hover {
-      border-color: var(--sage);
-      color: var(--sage);
-    }
-
+    .step-btn:hover { border-color: var(--sage); color: var(--sage); }
     .step-btn:active { transform: scale(0.95); }
 
     .step-input {
@@ -366,9 +365,7 @@
       background: var(--border);
     }
 
-    .chip-btn.active .chip-dot {
-      background: var(--sage);
-    }
+    .chip-btn.active .chip-dot { background: var(--sage); }
 
     /* Unit Price Accordion */
     .price-details {
@@ -414,7 +411,7 @@
       color: var(--text-main);
     }
 
-    /* Main Shopping List Hero Panel (Right Column) */
+    /* Main Shopping List Hero Panel */
     .shopping-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -484,6 +481,7 @@
       font-weight: 700;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
       transition: background 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
     }
 
     .btn-action-main:hover {
@@ -505,15 +503,25 @@
       transition: background 0.18s ease;
     }
 
-    .btn-action-ghost:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
+    .btn-action-ghost:hover { background: rgba(255, 255, 255, 0.24); }
 
     /* Summary Metrics Strip */
     .metrics-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metrics-strip .metric-box:last-child {
+      grid-column: 1 / -1;
+    }
+    @media (min-width: 640px) {
+      .metrics-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .metrics-strip .metric-box:last-child {
+        grid-column: auto;
+      }
     }
 
     .metric-box {
@@ -551,7 +559,7 @@
       margin-top: 2px;
     }
 
-    /* Progress Bar inside Shopping Panel */
+    /* Progress Bar */
     .progress-bar-wrap {
       padding: 14px 28px;
       background: #F9FAF8;
@@ -598,9 +606,7 @@
     .reset-checks:hover { color: var(--terracotta); }
 
     /* Shopping Categories */
-    .shopping-body {
-      padding: 24px 28px 28px;
-    }
+    .shopping-body { padding: 24px 28px 28px; }
 
     @media (max-width: 600px) {
       .shopping-header, .progress-bar-wrap, .shopping-body {
@@ -609,10 +615,7 @@
       }
     }
 
-    .shop-category {
-      margin-bottom: 26px;
-    }
-
+    .shop-category { margin-bottom: 26px; }
     .shop-category:last-child { margin-bottom: 0; }
 
     .cat-header {
@@ -661,10 +664,7 @@
       cursor: pointer;
     }
 
-    .shop-item:hover {
-      border-color: #C7D3C9;
-      background: #FFFFFF;
-    }
+    .shop-item:hover { border-color: #C7D3C9; background: #FFFFFF; }
 
     .shop-item.checked {
       background: #F4F6F3;
@@ -717,7 +717,7 @@
     .item-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
       text-align: right;
     }
@@ -751,17 +751,44 @@
       font-weight: 600;
     }
 
+    /* Updated Price Box with Budget Label & Unit Price */
+    .item-price-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 90px;
+      line-height: 1.25;
+    }
+
+    .price-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 1px;
+    }
+
     .item-price {
       font-family: var(--font-num);
-      font-size: 0.82rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .unit-price {
+      font-size: 0.69rem;
       color: var(--text-sub);
-      min-width: 68px;
+      margin-top: 2px;
+      white-space: nowrap;
+      background: var(--bg-base);
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
     @media (max-width: 540px) {
       .shop-item {
         flex-wrap: wrap;
-        padding: 12px;
+        padding: 12px 13px;
       }
       .item-right {
         width: 100%;
@@ -822,11 +849,7 @@
       margin-bottom: 24px;
     }
 
-    .tl-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .tl-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tl-tab {
       padding: 7px 14px;
@@ -838,10 +861,7 @@
       transition: all 0.18s ease;
     }
 
-    .tl-tab.active {
-      background: var(--sage);
-      color: #fff;
-    }
+    .tl-tab.active { background: var(--sage); color: #fff; }
 
     .btn-outline-sm {
       display: inline-flex;
@@ -856,10 +876,7 @@
       transition: all 0.18s ease;
     }
 
-    .btn-outline-sm:hover {
-      background: var(--sage);
-      color: #fff;
-    }
+    .btn-outline-sm:hover { background: var(--sage); color: #fff; }
 
     .timeline {
       position: relative;
@@ -948,10 +965,7 @@
       flex-shrink: 0;
     }
 
-    .tl-task.done span {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
+    .tl-task.done span { text-decoration: line-through; color: var(--text-muted); }
 
     .tl-dynamic {
       display: inline-block;
@@ -975,11 +989,7 @@
       color: #5C432D;
     }
 
-    .tl-caution svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-      color: var(--terracotta);
-    }
+    .tl-caution svg { flex-shrink: 0; margin-top: 2px; color: var(--terracotta); }
 
     /* Reference Table & SEO Text */
     .guide-grid {
@@ -995,16 +1005,8 @@
       padding: 16px 18px;
     }
 
-    .guide-box h4 {
-      font-size: 0.9rem;
-      color: var(--sage-dark);
-      margin-bottom: 6px;
-    }
-
-    .guide-box p {
-      font-size: 0.84rem;
-      color: var(--text-sub);
-    }
+    .guide-box h4 { font-size: 0.9rem; color: var(--sage-dark); margin-bottom: 6px; }
+    .guide-box p { font-size: 0.84rem; color: var(--text-sub); }
 
     .table-wrap {
       overflow-x: auto;
@@ -1032,19 +1034,11 @@
       white-space: nowrap;
     }
 
-    td.num {
-      font-family: var(--font-num);
-      font-weight: 600;
-    }
-
+    td.num { font-family: var(--font-num); font-weight: 600; }
     tr:last-child td { border-bottom: none; }
 
     /* FAQ */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
 
     .faq-item {
       border: 1px solid var(--border);
@@ -1066,20 +1060,10 @@
       background: #FAFBF9;
     }
 
-    .faq-q svg {
-      flex-shrink: 0;
-      color: var(--sage);
-      transition: transform 0.2s ease;
-    }
-
+    .faq-q svg { flex-shrink: 0; color: var(--sage); transition: transform 0.2s ease; }
     .faq-item.open .faq-q svg { transform: rotate(180deg); }
 
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.25s ease;
-    }
-
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
     .faq-a-inner {
       padding: 14px 18px 18px;
       font-size: 0.88rem;
@@ -1135,11 +1119,7 @@
       margin-bottom: 24px;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 
     .footer-links a, .footer-links button {
       font-size: 0.84rem;
@@ -1158,21 +1138,23 @@
       color: var(--text-muted);
     }
 
-    /* Mobile Sticky Bar */
+    /* Mobile Sticky Bar (Safe-area & small-screen friendly) */
     .mobile-sticky {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 14px max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
     }
 
@@ -1180,17 +1162,57 @@
       .mobile-sticky { display: none; }
     }
 
-    .sticky-nums strong {
-      font-family: var(--font-num);
-      font-size: 1.08rem;
-      color: var(--terracotta-dark);
-      display: block;
-      line-height: 1.2;
+    .sticky-nums {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
     }
 
-    .sticky-nums span {
-      font-size: 0.74rem;
+    .sticky-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .sticky-price-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 5px;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .sticky-price-line strong {
+      font-family: var(--font-num);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+    }
+
+    .sticky-per {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .sticky-sub {
+      font-size: 0.7rem;
       color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mobile-sticky .btn-action-main {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
     }
 
     /* Modal & Toast */
@@ -1239,7 +1261,7 @@
 
     .toast {
       position: fixed;
-      bottom: 84px;
+      bottom: 94px;
       left: 50%;
       transform: translateX(-50%) translateY(18px);
       background: #2C302E;
@@ -1282,10 +1304,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .metric-box {
-        border: 1px solid #bbb;
-        background: #fff;
-      }
+      .metric-box { border: 1px solid #bbb; background: #fff; }
       .qty-badge, .qty-badge.is-primary {
         background: #eee !important;
         color: #111 !important;
@@ -1302,7 +1321,7 @@
     <div class="container header-inner">
       <a href="../" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22v-9"/>
             <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
             <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
@@ -1314,7 +1333,7 @@
         <a href="#timeline">時系列段取り</a>
         <a href="#guide" class="hide-sm">早見表・基準</a>
         <a href="#faq" class="hide-sm">FAQ</a>
-        <a href="../">トップへ戻る</a>
+        <a href="../">トップへ</a>
       </nav>
     </div>
   </header>
@@ -1503,7 +1522,7 @@
             <div class="metric-box">
               <div class="metric-label">必要なもち米</div>
               <div class="metric-val" id="metricMochiKg">4.6<small>kg</small></div>
-              <div class="metric-sub" id="metricMochiUnit">約 3.1升（30.8合）</div>
+              <div class="metric-sub" id="metricMochiUnit">約 3.1升（31合）</div>
             </div>
             <div class="metric-box">
               <div class="metric-label">蒸し・つきの回数目安</div>
@@ -1512,8 +1531,8 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">合計予算の目安</div>
-              <div class="metric-val" id="metricTotalCost">¥8,950</div>
-              <div class="metric-sub" id="metricPerPerson">1人あたり 約298円</div>
+              <div class="metric-val" id="metricTotalCost">¥8,130</div>
+              <div class="metric-sub" id="metricPerPerson">1人あたり 約271円</div>
             </div>
           </div>
         </div>
@@ -1530,7 +1549,11 @@
         </div>
 
         <div class="shopping-body" id="shoppingBody">
-          <!-- JS renders categories here -->
+          <div style="text-align:center; padding:24px 14px; background:#FAFBF9; border:1px dashed #C7D3C9; border-radius:12px; color:#5B6460; font-size:0.84rem; line-height:1.7;">
+            <strong style="display:block; color:#385347; margin-bottom:4px;">買い物リストを表示しています…</strong>
+            iPhoneの「ファイル」アプリの簡易プレビュー画面では計算プログラムが動かないためリストが表示されません。<br>
+            GitHubへアップロード後、Safari等のブラウザから開いてご確認ください。
+          </div>
         </div>
       </section>
     </div>
@@ -1823,10 +1846,14 @@
   </footer>
 
   <!-- Mobile Sticky Summary Bar -->
-  <div class="mobile-sticky" aria-label="計算サマリー">
+  <div class="mobile-sticky" aria-label="合計予算サマリー">
     <div class="sticky-nums">
-      <strong id="stickyCost">¥8,950</strong>
-      <span id="stickyMochi">もち米 4.6kg（3.1升）</span>
+      <span class="sticky-label">合計予算の目安</span>
+      <div class="sticky-price-line">
+        <strong id="stickyCost">¥8,130</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1人 約271円）</span>
+      </div>
+      <span class="sticky-sub" id="stickyMochi">もち米 4.6kg（約3.1升）</span>
     </div>
     <button type="button" class="btn-action-main" id="stickyCopyBtn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1893,16 +1920,15 @@
       const batches = totalGo > 0 ? Math.max(1, Math.ceil(mochiSho / 1.75)) : 0;
       const waterL = Math.max(2, Math.ceil(mochiKg * 2));
 
-      // Weight factor for toppings based on effective adult-equivalents
       const equivAdults = totalGo / 1.2;
       const topCount = Math.max(1, state.toppings.size);
-      // Share per topping (with slight overlap cushion)
       const shareFactor = (equivAdults / topCount) * (topCount > 1 ? 1.25 : 1.0);
 
       const categories = [];
 
-      // 1. もち米
-      const mochiCost = mochiKg * state.priceMochiKg;
+      // 1. もち米 (1.4kg袋の購入個数ベースで計算し、単価×袋数と一致させる)
+      const mochiBagUnitPrice = Math.round(1.4 * state.priceMochiKg);
+      const mochiCost = bags14 * mochiBagUnitPrice;
       const mochiItems = [];
       if (totalPeople > 0) {
         mochiItems.push({
@@ -1912,6 +1938,7 @@
           qtyNum: bags14,
           qtyUnit: '袋 (1.4kg)',
           price: mochiCost,
+          unitPriceText: bags14 > 1 ? `1袋 約${fmtYen(mochiBagUnitPrice)}` : '',
           primary: true
         });
       }
@@ -1923,27 +1950,32 @@
         if (state.toppings.has('anko')) {
           const g = Math.max(300, Math.ceil((shareFactor * 85) / 100) * 100);
           const packs = Math.ceil(g / 500);
+          const unit = 420;
           topItems.push({
             id: 'top_anko',
             name: 'あんこ（つぶあん／こしあん）',
             detail: `目安 約${g.toLocaleString()}g（500g袋換算）`,
             qtyNum: packs,
             qtyUnit: '袋 (500g)',
-            price: packs * 420
+            price: packs * unit,
+            unitPriceText: packs > 1 ? `1袋 約${fmtYen(unit)}` : ''
           });
         }
         if (state.toppings.has('kinako')) {
           const g = Math.max(100, Math.ceil((shareFactor * 22) / 50) * 50);
           const packs = Math.ceil(g / 100);
+          const kinakoUnit = 140;
           const sugarG = g;
           const sugarBags = Math.ceil(sugarG / 1000);
+          const sugarUnit = 250;
           topItems.push({
             id: 'top_kinako',
             name: 'きなこ',
             detail: `目安 約${g}g（100g袋換算）`,
             qtyNum: packs,
             qtyUnit: '袋 (100g)',
-            price: packs * 140
+            price: packs * kinakoUnit,
+            unitPriceText: packs > 1 ? `1袋 約${fmtYen(kinakoUnit)}` : ''
           });
           topItems.push({
             id: 'top_sugar',
@@ -1951,71 +1983,86 @@
             detail: `きなこと同量 約${sugarG}g（塩ひとつまみ追加）`,
             qtyNum: sugarBags,
             qtyUnit: '袋 (1kg)',
-            price: sugarBags * 250
+            price: sugarBags * sugarUnit,
+            unitPriceText: sugarBags > 1 ? `1袋 約${fmtYen(sugarUnit)}` : ''
           });
         }
         if (state.toppings.has('oroshi')) {
           const daikon = Math.max(1, Math.ceil(shareFactor / 10));
+          const daikonUnit = 220;
+          const ponzuCount = Math.max(1, Math.ceil(totalPeople / 45));
+          const ponzuUnit = 320;
           topItems.push({
             id: 'top_daikon',
             name: '大根（からみ餅・おろし用）',
             detail: '1本で約10人分目安（おろし金を用意）',
             qtyNum: daikon,
             qtyUnit: '本',
-            price: daikon * 220
+            price: daikon * daikonUnit,
+            unitPriceText: daikon > 1 ? `1本 約${fmtYen(daikonUnit)}` : ''
           });
           topItems.push({
             id: 'top_ponzu',
             name: 'ポン酢 または 醤油',
             detail: 'おろし餅・味付け用',
-            qtyNum: Math.max(1, Math.ceil(totalPeople / 45)),
+            qtyNum: ponzuCount,
             qtyUnit: '本 (500ml)',
-            price: Math.max(1, Math.ceil(totalPeople / 45)) * 320
+            price: ponzuCount * ponzuUnit,
+            unitPriceText: ponzuCount > 1 ? `1本 約${fmtYen(ponzuUnit)}` : ''
           });
         }
         if (state.toppings.has('isobe')) {
           const sheets = Math.max(10, Math.ceil(shareFactor * 1.5));
           const packs = Math.ceil(sheets / 10);
+          const noriUnit = 380;
           topItems.push({
             id: 'top_nori',
             name: '焼き海苔（全形10枚入）',
             detail: `目安 約${sheets}枚（1枚を4〜6等分にカット）`,
             qtyNum: packs,
             qtyUnit: '袋 (10枚)',
-            price: packs * 380
+            price: packs * noriUnit,
+            unitPriceText: packs > 1 ? `1袋 約${fmtYen(noriUnit)}` : ''
           });
           if (!state.toppings.has('oroshi')) {
+            const shoyuCount = Math.max(1, Math.ceil(totalPeople / 50));
+            const shoyuUnit = 280;
             topItems.push({
               id: 'top_shoyu',
               name: '醤油（磯辺焼き用）',
               detail: 'つけだれ用（小皿に少量ずつ）',
-              qtyNum: Math.max(1, Math.ceil(totalPeople / 50)),
+              qtyNum: shoyuCount,
               qtyUnit: '本 (500ml)',
-              price: Math.max(1, Math.ceil(totalPeople / 50)) * 280
+              price: shoyuCount * shoyuUnit,
+              unitPriceText: shoyuCount > 1 ? `1本 約${fmtYen(shoyuUnit)}` : ''
             });
           }
         }
         if (state.toppings.has('natto')) {
           const packs3 = Math.max(1, Math.ceil((shareFactor * 0.6) / 3));
+          const nattoUnit = 120;
           topItems.push({
             id: 'top_natto',
             name: '納豆（3パック組）',
             detail: 'ひきわり・小粒が絡みやすくおすすめ',
             qtyNum: packs3,
             qtyUnit: '組 (3P)',
-            price: packs3 * 120
+            price: packs3 * nattoUnit,
+            unitPriceText: packs3 > 1 ? `1組 約${fmtYen(nattoUnit)}` : ''
           });
         }
         if (state.toppings.has('zunda')) {
           const g = Math.max(300, Math.ceil((shareFactor * 80) / 100) * 100);
           const packs = Math.ceil(g / 400);
+          const zundaUnit = 550;
           topItems.push({
             id: 'top_zunda',
             name: 'ずんだ餡（または冷凍枝豆）',
             detail: `目安 約${g.toLocaleString()}g`,
             qtyNum: packs,
             qtyUnit: 'パック (400g)',
-            price: packs * 550
+            price: packs * zundaUnit,
+            unitPriceText: packs > 1 ? `1パック 約${fmtYen(zundaUnit)}` : ''
           });
         }
       }
@@ -2032,11 +2079,31 @@
           const komatsuna = Math.max(1, Math.ceil(totalPeople / 8));
           const kamaboko = Math.max(1, Math.ceil(totalPeople / 10));
           const dashi = Math.max(1, Math.ceil(totalPeople / 25));
+          const pChicken = Math.round(soupCostTotal * 0.42);
+          const pKomatsuna = Math.round(soupCostTotal * 0.18);
+          const pKamaboko = Math.round(soupCostTotal * 0.25);
+          const pDashi = Math.round(soupCostTotal * 0.15);
           soupItems.push(
-            { id: 'soup_chicken', name: '鶏もも肉（お雑煮用）', detail: '1人あたり約35g目安', qtyNum: chickenG, qtyUnit: 'g', price: Math.round(soupCostTotal * 0.42) },
-            { id: 'soup_komatsuna', name: '小松菜 または ほうれん草', detail: '彩り用・下茹でして使用', qtyNum: komatsuna, qtyUnit: '束', price: Math.round(soupCostTotal * 0.18) },
-            { id: 'soup_kamaboko', name: 'かまぼこ・にんじん・三つ葉', detail: '飾り切り用セット', qtyNum: kamaboko, qtyUnit: 'セット', price: Math.round(soupCostTotal * 0.25) },
-            { id: 'soup_dashi', name: '白だし・顆粒だし', detail: `汁の目安 約${round1(totalPeople * 0.2)}L分`, qtyNum: dashi, qtyUnit: '本/箱', price: Math.round(soupCostTotal * 0.15) }
+            {
+              id: 'soup_chicken', name: '鶏もも肉（お雑煮用）', detail: '1人あたり約35g目安',
+              qtyNum: chickenG, qtyUnit: 'g', price: pChicken,
+              unitPriceText: `100g 約${fmtYen((pChicken / chickenG) * 100)}`
+            },
+            {
+              id: 'soup_komatsuna', name: '小松菜 または ほうれん草', detail: '彩り用・下茹でして使用',
+              qtyNum: komatsuna, qtyUnit: '束', price: pKomatsuna,
+              unitPriceText: komatsuna > 1 ? `1束 約${fmtYen(pKomatsuna / komatsuna)}` : ''
+            },
+            {
+              id: 'soup_kamaboko', name: 'かまぼこ・にんじん・三つ葉', detail: '飾り切り用セット',
+              qtyNum: kamaboko, qtyUnit: 'セット', price: pKamaboko,
+              unitPriceText: kamaboko > 1 ? `1セット 約${fmtYen(pKamaboko / kamaboko)}` : ''
+            },
+            {
+              id: 'soup_dashi', name: '白だし・顆粒だし', detail: `汁の目安 約${round1(totalPeople * 0.2)}L分`,
+              qtyNum: dashi, qtyUnit: '本/箱', price: pDashi,
+              unitPriceText: dashi > 1 ? `1個 約${fmtYen(pDashi / dashi)}` : ''
+            }
           );
           categories.push({ id: 'soup', title: '汁物（お雑煮）', items: soupItems });
         } else if (state.soup === 'tonjiru') {
@@ -2044,11 +2111,31 @@
           const rootVeg = Math.max(1, Math.ceil(totalPeople / 12));
           const konnyaku = Math.max(1, Math.ceil(totalPeople / 12));
           const misoPacks = Math.max(1, Math.ceil((totalPeople * 18) / 750));
+          const pPork = Math.round(soupCostTotal * 0.40);
+          const pRoot = Math.round(soupCostTotal * 0.28);
+          const pKonnyaku = Math.round(soupCostTotal * 0.16);
+          const pMiso = Math.round(soupCostTotal * 0.16);
           soupItems.push(
-            { id: 'soup_pork', name: '豚バラ薄切り肉（豚汁用）', detail: '1人あたり約45g目安', qtyNum: porkG, qtyUnit: 'g', price: Math.round(soupCostTotal * 0.40) },
-            { id: 'soup_roots', name: '根菜類（大根・人参・ごぼう・長ねぎ）', detail: `各${rootVeg}本目安`, qtyNum: rootVeg, qtyUnit: 'セット', price: Math.round(soupCostTotal * 0.28) },
-            { id: 'soup_konnyaku', name: 'こんにゃく・油揚げ・豆腐', detail: '具だくさん用', qtyNum: konnyaku, qtyUnit: 'セット', price: Math.round(soupCostTotal * 0.16) },
-            { id: 'soup_miso', name: '味噌（750gパック）＋ だし', detail: `汁の目安 約${round1(totalPeople * 0.22)}L分`, qtyNum: misoPacks, qtyUnit: 'パック', price: Math.round(soupCostTotal * 0.16) }
+            {
+              id: 'soup_pork', name: '豚バラ薄切り肉（豚汁用）', detail: '1人あたり約45g目安',
+              qtyNum: porkG, qtyUnit: 'g', price: pPork,
+              unitPriceText: `100g 約${fmtYen((pPork / porkG) * 100)}`
+            },
+            {
+              id: 'soup_roots', name: '根菜類（大根・人参・ごぼう・長ねぎ）', detail: `各${rootVeg}本目安`,
+              qtyNum: rootVeg, qtyUnit: 'セット', price: pRoot,
+              unitPriceText: rootVeg > 1 ? `1セット 約${fmtYen(pRoot / rootVeg)}` : ''
+            },
+            {
+              id: 'soup_konnyaku', name: 'こんにゃく・油揚げ・豆腐', detail: '具だくさん用',
+              qtyNum: konnyaku, qtyUnit: 'セット', price: pKonnyaku,
+              unitPriceText: konnyaku > 1 ? `1セット 約${fmtYen(pKonnyaku / konnyaku)}` : ''
+            },
+            {
+              id: 'soup_miso', name: '味噌（750gパック）＋ だし', detail: `汁の目安 約${round1(totalPeople * 0.22)}L分`,
+              qtyNum: misoPacks, qtyUnit: 'パック', price: pMiso,
+              unitPriceText: misoPacks > 1 ? `1パック 約${fmtYen(pMiso / misoPacks)}` : ''
+            }
           );
           categories.push({ id: 'soup', title: '汁物（豚汁）', items: soupItems });
         }
@@ -2064,19 +2151,32 @@
         const bowls = state.soup !== 'none' ? Math.ceil((totalPeople * 1.2) / 20) : 0;
 
         supplyItems.push(
-          { id: 'sup_katakuri', name: '片栗粉（もちとり粉）', detail: 'ちぎりトレー・のし台に敷く用', qtyNum: katakuri, qtyUnit: '袋 (250g)', price: katakuri * 160 },
-          { id: 'sup_plates', name: '使い捨て紙皿・フードパック', detail: '20枚入換算（予備含む）', qtyNum: plates, qtyUnit: 'パック', price: plates * 220 },
-          { id: 'sup_chopsticks', name: '割り箸（50膳入）', detail: '予備・スタッフ分含む', qtyNum: chopsticks, qtyUnit: '袋', price: chopsticks * 160 },
-          { id: 'sup_wrap', name: '食品用ラップ・持ち帰り袋', detail: '余り保存・衛生管理用', qtyNum: wrap, qtyUnit: '本', price: wrap * 280 }
+          {
+            id: 'sup_katakuri', name: '片栗粉（もちとり粉）', detail: 'ちぎりトレー・のし台に敷く用',
+            qtyNum: katakuri, qtyUnit: '袋 (250g)', price: katakuri * 160,
+            unitPriceText: katakuri > 1 ? `1袋 約${fmtYen(160)}` : ''
+          },
+          {
+            id: 'sup_plates', name: '使い捨て紙皿・フードパック', detail: '20枚入換算（予備含む）',
+            qtyNum: plates, qtyUnit: 'パック', price: plates * 220,
+            unitPriceText: plates > 1 ? `1パック 約${fmtYen(220)}` : ''
+          },
+          {
+            id: 'sup_chopsticks', name: '割り箸（50膳入）', detail: '予備・スタッフ分含む',
+            qtyNum: chopsticks, qtyUnit: '袋', price: chopsticks * 160,
+            unitPriceText: chopsticks > 1 ? `1袋 約${fmtYen(160)}` : ''
+          },
+          {
+            id: 'sup_wrap', name: '食品用ラップ・持ち帰り袋', detail: '余り保存・衛生管理用',
+            qtyNum: wrap, qtyUnit: '本', price: wrap * 280,
+            unitPriceText: wrap > 1 ? `1本 約${fmtYen(280)}` : ''
+          }
         );
         if (bowls > 0) {
           supplyItems.push({
-            id: 'sup_bowls',
-            name: '耐熱お椀（汁物用・20個入）',
-            detail: 'お雑煮・豚汁の配膳用',
-            qtyNum: bowls,
-            qtyUnit: 'パック',
-            price: bowls * 260
+            id: 'sup_bowls', name: '耐熱お椀（汁物用・20個入）', detail: 'お雑煮・豚汁の配膳用',
+            qtyNum: bowls, qtyUnit: 'パック', price: bowls * 260,
+            unitPriceText: bowls > 1 ? `1パック 約${fmtYen(260)}` : ''
           });
         }
       }
@@ -2091,7 +2191,6 @@
         allItemIds.push(it.id);
       }));
 
-      // Clean obsolete checked items
       state.checkedItems.forEach(id => {
         if (!allItemIds.includes(id)) state.checkedItems.delete(id);
       });
@@ -2116,6 +2215,7 @@
 
       // Sticky bar
       $('stickyCost').textContent = fmtYen(c.totalCost);
+      $('stickyPerPerson').textContent = `（1人 約${Math.round(c.perPerson).toLocaleString()}円）`;
       $('stickyMochi').textContent = `もち米 ${round1(c.mochiKg)}kg（約${round1(c.mochiSho)}升）`;
 
       // Dynamic Timeline Binds
@@ -2165,7 +2265,11 @@
                   </div>
                   <div class="item-right">
                     <span class="qty-badge ${it.primary ? 'is-primary' : ''}">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
-                    <span class="item-price">${fmtYen(it.price)}</span>
+                    <div class="item-price-box">
+                      <span class="price-label">予算目安</span>
+                      <span class="item-price">${fmtYen(it.price)}</span>
+                      ${it.unitPriceText ? `<span class="unit-price">${it.unitPriceText}</span>` : ''}
+                    </div>
                   </div>
                 </div>
               `;
@@ -2278,14 +2382,15 @@
         `【餅つき 買い物リスト】`,
         `参加：合計${c.totalPeople}名（大人${state.adults} / 子ども${state.kids} / 幼児${state.toddlers}）`,
         `もち米：${round1(c.mochiKg)}kg（約${round1(c.mochiSho)}升 / 蒸し目安${c.batches}臼）`,
-        `予算目安：${fmtYen(c.totalCost)}（1人 約${Math.round(c.perPerson).toLocaleString()}円）`,
+        `合計予算の目安：${fmtYen(c.totalCost)}（1人 約${Math.round(c.perPerson).toLocaleString()}円）`,
         ``
       ];
       c.categories.forEach(cat => {
         lines.push(`■ ${cat.title}`);
         cat.items.forEach(it => {
           const mark = state.checkedItems.has(it.id) ? '☑' : '☐';
-          lines.push(`${mark} ${it.name}：${it.qtyNum}${it.qtyUnit}（${fmtYen(it.price)}）`);
+          const unitInfo = it.unitPriceText ? ` / ${it.unitPriceText}` : '';
+          lines.push(`${mark} ${it.name}：${it.qtyNum}${it.qtyUnit}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
         });
         lines.push('');
       });
