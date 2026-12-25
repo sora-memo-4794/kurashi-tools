@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>BBQ・キャンプ 食材＆炭の目安 計算シミュレーター | くらしの行事計算帳</title>
-  <meta name="description" content="バーベキューの参加人数（まとめて入力／男女別入力・子ども・幼児）から、必要なお肉の量（牛・豚・鶏・ウインナー）、焼き野菜・焼きそば、飲み物、炭の箱数とコンロ台数、予算目安を一発計算。買い出しから火起こし・片付けまでの段取りチェックリスト付き。">
+  <meta name="description" content="バーベキューのメニュー（牛肉・豚肉・鶏肉・加工肉・焼き鳥・焼き野菜・焼きそば・海鮮等）と参加人数（まとめて入力／男女別入力）から、食材量・炭の箱数・コンロ台数・予算目安を一発計算。買い出しから片付けまでの段取りチェックリスト付き。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@
 
     @media (min-width: 960px) {
       .workspace {
-        grid-template-columns: minmax(310px, 340px) 1fr;
+        grid-template-columns: minmax(320px, 355px) 1fr;
         gap: 28px;
       }
       .input-panel {
@@ -248,10 +248,46 @@
       margin-bottom: 10px;
     }
 
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .field-label-main {
+      display: inline-flex;
+      align-items: center;
+    }
+
     .field-hint {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 400;
       color: var(--text-muted);
+    }
+
+    .menu-adjust-note {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+
+    .menu-adjust-note.is-warn {
+      background: var(--birch-light);
+      color: #6B4A2B;
     }
 
     /* Segmented Controls */
@@ -441,6 +477,17 @@
     }
 
     /* Option Chips */
+    .chip-sublabel {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 12px 0 7px;
+    }
+
+    .chip-sublabel:first-of-type {
+      margin-top: 0;
+    }
+
     .chip-grid {
       display: flex;
       flex-wrap: wrap;
@@ -578,7 +625,7 @@
     .metrics-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .metrics-strip .metric-box:last-child {
@@ -588,6 +635,7 @@
     @media (min-width: 640px) {
       .metrics-strip {
         grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
       }
       .metrics-strip .metric-box:last-child {
         grid-column: auto;
@@ -685,7 +733,8 @@
       background: var(--bg-base);
       border-radius: var(--radius-sm);
       padding: 24px 18px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      line-height: 1.7;
     }
 
     @media (max-width: 600px) {
@@ -792,7 +841,7 @@
       font-size: 0.77rem;
       color: var(--text-muted);
       margin-top: 2px;
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
     .item-right {
@@ -1248,7 +1297,7 @@
       margin-bottom: 24px;
     }
 
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 18px; }
 
     .footer-links a, .footer-links button {
       font-size: 0.84rem;
@@ -1273,16 +1322,17 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      padding: 10px 16px max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+      padding: 10px 14px max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
     }
 
@@ -1294,45 +1344,53 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      flex: 1;
     }
 
     .sticky-label {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--sage);
-      line-height: 1.2;
+      line-height: 1.25;
       letter-spacing: 0.02em;
     }
 
     .sticky-price-line {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
-      gap: 5px;
-      line-height: 1.2;
+      gap: 2px 5px;
+      line-height: 1.25;
       margin-top: 1px;
     }
 
     .sticky-price-line strong {
       font-family: var(--font-num);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--terracotta-dark);
     }
 
     .sticky-per {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-sub);
       white-space: nowrap;
     }
 
     .sticky-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       line-height: 1.3;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .mobile-sticky .btn-action-main {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
     }
 
     /* Modal & Toast */
@@ -1472,29 +1530,62 @@
       <div>
         <span class="page-eyebrow">春〜秋の行事シミュレーター</span>
         <h1><span class="ib">BBQ・キャンプ</span> <span class="ib">食材＆炭の目安</span> <span class="ib">計算ツール</span></h1>
-        <p>大人・子ども・幼児の人数を入れるだけで、必要なお肉（牛・豚・鶏・ウインナー）や野菜・焼きそば、飲み物、炭の箱数と予算目安をまとめて算出します。</p>
+        <p>用意するメニュー（お肉の種類・焼き鳥・海鮮・焼きそば等）と参加人数を選ぶだけで、食べきれるちょうどいい食材量と炭・コンロ・予算目安を自動算出します。</p>
       </div>
     </div>
 
     <!-- Workspace -->
     <div class="workspace">
-      <!-- Left: Input Panel -->
+      <!-- Left: Input Panel (Step 1: Menu -> Step 2: People -> Step 3: Options) -->
       <aside class="panel-card input-panel" aria-label="条件の入力">
         <div class="panel-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6"/>
+            <path d="M9 16h6"/>
           </svg>
-          参加人数と条件を設定
+          メニューと人数を設定
         </div>
 
-        <!-- People -->
+        <!-- Step 1: Menu Selection FIRST -->
         <div class="field-group">
           <div class="field-label">
-            <span>参加人数</span>
-            <span class="field-hint">お肉の目安量から算出</span>
+            <span class="field-label-main"><span class="step-badge">1</span>用意するメニュー・備品</span>
+            <span class="field-hint">複数選択可</span>
+          </div>
+
+          <div class="chip-sublabel">お肉・焼き物（選んだ種類だけで自動配分）</div>
+          <div class="chip-grid" id="meatTypeGroup">
+            <button type="button" class="chip-btn active" data-key="beef"><span class="chip-dot"></span>牛肉</button>
+            <button type="button" class="chip-btn active" data-key="pork"><span class="chip-dot"></span>豚肉</button>
+            <button type="button" class="chip-btn active" data-key="chicken"><span class="chip-dot"></span>鶏肉</button>
+            <button type="button" class="chip-btn active" data-key="processed"><span class="chip-dot"></span>加工肉</button>
+            <button type="button" class="chip-btn" data-key="yakitori"><span class="chip-dot"></span>焼き鳥（串）</button>
+          </div>
+
+          <div class="chip-sublabel">サイドメニュー・飲み物・備品</div>
+          <div class="chip-grid" id="optionGroup">
+            <button type="button" class="chip-btn active" data-key="veggies"><span class="chip-dot"></span>焼き野菜</button>
+            <button type="button" class="chip-btn active" data-key="yakisoba"><span class="chip-dot"></span>焼きそば</button>
+            <button type="button" class="chip-btn" data-key="onigiri"><span class="chip-dot"></span>おにぎり</button>
+            <button type="button" class="chip-btn" data-key="seafood"><span class="chip-dot"></span>海鮮</button>
+            <button type="button" class="chip-btn" data-key="foil"><span class="chip-dot"></span>ホイル焼き</button>
+            <button type="button" class="chip-btn" data-key="marshmallow"><span class="chip-dot"></span>マシュマロ</button>
+            <button type="button" class="chip-btn" data-key="alcohol"><span class="chip-dot"></span>お酒（大人分）</button>
+            <button type="button" class="chip-btn active" data-key="supplies"><span class="chip-dot"></span>炭・消耗品を含める</button>
+          </div>
+
+          <div class="menu-adjust-note" id="menuAdjustNote">
+            焼きそばありのため、1人あたりのお肉目安をちょうどよく自動調整しています。
+          </div>
+        </div>
+
+        <!-- Step 2: People -->
+        <div class="field-group">
+          <div class="field-label">
+            <span class="field-label-main"><span class="step-badge">2</span>参加人数</span>
+            <span class="field-hint">メニュー連動で目安自動調整</span>
           </div>
 
           <div class="seg-group cols-2" id="peopleModeGroup" role="tablist" aria-label="大人の入力方法">
@@ -1506,7 +1597,7 @@
           <div class="stepper-row" id="rowAdults">
             <div class="stepper-info">
               <strong>大人</strong>
-              <span>中学生以上（目安 250g）</span>
+              <span id="hintAdults">中学生以上（目安 250g）</span>
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="adults" data-delta="-1" aria-label="大人を減らす">−</button>
@@ -1519,7 +1610,7 @@
           <div class="stepper-row hidden" id="rowMen">
             <div class="stepper-info">
               <strong>大人（男性）</strong>
-              <span>中学生以上（目安 300g）</span>
+              <span id="hintMen">中学生以上（目安 300g）</span>
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="men" data-delta="-1" aria-label="男性を減らす">−</button>
@@ -1531,7 +1622,7 @@
           <div class="stepper-row hidden" id="rowWomen">
             <div class="stepper-info">
               <strong>大人（女性）</strong>
-              <span>中学生以上（目安 200g）</span>
+              <span id="hintWomen">中学生以上（目安 210g）</span>
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="women" data-delta="-1" aria-label="女性を減らす">−</button>
@@ -1544,7 +1635,7 @@
           <div class="stepper-row">
             <div class="stepper-info">
               <strong>子ども</strong>
-              <span>小学生（目安 150g）</span>
+              <span id="hintKids">小学生（目安 150g）</span>
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="kids" data-delta="-1" aria-label="子どもを減らす">−</button>
@@ -1556,7 +1647,7 @@
           <div class="stepper-row">
             <div class="stepper-info">
               <strong>幼児</strong>
-              <span>未就学児（目安 80g）</span>
+              <span id="hintToddlers">未就学児（目安 80g）</span>
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="toddlers" data-delta="-1" aria-label="幼児を減らす">−</button>
@@ -1566,10 +1657,10 @@
           </div>
         </div>
 
-        <!-- Appetite -->
+        <!-- Step 3: Appetite -->
         <div class="field-group">
           <div class="field-label">
-            <span>食べる量の目安</span>
+            <span class="field-label-main"><span class="step-badge">3</span>食べる量の目安</span>
           </div>
           <div class="seg-group" id="appetiteGroup">
             <button type="button" class="seg-btn" data-val="0.85">控えめ</button>
@@ -1609,7 +1700,7 @@
                 <input type="number" inputmode="numeric" id="priceMeat100g" value="260" step="10" min="0">
                 <span>円 / 100g</span>
               </div>
-              <p class="price-note">変更すると牛・豚・鶏・ウインナーの単価が連動して調整されます。</p>
+              <p class="price-note">変更すると選択中のお肉・加工肉・焼き鳥の単価が連動して調整されます。</p>
             </div>
           </details>
         </div>
@@ -1624,23 +1715,6 @@
             <button type="button" class="seg-btn" data-val="short">〜2時間</button>
             <button type="button" class="seg-btn active" data-val="standard">3〜4時間</button>
             <button type="button" class="seg-btn" data-val="long">5時間〜</button>
-          </div>
-        </div>
-
-        <!-- Additional Menu & Supplies -->
-        <div class="field-group">
-          <div class="field-label">
-            <span>追加メニュー・備品</span>
-            <span class="field-hint">複数選択可</span>
-          </div>
-          <div class="chip-grid" id="optionGroup">
-            <button type="button" class="chip-btn active" data-key="veggies"><span class="chip-dot"></span>焼き野菜</button>
-            <button type="button" class="chip-btn active" data-key="yakisoba"><span class="chip-dot"></span>焼きそば</button>
-            <button type="button" class="chip-btn" data-key="onigiri"><span class="chip-dot"></span>おにぎり</button>
-            <button type="button" class="chip-btn" data-key="seafood"><span class="chip-dot"></span>海鮮</button>
-            <button type="button" class="chip-btn" data-key="marshmallow"><span class="chip-dot"></span>マシュマロ</button>
-            <button type="button" class="chip-btn" data-key="alcohol"><span class="chip-dot"></span>お酒（大人分）</button>
-            <button type="button" class="chip-btn active" data-key="supplies"><span class="chip-dot"></span>炭・消耗品を含める</button>
           </div>
         </div>
       </aside>
@@ -1683,9 +1757,9 @@
 
           <div class="metrics-strip">
             <div class="metric-box">
-              <div class="metric-label">お肉の購入合計</div>
-              <div class="metric-val" id="metricMeatKg">4.5<small>kg</small></div>
-              <div class="metric-sub" id="metricMeatSub">必要目安 4.1kg（100g単位計算）</div>
+              <div class="metric-label">お肉・焼き物の合計</div>
+              <div class="metric-val" id="metricMeatKg">4.4<small>kg</small></div>
+              <div class="metric-sub" id="metricMeatSub">必要目安 4.1kg（市販単位計算）</div>
             </div>
             <div class="metric-box">
               <div class="metric-label" id="metricGrillLabel">炭・コンロ目安</div>
@@ -1694,8 +1768,8 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">合計予算の目安</div>
-              <div class="metric-val" id="metricTotalCost">¥22,770</div>
-              <div class="metric-sub" id="metricPerPerson">1人あたり 約1,139円</div>
+              <div class="metric-val" id="metricTotalCost">¥22,550</div>
+              <div class="metric-sub" id="metricPerPerson">1人あたり 約1,128円</div>
             </div>
           </div>
         </div>
@@ -1713,7 +1787,9 @@
 
         <div class="shopping-body" id="shoppingBody">
           <div class="fallback-note">
-            買い物リストを表示するには、SafariやChromeなどのブラウザから開いてご確認ください。
+            <strong style="display:block; color:#385347; margin-bottom:4px;">買い物リストを表示しています…</strong>
+            iPhoneの「ファイル」アプリの簡易プレビュー画面では計算プログラムが動かないためリストが表示されません。<br>
+            SafariやChromeなどのブラウザから開いてご確認ください。
           </div>
         </div>
       </section>
@@ -1786,7 +1862,7 @@
           </div>
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>焼き野菜（キャベツ・玉ねぎ・ピーマン等）は食べやすい大きさに切り、保存袋に分けておく</span></label>
-            <label class="tl-task"><input type="checkbox"><span>お肉・海鮮はトレーのままか密閉袋に入れ、冷蔵庫のチルド室でしっかり冷やしておく</span></label>
+            <label class="tl-task"><input type="checkbox"><span>お肉・焼き鳥・海鮮はトレーのままか密閉袋に入れ、冷蔵庫のチルド室でしっかり冷やしておく</span></label>
             <label class="tl-task"><input type="checkbox"><span>保冷剤や凍らせたペットボトル飲料を冷凍庫で準備し、飲み物もあらかじめ冷やしておく</span></label>
           </div>
           <div class="tl-caution">
@@ -1827,14 +1903,14 @@
             <h3>焼き進めと衛生・水分補給</h3>
           </div>
           <div class="tl-tasks">
-            <label class="tl-task"><input type="checkbox"><span>網に薄く油を塗り、最初は火の通りやすいウインナーや薄切り肉・野菜から焼き始める</span></label>
+            <label class="tl-task"><input type="checkbox"><span>網に薄く油を塗り、最初は火の通りやすいウインナー・フランクフルトや薄切り肉・野菜から焼き始める</span></label>
             <label class="tl-task"><input type="checkbox"><span>生肉を触るトングと、焼き上がった食材を取るトング・割り箸を必ず使い分ける</span></label>
-            <label class="tl-task"><input type="checkbox"><span>炭の配置を「強火ゾーン」と「保温・弱火ゾーン」に分けて、焦げ防止と継ぎ足しをしやすくする</span></label>
+            <label class="tl-task"><input type="checkbox"><span>炭の配置を「強火ゾーン」と「保温・弱火ゾーン」に分けて、焼き鳥や厚切り肉も中までじっくり火を通す</span></label>
             <label class="tl-task"><input type="checkbox"><span>子どもたちの水分補給や日陰での休憩をこまめに声かけし、後半にシメの焼きそばを作る</span></label>
           </div>
           <div class="tl-caution">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div><strong>ここだけは注意：</strong>鶏肉や厚切りの豚肉は中心までしっかり火を通しましょう。食べない食材はテーブルに出しっぱなしにせず、こまめにクーラーボックスへ戻すと安心です。</div>
+            <div><strong>ここだけは注意：</strong>鶏肉や焼き鳥、厚切りの豚肉は中心までしっかり火を通しましょう。焼き鳥の竹串は網の端から少し出してアルミホイルを巻いておくと焦げ折れを防げます。</div>
           </div>
         </div>
 
@@ -1851,7 +1927,7 @@
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>終了の1時間前を目安に炭の追加を止め、残った炭は火消し壺または会場指定の炭捨て場へ処理する</span></label>
             <label class="tl-task"><input type="checkbox"><span>焼き網や鉄板の焦げは温かいうちにアルミホイルを丸めたものやキッチンペーパーで軽く拭き取る</span></label>
-            <label class="tl-task"><input type="checkbox"><span>周囲の小さなゴミや割り箸袋・忘れ物がないか全体を見回してから撤収する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>周囲の小さなゴミや割り箸袋・竹串の落ち忘れがないか全体を見回してから撤収する</span></label>
           </div>
           <div class="tl-caution">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -1874,22 +1950,22 @@
 
       <div class="guide-grid">
         <div class="guide-box">
-          <h4>1人あたりのお肉の基準</h4>
-          <p>まとめて入力では大人<strong>250g</strong>（男女別では男性<strong>300g</strong>・女性<strong>200g</strong>）、小学生<strong>150g</strong>、幼児<strong>80g</strong>を「ふつう」の基準にしています。</p>
+          <h4>メニュー連動のお肉バランス</h4>
+          <p>お肉メイン時（大人<strong>280g</strong>・男性<strong>330g</strong>・女性<strong>230g</strong>）を基準に、焼きそば・おにぎり・海鮮・ホイル焼きを選ぶと買いすぎ防止のため1人あたりのお肉量を自動調整します。</p>
         </div>
         <div class="guide-box">
-          <h4>炭とコンロ台数の目安</h4>
-          <p>標準サイズ以上のコンロは<strong>8〜10人に1台</strong>が目安です。炭は3〜4時間の開催で<strong>コンロ1台あたり3kg（1箱）</strong>を基準に、市販の3kg箱単位で切り上げ計算しています。</p>
+          <h4>選べるお肉と加工肉の考え方</h4>
+          <p>牛肉・豚肉・鶏肉・加工肉・焼き鳥（串）から選んだ種類だけで必要量を配分します。加工肉は<strong>ウインナーとフランクフルトの両方</strong>の購入目安を表示しています。</p>
         </div>
         <div class="guide-box">
-          <h4>飲み物・氷の目安</h4>
-          <p>ソフトドリンクは3〜4時間で<strong>1人あたり750ml</strong>（2時間なら500ml、5時間以上は1L）を目安に2Lボトルへ換算。お酒は大人1人あたり350ml缶3本を標準としています。</p>
+          <h4>炭・コンロ・飲み物の目安</h4>
+          <p>コンロは<strong>8〜10人に1台</strong>、炭は3〜4時間で<strong>コンロ1台あたり3kg（1箱）</strong>が基準。飲み物は3〜4時間で1人750mlを目安に2Lボトルへ換算しています。</p>
         </div>
       </div>
 
       <h3 class="table-caption">
         人数別 お肉・炭・コンロ・予算の早見表
-        <small>大人6割・子ども4割／標準ランク・3〜4時間・焼き野菜＆焼きそば・炭＆消耗品込み（お酒なし）想定</small>
+        <small>大人6割・子ども4割／牛・豚・鶏・加工肉＋焼き野菜＆焼きそば・炭＆消耗品込み（標準ランク・3〜4時間・お酒なし）</small>
       </h3>
       <div class="table-wrap">
         <table>
@@ -1904,12 +1980,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>5人</strong>（家族・少人数）</td><td class="num">約 1.3 kg</td><td class="num">1 台</td><td class="num">1 箱（3kg）</td><td class="num">2 本</td><td class="num">約 8,400円</td></tr>
-            <tr><td><strong>10人</strong>（2家族・友人）</td><td class="num">約 2.4 kg</td><td class="num">1 台</td><td class="num">1 箱（3kg）</td><td class="num">4 本</td><td class="num">約 12,800円</td></tr>
-            <tr><td><strong>15人</strong>（親戚・グループ）</td><td class="num">約 3.4 kg</td><td class="num">2 台</td><td class="num">2 箱（6kg）</td><td class="num">6 本</td><td class="num">約 18,400円</td></tr>
-            <tr><td><strong>20人</strong>（子ども会・仲間）</td><td class="num">約 4.5 kg</td><td class="num">2 台</td><td class="num">2 箱（6kg）</td><td class="num">8 本</td><td class="num">約 22,800円</td></tr>
-            <tr><td><strong>30人</strong>（部活・地域交流）</td><td class="num">約 6.4 kg</td><td class="num">3 台</td><td class="num">3 箱（9kg）</td><td class="num">11 本</td><td class="num">約 32,600円</td></tr>
-            <tr><td><strong>50人</strong>（町内会・大規模）</td><td class="num">約 10.4 kg</td><td class="num">5 台</td><td class="num">5 箱（15kg）</td><td class="num">18 本</td><td class="num">約 51,600円</td></tr>
+            <tr><td><strong>5人</strong>（家族・少人数）</td><td class="num">約 1.4 kg</td><td class="num">1 台</td><td class="num">1 箱（3kg）</td><td class="num">2 本</td><td class="num">約 8,700円</td></tr>
+            <tr><td><strong>10人</strong>（2家族・友人）</td><td class="num">約 2.3 kg</td><td class="num">1 台</td><td class="num">1 箱（3kg）</td><td class="num">4 本</td><td class="num">約 12,700円</td></tr>
+            <tr><td><strong>15人</strong>（親戚・グループ）</td><td class="num">約 3.4 kg</td><td class="num">2 台</td><td class="num">2 箱（6kg）</td><td class="num">6 本</td><td class="num">約 18,500円</td></tr>
+            <tr><td><strong>20人</strong>（子ども会・仲間）</td><td class="num">約 4.4 kg</td><td class="num">2 台</td><td class="num">2 箱（6kg）</td><td class="num">8 本</td><td class="num">約 22,600円</td></tr>
+            <tr><td><strong>30人</strong>（部活・地域交流）</td><td class="num">約 6.4 kg</td><td class="num">3 台</td><td class="num">3 箱（9kg）</td><td class="num">11 本</td><td class="num">約 32,700円</td></tr>
+            <tr><td><strong>50人</strong>（町内会・大規模）</td><td class="num">約 10.5 kg</td><td class="num">5 台</td><td class="num">5 箱（15kg）</td><td class="num">18 本</td><td class="num">約 51,900円</td></tr>
           </tbody>
         </table>
       </div>
@@ -1930,6 +2006,22 @@
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">
+            <span>焼きそばや海鮮を追加すると、お肉の量は自動で減りますか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">はい。焼きそば・おにぎり・海鮮・ホイル焼きなどお腹に溜まりやすいメニューを選ぶと、買いすぎを防ぐため1人あたりのお肉目安が自動で控えめに調整されます。調整後の1人あたりg数は人数欄にもリアルタイム反映され、「食べる量」を「たっぷり」にすれば多めにもできます。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>加工肉はウインナーとフランクフルトのどちらを買えばいいですか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">小さなお子様が多い場合は食べやすい<strong>ウインナー</strong>、お祭り感や食べ応えを出したい場合は串付きの<strong>フランクフルト</strong>が人気です。当ツールでは両方バランスよく買う目安を出しつつ、どちらか一方だけを買う場合の合計目安も補足に記載しています。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
             <span>炭は何kgくらい用意すれば途中で足りなくなりませんか？</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -1941,23 +2033,7 @@
             <span>コンロは何台用意するのがちょうどいいですか？</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">幅60〜80cm程度の標準〜大型コンロであれば<strong>8〜10人に1台</strong>が目安です。焼きそば用の鉄板を同時に使いたい場合や、15人以上が集まる場合はコンロを2台に分けると待ち時間が減り、子ども向け（ウインナー・野菜）と大人向け（焼肉）で焼き分けもしやすくなります。</div></div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q" aria-expanded="false">
-            <span>お肉（牛・豚・鶏・ウインナー）のバランスはどう決めればいいですか？</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a"><div class="faq-a-inner">予算と満足度のバランスが良いのは<strong>「牛35%・豚30%・鶏20%・ウインナー15%」</strong>の配分です。子どもが多い集まりでは食べやすい豚肉・鶏肉・ウインナーを増やした「お手軽」設定、大人中心のBBQなら牛肉比率を高めた「こだわり」設定を選ぶと好みに合いやすくなります。</div></div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q" aria-expanded="false">
-            <span>飲み物や氷はどれくらい準備しておくと安心ですか？</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a"><div class="faq-a-inner">屋外は想像以上に喉が渇くため、お茶・ジュース類は<strong>3〜4時間で1人あたり750ml前後</strong>、真夏は1L近く見ておくと安心です。また、缶やペットボトルを冷やす氷とコップに入れる飲用の氷は別にしておくと衛生的です。</div></div>
+          <div class="faq-a"><div class="faq-a-inner">幅60〜80cm程度の標準〜大型コンロであれば<strong>8〜10人に1台</strong>が目安です。焼きそば用の鉄板を同時に使いたい場合や、15人以上が集まる場合はコンロを2台に分けると待ち時間が減り、子ども向け（ウインナー・焼き鳥・野菜）と大人向け（焼肉）で焼き分けもしやすくなります。</div></div>
         </div>
 
         <div class="faq-item">
@@ -1965,7 +2041,7 @@
             <span>夏場の食中毒対策や、余った食材の持ち帰りで気をつけることは？</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">基本は<strong>「生肉トングの使い分け」「焼く分だけクーラーボックスから出す」「中心までしっかり加熱する」</strong>の3点です。また、一度クーラーボックスから出して常温に置いた生肉や海鮮は傷みやすいため、持ち帰りは未開封かつ十分に保冷されていたものだけに限定してください。</div></div>
+          <div class="faq-a"><div class="faq-a-inner">基本は<strong>「生肉トングの使い分け」「焼く分だけクーラーボックスから出す」「中心までしっかり加熱する」</strong>の3点です。また、一度クーラーボックスから出して常温に置いた生肉・焼き鳥・海鮮は傷みやすいため、持ち帰りは未開封かつ十分に保冷されていたものだけに限定してください。</div></div>
         </div>
       </div>
     </section>
@@ -2041,10 +2117,10 @@
     <div class="sticky-nums">
       <span class="sticky-label">合計予算の目安</span>
       <div class="sticky-price-line">
-        <strong id="stickyCost">¥22,770</strong>
-        <span class="sticky-per" id="stickyPerPerson">（1人 約1,139円）</span>
+        <strong id="stickyCost">¥22,550</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1人 約1,128円）</span>
       </div>
-      <span class="sticky-sub" id="stickySummary">お肉 4.5kg・炭 6kg（コンロ2台）</span>
+      <span class="sticky-sub" id="stickySummary">お肉 4.4kg・炭 6kg（コンロ2台）</span>
     </div>
     <button type="button" class="btn-action-main" id="stickyCopyBtn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2069,25 +2145,42 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Meat grade configurations (weighted average of price multipliers === 1.000)
+    // Base per-person meat grams when meat-focused (no heavy carbs/seafood)
+    const BASE_MEAT_GRAMS = {
+      adult: 280,
+      men: 330,
+      women: 230,
+      kids: 170,
+      toddlers: 90
+    };
+
+    // Menu items that reduce meat share to prevent overbuying
+    const MENU_MEAT_REDUCTION = {
+      yakisoba: { pct: 0.10, label: '焼きそば' },
+      onigiri:  { pct: 0.10, label: 'おにぎり' },
+      seafood:  { pct: 0.15, label: '海鮮' },
+      foil:     { pct: 0.05, label: 'ホイル焼き' }
+    };
+
+    // Meat grade configurations (weights are normalized dynamically across selected meats)
     const MEAT_GRADES = {
       budget: {
         label: 'お手軽',
         defaultPrice: 180,
-        ratios: { beef: 0.15, pork: 0.35, chicken: 0.30, sausage: 0.20 },
-        mult:   { beef: 1.45, pork: 0.95, chicken: 0.80, sausage: 1.05 }
+        weights: { beef: 0.15, pork: 0.35, chicken: 0.30, processed: 0.20, yakitori: 0.20 },
+        mult:    { beef: 1.45, pork: 0.95, chicken: 0.80, processed: 1.05, yakitori: 0.95 }
       },
       standard: {
         label: '標準',
         defaultPrice: 260,
-        ratios: { beef: 0.35, pork: 0.30, chicken: 0.20, sausage: 0.15 },
-        mult:   { beef: 1.38, pork: 0.88, chicken: 0.68, sausage: 0.78 }
+        weights: { beef: 0.35, pork: 0.30, chicken: 0.20, processed: 0.15, yakitori: 0.15 },
+        mult:    { beef: 1.38, pork: 0.88, chicken: 0.68, processed: 0.78, yakitori: 0.80 }
       },
       premium: {
         label: 'こだわり',
         defaultPrice: 380,
-        ratios: { beef: 0.55, pork: 0.20, chicken: 0.15, sausage: 0.10 },
-        mult:   { beef: 1.24, pork: 0.78, chicken: 0.62, sausage: 0.69 }
+        weights: { beef: 0.55, pork: 0.20, chicken: 0.15, processed: 0.10, yakitori: 0.12 },
+        mult:    { beef: 1.24, pork: 0.78, chicken: 0.62, processed: 0.69, yakitori: 0.70 }
       }
     };
 
@@ -2099,6 +2192,8 @@
 
     // State
     const state = {
+      meatTypes: new Set(['beef', 'pork', 'chicken', 'processed']),
+      options: new Set(['veggies', 'yakisoba', 'supplies']),
       peopleMode: 'simple', // 'simple' | 'gender'
       adults: 12,
       men: 6,
@@ -2109,7 +2204,6 @@
       meatGrade: 'standard',
       meatPrices: { budget: 180, standard: 260, premium: 380 },
       duration: 'standard',
-      options: new Set(['veggies', 'yakisoba', 'supplies']),
       checkedItems: new Set()
     };
 
@@ -2136,6 +2230,19 @@
       return `大人${state.adults}・子ども${state.kids}・幼児${state.toddlers}`;
     }
 
+    function getMenuMeatAdjustment() {
+      let reduction = 0;
+      const activeLabels = [];
+      Object.keys(MENU_MEAT_REDUCTION).forEach(key => {
+        if (state.options.has(key)) {
+          reduction += MENU_MEAT_REDUCTION[key].pct;
+          activeLabels.push(MENU_MEAT_REDUCTION[key].label);
+        }
+      });
+      const factor = Math.max(0.65, round1((1 - reduction) * 100) / 100);
+      return { factor, reductionPct: Math.round((1 - factor) * 100), activeLabels };
+    }
+
     // Core Calculation
     function calculate() {
       const adultTotal = state.peopleMode === 'gender'
@@ -2143,12 +2250,23 @@
         : state.adults;
       const totalPeople = adultTotal + state.kids + state.toddlers;
 
-      // Base meat in grams
-      const baseMeatG = state.peopleMode === 'gender'
-        ? (state.men * 300 + state.women * 200 + state.kids * 150 + state.toddlers * 80)
-        : (state.adults * 250 + state.kids * 150 + state.toddlers * 80);
+      const hasMeat = state.meatTypes.size > 0;
+      const adj = getMenuMeatAdjustment();
 
-      const reqMeatG = baseMeatG * state.appetite;
+      // Dynamic per-person meat grams (rounded to 10g so UI hint === exact calc basis)
+      const perG = {
+        adult:    hasMeat ? round10(BASE_MEAT_GRAMS.adult * adj.factor) : 0,
+        men:      hasMeat ? round10(BASE_MEAT_GRAMS.men * adj.factor) : 0,
+        women:    hasMeat ? round10(BASE_MEAT_GRAMS.women * adj.factor) : 0,
+        kids:     hasMeat ? round10(BASE_MEAT_GRAMS.kids * adj.factor) : 0,
+        toddlers: hasMeat ? round10(BASE_MEAT_GRAMS.toddlers * adj.factor) : 0
+      };
+
+      const baseMeatG = state.peopleMode === 'gender'
+        ? (state.men * perG.men + state.women * perG.women + state.kids * perG.kids + state.toddlers * perG.toddlers)
+        : (state.adults * perG.adult + state.kids * perG.kids + state.toddlers * perG.toddlers);
+
+      const reqMeatG = hasMeat ? baseMeatG * state.appetite : 0;
       const gradeConf = MEAT_GRADES[state.meatGrade];
       const avgMeatPrice = state.meatPrices[state.meatGrade];
       const durConf = DURATION_CONF[state.duration];
@@ -2163,64 +2281,135 @@
       const categories = [];
       let buyMeatG = 0;
 
-      // 1. お肉類（メイン）
+      // 1. お肉・焼き物（選択された種類だけで自動配分）
       const meatItems = [];
-      if (totalPeople > 0) {
-        const beefG = Math.max(100, Math.ceil((reqMeatG * gradeConf.ratios.beef) / 100) * 100);
-        const porkG = Math.max(100, Math.ceil((reqMeatG * gradeConf.ratios.pork) / 100) * 100);
-        const chickenG = Math.max(100, Math.ceil((reqMeatG * gradeConf.ratios.chicken) / 100) * 100);
-        const sausagePacks = Math.max(1, Math.ceil((reqMeatG * gradeConf.ratios.sausage) / 200));
-        const sausageG = sausagePacks * 200;
+      if (totalPeople > 0 && hasMeat) {
+        let weightSum = 0;
+        state.meatTypes.forEach(k => { weightSum += (gradeConf.weights[k] || 0.2); });
 
-        buyMeatG = beefG + porkG + chickenG + sausageG;
+        let isFirstMeat = true;
+        const shareOf = key => (gradeConf.weights[key] || 0.2) / weightSum;
 
-        const beefUnit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.beef) : 0;
-        const porkUnit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.pork) : 0;
-        const chickenUnit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.chicken) : 0;
-        const sausageUnitPack = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.sausage * 2) : 0; // 200g pack
-
-        meatItems.push(
-          {
+        if (state.meatTypes.has('beef')) {
+          const share = shareOf('beef');
+          const beefG = Math.max(100, Math.ceil((reqMeatG * share) / 100) * 100);
+          const unit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.beef) : 0;
+          buyMeatG += beefG;
+          meatItems.push({
             id: 'meat_beef',
             name: '牛肉（カルビ・ロース・ハラミ等）',
-            detail: `お肉全体の約${Math.round(gradeConf.ratios.beef * 100)}%配分（100g単位切り上げ）`,
+            detail: `お肉全体の約${Math.round(share * 100)}%配分（100g単位切り上げ）`,
             qtyNum: beefG,
             qtyUnit: 'g',
-            price: (beefG / 100) * beefUnit,
-            unitPriceText: `100g 約${fmtYen(beefUnit)}`,
-            primary: true
-          },
-          {
+            price: (beefG / 100) * unit,
+            unitPriceText: `100g 約${fmtYen(unit)}`,
+            primary: isFirstMeat
+          });
+          isFirstMeat = false;
+        }
+
+        if (state.meatTypes.has('pork')) {
+          const share = shareOf('pork');
+          const porkG = Math.max(100, Math.ceil((reqMeatG * share) / 100) * 100);
+          const unit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.pork) : 0;
+          buyMeatG += porkG;
+          meatItems.push({
             id: 'meat_pork',
             name: '豚肉（豚バラ・豚ロース・トントロ等）',
-            detail: `お肉全体の約${Math.round(gradeConf.ratios.pork * 100)}%配分（焼きそば用も兼用可）`,
+            detail: `お肉全体の約${Math.round(share * 100)}%配分（焼きそば用も兼用可）`,
             qtyNum: porkG,
             qtyUnit: 'g',
-            price: (porkG / 100) * porkUnit,
-            unitPriceText: `100g 約${fmtYen(porkUnit)}`
-          },
-          {
+            price: (porkG / 100) * unit,
+            unitPriceText: `100g 約${fmtYen(unit)}`,
+            primary: isFirstMeat
+          });
+          isFirstMeat = false;
+        }
+
+        if (state.meatTypes.has('chicken')) {
+          const share = shareOf('chicken');
+          const chickenG = Math.max(100, Math.ceil((reqMeatG * share) / 100) * 100);
+          const unit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.chicken) : 0;
+          buyMeatG += chickenG;
+          meatItems.push({
             id: 'meat_chicken',
             name: '鶏肉（鶏もも・手羽先・せせり等）',
-            detail: `お肉全体の約${Math.round(gradeConf.ratios.chicken * 100)}%配分（一口大カットが焼きやすい）`,
+            detail: `お肉全体の約${Math.round(share * 100)}%配分（一口大カットが焼きやすい）`,
             qtyNum: chickenG,
             qtyUnit: 'g',
-            price: (chickenG / 100) * chickenUnit,
-            unitPriceText: `100g 約${fmtYen(chickenUnit)}`
-          },
-          {
-            id: 'meat_sausage',
-            name: 'ウインナー・フランクフルト',
-            detail: `1袋 約200g換算（計 約${sausageG.toLocaleString()}g）`,
-            qtyNum: sausagePacks,
-            qtyUnit: '袋 (200g)',
-            price: sausagePacks * sausageUnitPack,
-            unitPriceText: sausagePacks > 1 ? `1袋 約${fmtYen(sausageUnitPack)}` : ''
-          }
-        );
+            price: (chickenG / 100) * unit,
+            unitPriceText: `100g 約${fmtYen(unit)}`,
+            primary: isFirstMeat
+          });
+          isFirstMeat = false;
+        }
+
+        if (state.meatTypes.has('yakitori')) {
+          const share = shareOf('yakitori');
+          const targetG = reqMeatG * share;
+          // 1 skewer ≈ 35g, 1 pack = 5 skewers (175g)
+          const packs5 = Math.max(1, Math.ceil(targetG / 175));
+          const skewers = packs5 * 5;
+          const yakitoriG = skewers * 35;
+          const packUnit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.yakitori * 2.0) : 0;
+          buyMeatG += yakitoriG;
+          meatItems.push({
+            id: 'meat_yakitori',
+            name: '焼き鳥（もも・ねぎま・つくね串）',
+            detail: `計 ${skewers}本（5本パック換算・約${yakitoriG.toLocaleString()}g）`,
+            qtyNum: packs5,
+            qtyUnit: 'パック (5本)',
+            price: packs5 * packUnit,
+            unitPriceText: packs5 > 1 ? `1パック 約${fmtYen(packUnit)}` : `1本 約${fmtYen(packUnit / 5)}`,
+            primary: isFirstMeat
+          });
+          isFirstMeat = false;
+        }
+
+        if (state.meatTypes.has('processed')) {
+          const share = shareOf('processed');
+          const procTargetG = reqMeatG * share;
+          // Split processed meat between Wiener (55%) and Frankfurter (45%) so both are listed cleanly
+          const wienerPacks = Math.max(1, Math.ceil((procTargetG * 0.55) / 200));
+          const wienerG = wienerPacks * 200;
+          const frankSticks = Math.max(2, Math.ceil((procTargetG * 0.45) / 70));
+          const frankG = frankSticks * 70;
+
+          // Also compute "all-in-one" equivalent if user only buys one of them
+          const allWienerPacks = Math.max(1, Math.ceil(procTargetG / 200));
+          const allFrankSticks = Math.max(2, Math.ceil(procTargetG / 70));
+
+          const wienerPackUnit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.processed * 2.0) : 0;
+          const frankStickUnit = avgMeatPrice > 0 ? round10(avgMeatPrice * gradeConf.mult.processed * 0.75) : 0;
+
+          buyMeatG += wienerG + frankG;
+
+          meatItems.push(
+            {
+              id: 'meat_wiener',
+              name: 'ウインナー（加工肉）',
+              detail: `1袋 約200g（計 約${wienerG.toLocaleString()}g）<br>※加工肉をウインナーのみにする場合は計 ${allWienerPacks}袋目安`,
+              qtyNum: wienerPacks,
+              qtyUnit: '袋 (200g)',
+              price: wienerPacks * wienerPackUnit,
+              unitPriceText: wienerPacks > 1 ? `1袋 約${fmtYen(wienerPackUnit)}` : '',
+              primary: isFirstMeat
+            },
+            {
+              id: 'meat_frankfurter',
+              name: 'フランクフルト（加工肉・串付き等）',
+              detail: `1本 約70g換算（計 約${frankG.toLocaleString()}g）<br>※加工肉をフランクフルトのみにする場合は計 ${allFrankSticks}本目安`,
+              qtyNum: frankSticks,
+              qtyUnit: '本',
+              price: frankSticks * frankStickUnit,
+              unitPriceText: frankSticks > 1 ? `1本 約${fmtYen(frankStickUnit)}` : ''
+            }
+          );
+          isFirstMeat = false;
+        }
       }
       if (meatItems.length > 0) {
-        categories.push({ id: 'meat', title: 'お肉類（メイン）', items: meatItems });
+        categories.push({ id: 'meat', title: 'お肉・焼き物（メイン）', items: meatItems });
       }
 
       // 2. 野菜・シメ・追加食材
@@ -2313,6 +2502,19 @@
           });
         }
 
+        if (state.options.has('foil')) {
+          const foilSets = Math.max(1, Math.ceil(equivPeople / 5));
+          sideItems.push({
+            id: 'side_foil',
+            name: 'ホイル焼き具材（じゃがいも・きのこ・バター等）',
+            detail: '5人あたり1セット目安（じゃがバター・きのこバター等）',
+            qtyNum: foilSets,
+            qtyUnit: 'セット',
+            price: foilSets * 350,
+            unitPriceText: foilSets > 1 ? `1セット 約${fmtYen(350)}` : ''
+          });
+        }
+
         if (state.options.has('marshmallow')) {
           const marshBags = Math.max(1, Math.ceil(totalPeople / 8));
           sideItems.push({
@@ -2333,22 +2535,24 @@
       // 3. タレ・調味料
       const sauceItems = [];
       if (totalPeople > 0) {
-        const tareBottles = Math.max(1, Math.ceil(buyMeatG / 2000));
-        const spiceBottles = Math.max(1, Math.ceil(totalPeople / 25));
-        sauceItems.push(
-          {
+        if (hasMeat || state.options.has('veggies')) {
+          const tareBottles = Math.max(1, Math.ceil(Math.max(buyMeatG, 1000) / 2000));
+          sauceItems.push({
             id: 'sauce_tare',
-            name: '焼肉のタレ（甘口・中辛）',
+            name: state.meatTypes.has('yakitori') ? '焼肉のタレ・焼き鳥のタレ' : '焼肉のタレ（甘口・中辛）',
             detail: 'お肉2kgにつき1本目安（500gボトル換算）',
             qtyNum: tareBottles,
             qtyUnit: '本',
             price: tareBottles * 380,
             unitPriceText: tareBottles > 1 ? `1本 約${fmtYen(380)}` : ''
-          },
+          });
+        }
+        const spiceBottles = Math.max(1, Math.ceil(totalPeople / 25));
+        sauceItems.push(
           {
             id: 'sauce_spice',
             name: '塩コショウ・アウトドアスパイス',
-            detail: '牛タン・鶏肉・焼き野菜の味付け用',
+            detail: '焼き鳥・鶏肉・海鮮・焼き野菜の味付け用',
             qtyNum: spiceBottles,
             qtyUnit: '本',
             price: spiceBottles * 260,
@@ -2423,7 +2627,7 @@
           : `必要目安 ${round1(reqCharcoalKg)}kg（コンロ${grills}台・ちょうど${buyCharcoalKg}kg）`;
 
         const nets = grills + (state.options.has('yakisoba') ? 1 : 0);
-        const foil = Math.max(1, Math.ceil(grills / 2));
+        const foil = Math.max(1, Math.ceil(grills / 2) + (state.options.has('foil') ? 1 : 0));
         const plates = Math.max(1, Math.ceil((totalPeople * 1.8) / 20));
         const cups = Math.max(1, Math.ceil((totalPeople * 1.6) / 20));
         const chopsticks = Math.max(1, Math.ceil((totalPeople * 1.4) / 50));
@@ -2462,7 +2666,7 @@
           {
             id: 'sup_foil',
             name: 'BBQ用 厚手アルミホイル',
-            detail: 'コンロ底敷き（片付け時短）・ホイル焼き用',
+            detail: state.options.has('foil') ? 'コンロ底敷き・ホイル焼き包み用（多め）' : 'コンロ底敷き（片付け時短）・串保護用',
             qtyNum: foil,
             qtyUnit: '本',
             price: foil * 280,
@@ -2533,6 +2737,9 @@
       latestCalc = {
         adultTotal,
         totalPeople,
+        hasMeat,
+        adj,
+        perG,
         reqMeatG,
         buyMeatG,
         grills,
@@ -2551,15 +2758,45 @@
 
     function render() {
       const c = latestCalc;
+
+      // Update dynamic hints in People section & Menu Adjustment banner
+      const noteEl = $('menuAdjustNote');
+      if (!c.hasMeat) {
+        noteEl.className = 'menu-adjust-note is-warn';
+        noteEl.textContent = 'お肉・焼き物が未選択です（海鮮や焼きそば中心のBBQとして計算中）。';
+        $('hintAdults').textContent = '中学生以上（お肉なし設定）';
+        $('hintMen').textContent = '中学生以上（お肉なし設定）';
+        $('hintWomen').textContent = '中学生以上（お肉なし設定）';
+        $('hintKids').textContent = '小学生（お肉なし設定）';
+        $('hintToddlers').textContent = '未就学児（お肉なし設定）';
+      } else {
+        noteEl.className = 'menu-adjust-note';
+        if (c.adj.activeLabels.length > 0) {
+          noteEl.textContent = `${c.adj.activeLabels.join('・')}ありのため、1人あたりのお肉目安を約${c.adj.reductionPct}%控えめに自動調整しています。`;
+        } else {
+          noteEl.textContent = 'お肉メインの構成（大人280g基準）で計算しています。焼きそばや海鮮を選ぶと自動で調整されます。';
+        }
+        $('hintAdults').textContent = `中学生以上（目安 ${c.perG.adult}g）`;
+        $('hintMen').textContent = `中学生以上（目安 ${c.perG.men}g）`;
+        $('hintWomen').textContent = `中学生以上（目安 ${c.perG.women}g）`;
+        $('hintKids').textContent = `小学生（目安 ${c.perG.kids}g）`;
+        $('hintToddlers').textContent = `未就学児（目安 ${c.perG.toddlers}g）`;
+      }
+
       const breakdown = getPeopleBreakdownText();
       $('summarySubtitle').textContent = `合計 ${c.totalPeople}名分（${breakdown}）`;
 
       const buyMeatKg = round1(c.buyMeatG / 1000);
       const reqMeatKg = round1(c.reqMeatG / 1000);
       $('metricMeatKg').innerHTML = `${buyMeatKg}<small>kg</small>`;
-      $('metricMeatSub').textContent = c.totalPeople > 0
-        ? `必要目安 ${reqMeatKg}kg（100g単位計算）`
-        : '人数を1人以上にしてください';
+      if (c.totalPeople === 0) {
+        $('metricMeatSub').textContent = '人数を1人以上にしてください';
+      } else if (!c.hasMeat) {
+        $('metricMeatSub').textContent = 'お肉なし（サイド・海鮮中心）';
+      } else {
+        const adjNote = c.adj.activeLabels.length > 0 ? '・サイド調整済' : '';
+        $('metricMeatSub').textContent = `必要目安 ${reqMeatKg}kg（市販単位${adjNote}）`;
+      }
 
       if (c.includeSupplies) {
         $('metricGrillLabel').textContent = '炭・コンロ目安';
@@ -2581,9 +2818,10 @@
       // Sticky bar
       $('stickyCost').textContent = fmtYen(c.totalCost);
       $('stickyPerPerson').textContent = `（1人 約${Math.round(c.perPerson).toLocaleString()}円）`;
+      const meatStr = c.hasMeat ? `お肉 ${buyMeatKg}kg` : 'お肉なし';
       $('stickySummary').textContent = c.includeSupplies
-        ? `お肉 ${buyMeatKg}kg・炭 ${c.buyCharcoalKg}kg（コンロ${c.grills}台）`
-        : `お肉 ${buyMeatKg}kg（コンロ${c.grills}台目安）`;
+        ? `${meatStr}・炭 ${c.buyCharcoalKg}kg（コンロ${c.grills}台）`
+        : `${meatStr}（コンロ${c.grills}台目安）`;
 
       // Shopping List
       const body = $('shoppingBody');
@@ -2651,6 +2889,36 @@
       $('progressText').textContent = `${done} / ${total} 完了`;
       $('progressFill').style.width = `${pct}%`;
     }
+
+    // Meat Type Chips
+    document.querySelectorAll('#meatTypeGroup .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (state.meatTypes.has(key)) {
+          state.meatTypes.delete(key);
+          btn.classList.remove('active');
+        } else {
+          state.meatTypes.add(key);
+          btn.classList.add('active');
+        }
+        calculate();
+      });
+    });
+
+    // Side Menu & Supplies Chips
+    document.querySelectorAll('#optionGroup .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (state.options.has(key)) {
+          state.options.delete(key);
+          btn.classList.remove('active');
+        } else {
+          state.options.add(key);
+          btn.classList.add('active');
+        }
+        calculate();
+      });
+    });
 
     // People Mode Toggle (Simple <-> Gender, preserving headcount)
     const peopleModeBtns = document.querySelectorAll('#peopleModeGroup .seg-btn');
@@ -2741,21 +3009,6 @@
       calculate();
     });
 
-    // Option Chips
-    document.querySelectorAll('#optionGroup .chip-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.key;
-        if (state.options.has(key)) {
-          state.options.delete(key);
-          btn.classList.remove('active');
-        } else {
-          state.options.add(key);
-          btn.classList.add('active');
-        }
-        calculate();
-      });
-    });
-
     // Reset Checks
     $('resetChecksBtn').addEventListener('click', () => {
       state.checkedItems.clear();
@@ -2771,6 +3024,9 @@
         return;
       }
       const buyMeatKg = round1(c.buyMeatG / 1000);
+      const meatLine = c.hasMeat
+        ? `お肉・焼き物合計：${buyMeatKg}kg（ランク：${MEAT_GRADES[state.meatGrade].label}）`
+        : `お肉・焼き物：なし（サイド・海鮮中心）`;
       const grillLine = c.includeSupplies
         ? `炭・コンロ目安：炭 ${c.buyCharcoalKg}kg（3kg箱×${c.charcoalBoxes}）／コンロ ${c.grills}台`
         : `コンロ目安：${c.grills}台（炭は会場手配）`;
@@ -2778,7 +3034,7 @@
       const lines = [
         `【BBQ 買い物リスト】`,
         `参加：合計${c.totalPeople}名（${getPeopleBreakdownText()}）`,
-        `お肉合計：${buyMeatKg}kg（ランク：${MEAT_GRADES[state.meatGrade].label}）`,
+        meatLine,
         grillLine,
         `合計予算の目安：${fmtYen(c.totalCost)}（1人 約${Math.round(c.perPerson).toLocaleString()}円）`,
         ``
