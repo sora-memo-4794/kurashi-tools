@@ -56,6 +56,7 @@
     a {
       color: inherit;
       text-decoration: none;
+      touch-action: manipulation;
     }
 
     button {
@@ -63,6 +64,18 @@
       cursor: pointer;
       border: none;
       background: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .ib {
+      display: inline-block;
     }
 
     /* Subtle Botanical Background Accent */
@@ -86,52 +99,61 @@
       z-index: 1;
     }
 
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+    }
+
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(244, 246, 243, 0.88);
+      background: rgba(244, 246, 243, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(220, 226, 220, 0.75);
+      border-bottom: 1px solid rgba(220, 226, 220, 0.78);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 62px;
+      gap: 12px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--font-serif);
-      font-size: 1.15rem;
+      font-size: 1.06rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: var(--sage);
       color: #fff;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.9rem;
+      gap: 24px;
+      font-size: 0.88rem;
       color: var(--text-sub);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
@@ -140,27 +162,20 @@
     }
 
     @media (max-width: 720px) {
-      .header-inner {
-        height: 58px;
-      }
-      .brand {
-        font-size: 1.04rem;
-        gap: 8px;
-      }
-      .brand-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-      }
-      .nav-links {
-        display: none;
-      }
+      .header-inner { height: 56px; }
+      .brand { font-size: 0.96rem; gap: 8px; }
+      .brand-icon { width: 27px; height: 27px; border-radius: 7px; }
+      .nav-links { display: none; }
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 44px;
+      padding: 46px 0 38px;
       text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 64px 0 50px; }
     }
 
     .hero-eyebrow {
@@ -169,13 +184,13 @@
       gap: 7px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--sage);
-      letter-spacing: 0.05em;
-      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -183,10 +198,10 @@
       font-family: var(--font-serif);
       font-size: clamp(1.75rem, 4.2vw, 2.75rem);
       font-weight: 600;
-      line-height: 1.42;
-      letter-spacing: 0.05em;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
       color: var(--text-main);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-lead {
@@ -194,8 +209,7 @@
       margin: 0 auto 28px;
       font-size: 0.93rem;
       color: var(--text-sub);
-      line-height: 1.9;
-      letter-spacing: 0.01em;
+      line-height: 1.85;
     }
 
     .hero-actions {
@@ -204,22 +218,27 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 24px;
     }
 
-    .btn-primary {
+    .btn-primary,
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
       background: var(--sage);
       color: #fff;
-      padding: 14px 28px;
-      border-radius: 999px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      box-shadow: 0 6px 18px rgba(74, 107, 93, 0.22);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(74, 107, 93, 0.22);
     }
 
     .btn-primary:hover {
@@ -229,24 +248,29 @@
     }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.88);
+      background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 13px 26px;
-      border-radius: 999px;
-      font-size: 0.9rem;
       font-weight: 600;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--sage);
       color: var(--sage);
-      background: var(--bg-card);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 560px) {
+      .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+        padding: 13px 20px;
+      }
     }
 
     .hero-points {
@@ -254,9 +278,8 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px 18px;
-      margin-top: 22px;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--text-sub);
     }
 
     .hero-point {
@@ -270,53 +293,13 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 600px) {
-      .hero {
-        padding: 36px 0 28px;
-      }
-      .hero-eyebrow {
-        font-size: 0.72rem;
-        padding: 5px 13px;
-        margin-bottom: 16px;
-      }
-      .hero h1 {
-        font-size: 1.78rem;
-        margin-bottom: 14px;
-      }
-      .hero-lead {
-        font-size: 0.86rem;
-        line-height: 1.85;
-        margin-bottom: 24px;
-      }
-      .hero-actions {
-        flex-direction: column;
-        gap: 10px;
-      }
-      .hero-actions .btn-primary,
-      .hero-actions .btn-secondary {
-        width: 100%;
-        max-width: 280px;
-      }
-      .hero-points {
-        margin-top: 18px;
-        gap: 6px 14px;
-        font-size: 0.74rem;
-      }
-    }
-
     /* Section Headings */
     section {
-      padding: 48px 0;
+      padding: 44px 0;
     }
 
-    @media (max-width: 600px) {
-      section {
-        padding: 32px 0;
-      }
-      .section-header {
-        margin-bottom: 22px;
-        padding-bottom: 14px;
-      }
+    @media (min-width: 768px) {
+      section { padding: 54px 0; }
     }
 
     .section-header {
@@ -325,14 +308,14 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
+      padding-bottom: 16px;
     }
 
     .section-en {
       font-family: var(--font-num);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -343,9 +326,10 @@
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
       font-weight: 600;
       letter-spacing: 0.03em;
+      line-height: 1.4;
     }
 
     /* Season Filter */
@@ -379,18 +363,18 @@
     /* Tool Cards Grid */
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 22px;
     }
 
     .tool-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       position: relative;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       box-shadow: var(--shadow-sm);
@@ -459,7 +443,7 @@
 
     .badge-live {
       background: var(--sage-light);
-      color: var(--sage);
+      color: var(--sage-dark);
       font-weight: 700;
     }
 
@@ -468,38 +452,31 @@
       color: var(--text-muted);
     }
 
-    /* Typography: prevent awkward mid-word line breaks */
-    h1, h2, h3 {
-      text-wrap: balance;
-      word-break: auto-phrase;
-      overflow-wrap: break-word;
-    }
-
-    .ib {
-      display: inline-block;
-    }
-
     .tool-card h3 {
       font-family: var(--font-serif);
       font-size: 1.22rem;
       font-weight: 600;
-      line-height: 1.38;
       color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      line-height: 1.38;
     }
 
     .tool-card h3 .card-sub {
+      display: block;
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--sage);
+      margin-top: 3px;
       letter-spacing: 0.02em;
     }
 
+    .tool-card.is-soon h3 .card-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
     .tool-card p {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-sub);
       line-height: 1.75;
       flex-grow: 1;
@@ -512,7 +489,7 @@
     }
 
     .meta-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       background: var(--bg-base);
       padding: 2px 9px;
@@ -542,11 +519,11 @@
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
 
     .feature-item {
-      padding: 28px 24px;
+      padding: 26px 24px;
       background: var(--bg-card);
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
@@ -575,6 +552,7 @@
       font-family: var(--font-serif);
       font-size: 1.08rem;
       margin-bottom: 10px;
+      line-height: 1.45;
     }
 
     .feature-item p {
@@ -599,12 +577,12 @@
     .faq-q {
       width: 100%;
       text-align: left;
-      padding: 18px 22px;
+      padding: 17px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 0.95rem;
+      gap: 14px;
+      font-size: 0.93rem;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -626,11 +604,10 @@
     }
 
     .faq-a-inner {
-      padding: 0 22px 20px;
-      font-size: 0.9rem;
+      padding: 14px 20px 20px;
+      font-size: 0.89rem;
       color: var(--text-sub);
       border-top: 1px solid #F0F3F0;
-      padding-top: 14px;
     }
 
     /* Footer */
@@ -638,7 +615,7 @@
       margin-top: 40px;
       background: #E9EEE8;
       border-top: 1px solid var(--border);
-      padding: 48px 0 36px;
+      padding: 44px 0 34px;
       font-size: 0.85rem;
       color: var(--text-sub);
     }
@@ -647,8 +624,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 28px;
-      margin-bottom: 32px;
+      gap: 24px;
+      margin-bottom: 28px;
     }
 
     .footer-brand p {
@@ -661,7 +638,7 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 14px 20px;
       align-items: flex-start;
     }
 
@@ -680,10 +657,10 @@
     }
 
     .copyright {
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid rgba(44, 48, 46, 0.08);
       font-family: var(--font-num);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
       display: flex;
       justify-content: space-between;
@@ -715,7 +692,7 @@
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
-      padding: 32px;
+      padding: 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
       position: relative;
     }
@@ -724,14 +701,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
     .modal-header h3 {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.22rem;
     }
 
     .modal-close {
@@ -750,13 +727,13 @@
     }
 
     .modal-body h4 {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin: 18px 0 6px;
       color: var(--sage);
     }
 
     .modal-body p {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-sub);
       margin-bottom: 10px;
       line-height: 1.8;
@@ -772,7 +749,7 @@
       color: #fff;
       padding: 12px 22px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
       opacity: 0;
@@ -780,6 +757,9 @@
       transition: all 0.25s ease;
       z-index: 120;
       white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -803,7 +783,7 @@
     <div class="container header-inner">
       <a href="./" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22v-9"/>
             <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
             <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
@@ -833,39 +813,41 @@
             <line x1="8" y1="16" x2="10" y2="16"/>
             <line x1="14" y1="16" x2="16" y2="16"/>
           </svg>
-          登録不要・無料の行事買い出し計算帳
+          登録不要・無料の行事買い出しツール
         </div>
-        <h1>行事の買い出し、<br>迷わずちょうどよく。</h1>
+        <h1><span class="ib">行事の買い出し、</span><br><span class="ib">迷わずちょうどよく。</span></h1>
         <p class="hero-lead">
-          <span class="ib">家族の集まりや子ども会・町内会など、</span><span class="ib">行事の食材量と予算を人数から一発計算。</span><br>
-          <span class="ib">スーパーで使える買い物リストと</span><span class="ib">段取りメモまで自動で整います。</span>
+          <span class="ib">家族の集まりや</span><span class="ib">子ども会・町内会で悩む</span>
+          <span class="ib">「食材の量」と</span><span class="ib">「予算目安」を</span><span class="ib">人数から一発計算。</span><br>
+          <span class="ib">買い物リストから</span><span class="ib">当日の段取りまで</span><span class="ib">自動で整います。</span>
         </p>
         <div class="hero-actions">
-          <a href="./mochi/" class="btn-primary">
-            餅つき計算ツールを使う
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <a href="#tools" class="btn-primary">
+            イベント一覧から選ぶ
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </a>
+          <a href="./bbq/" class="btn-secondary">
+            新着：BBQ計算を使う
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
-          <a href="#tools" class="btn-secondary">
-            イベント一覧を見る
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </a>
         </div>
-        <div class="hero-points" aria-label="ツールのポイント">
+        <div class="hero-points">
           <span class="hero-point">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             市販サイズで計算
           </span>
           <span class="hero-point">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             LINEへ一発コピー
           </span>
           <span class="hero-point">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             印刷・PDF対応
           </span>
         </div>
@@ -904,8 +886,11 @@
                 <span class="badge badge-live">公開中</span>
               </div>
             </div>
-            <h3>餅つき<span class="card-sub">もち米・食材＆予算 計算</span></h3>
-            <p>大人・子ども・幼児の人数から、必要なもち米（kg・升・袋数）、トッピング、お雑煮・豚汁、備品まで自動算出。前日浸水からの時系列タイムライン付き。</p>
+            <h3>
+              餅つき
+              <span class="card-sub">もち米・食材＆予算 計算</span>
+            </h3>
+            <p>大人・子ども・幼児の人数から、必要なもち米（1.4kg袋・5kg袋・量り売り）、トッピング、お雑煮・豚汁、備品まで自動算出。前日浸水からの時系列段取り付き。</p>
             <div class="card-meta">
               <span class="meta-tag">買い物チェックリスト</span>
               <span class="meta-tag">LINEコピー</span>
@@ -920,8 +905,8 @@
             </div>
           </a>
 
-          <!-- 2. BBQ (Coming Soon) -->
-          <div class="tool-card is-soon" data-season="spring-autumn" data-soon-name="BBQ・キャンプ計算ツール" role="button" tabindex="0">
+          <!-- 2. BBQ (Live) -->
+          <a href="./bbq/" class="tool-card is-live" data-season="spring-autumn">
             <div class="card-top">
               <div class="card-icon icon-bbq" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -934,23 +919,27 @@
               </div>
               <div class="card-badges">
                 <span class="badge badge-season">春〜秋</span>
-                <span class="badge badge-soon">準備中</span>
+                <span class="badge badge-live">公開中</span>
               </div>
             </div>
-            <h3>BBQ・キャンプ<span class="card-sub">食材＆炭の目安 計算</span></h3>
-            <p>お肉（牛・豚・鶏）、野菜、焼きそば、飲み物の本数から炭の必要kg数まで人数別にシミュレーション。幹事の買いすぎ・不足を防ぎます。</p>
+            <h3>
+              BBQ・キャンプ
+              <span class="card-sub">食材＆炭の目安 計算</span>
+            </h3>
+            <p>まとめて入力・男女別入力に対応。お肉（牛・豚・鶏・ウインナー）、焼き野菜、焼きそば、飲み物、炭の箱数とコンロ台数まで人数と開催時間から一発算出します。</p>
             <div class="card-meta">
-              <span class="meta-tag">肉・野菜の配分</span>
-              <span class="meta-tag">炭・網の目安</span>
+              <span class="meta-tag">買い物チェックリスト</span>
+              <span class="meta-tag">LINEコピー</span>
+              <span class="meta-tag">時系列段取り</span>
             </div>
             <div class="card-footer">
-              <span>順次公開予定</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15 14"/>
+              <span>ツールを開く</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
               </svg>
             </div>
-          </div>
+          </a>
 
           <!-- 3. 大人数カレー (Coming Soon) -->
           <div class="tool-card is-soon" data-season="all-season" data-soon-name="大人数カレー計算ツール" role="button" tabindex="0">
@@ -969,7 +958,10 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>大人数カレー<span class="card-sub">分量＆ルー箱数 計算</span></h3>
+            <h3>
+              大人数カレー
+              <span class="card-sub">分量＆ルー箱数 計算</span>
+            </h3>
             <p>合宿・キャンプ・子ども会で定番の大量カレーに対応。お米の合数、カレールーの箱数（甘口・中辛比率）、じゃがいも・人参・玉ねぎの個数を算出します。</p>
             <div class="card-meta">
               <span class="meta-tag">ルー箱数計算</span>
@@ -985,7 +977,7 @@
           </div>
 
           <!-- 4. 豚汁・炊き出し (Coming Soon) -->
-          <div class="tool-card is-soon" data-season="winter" data-soon-name="豚汁・炊き出し計算ツール" role="button" tabindex="0">
+          <div class="tool-card is-soon" data-season="winter" data-soon-name="豚汁・おでん計算ツール" role="button" tabindex="0">
             <div class="card-top">
               <div class="card-icon icon-tonjiru" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1001,7 +993,10 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>豚汁・おでん<span class="card-sub">具材＆だし 計算</span></h3>
+            <h3>
+              豚汁・おでん
+              <span class="card-sub">具材＆だし 計算</span>
+            </h3>
             <p>地域イベントや冬の炊き出し向け。豚肉・根菜類・こんにゃく・豆腐・味噌パック数と必要な水のリットル数を、鍋の容量に合わせて計算します。</p>
             <div class="card-meta">
               <span class="meta-tag">味噌・だし量</span>
@@ -1033,7 +1028,10 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>子ども会 お菓子詰め合わせ<span class="card-sub">予算・単価 計算</span></h3>
+            <h3>
+              子ども会 お菓子詰め合わせ
+              <span class="card-sub">予算・単価 計算</span>
+            </h3>
             <p>「1人300円×45人分」など、予算上限と人数に合わせて大袋菓子の購入数や単価バランス、袋詰め用のOPP袋サイズまで計算できます。</p>
             <div class="card-meta">
               <span class="meta-tag">単価シミュレーション</span>
@@ -1063,8 +1061,8 @@
         <div class="features-grid">
           <div class="feature-item">
             <div class="feature-num">01</div>
-            <h3><span class="ib">スーパーでそのまま</span><span class="ib">買える単位で表示</span></h3>
-            <p>「もち米4.8kg」だけでなく、「1.4kg袋 × 4袋」や「醤油1L × 1本」のように、お店のカゴに入れやすい市販パッケージ基準で目安を提示します。</p>
+            <h3><span class="ib">スーパーでそのまま買える</span><span class="ib">単位で表示</span></h3>
+            <p>「もち米4.6kg」だけでなく、「1.4kg袋 × 4袋」や「木炭 3kg箱 × 2箱」のように、お店のカゴに入れやすい市販パッケージ基準で目安を提示します。</p>
           </div>
           <div class="feature-item">
             <div class="feature-num">02</div>
@@ -1073,7 +1071,7 @@
           </div>
           <div class="feature-item">
             <div class="feature-num">03</div>
-            <h3><span class="ib">登録不要・入力データは</span><span class="ib">すべて端末内で完結</span></h3>
+            <h3><span class="ib">登録不要・入力データは</span><span class="ib">端末内で完結</span></h3>
             <p>会員登録やログインは一切不要です。入力した人数や予算データが外部サーバーへ送信されることはないため、どなたでも安心してご利用いただけます。</p>
           </div>
         </div>
@@ -1126,7 +1124,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-a">
-              <div class="faq-a-inner">季節の需要に合わせて、BBQ・大人数カレー・豚汁・お菓子詰め合わせの順に順次追加していく予定です。「こんな行事の計算ツールが欲しい」というリクエストがあれば、お問い合わせよりお気軽にお知らせください。</div>
+              <div class="faq-a-inner">現在は「餅つき」「BBQ・キャンプ」を公開しており、今後は季節の需要に合わせて大人数カレー・豚汁・お菓子詰め合わせの順に順次追加していく予定です。「こんな行事の計算ツールが欲しい」というリクエストがあれば、お問い合わせよりお気軽にお知らせください。</div>
             </div>
           </div>
         </div>
@@ -1140,7 +1138,7 @@
         <div class="footer-brand">
           <a href="./" class="brand">
             <span class="brand-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22v-9"/>
                 <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
                 <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
@@ -1152,6 +1150,7 @@
         </div>
         <div class="footer-links">
           <a href="./mochi/">餅つき計算ツール</a>
+          <a href="./bbq/">BBQ・キャンプ計算ツール</a>
           <button type="button" data-modal="privacy">プライバシーポリシー</button>
           <button type="button" data-modal="disclaimer">免責事項・運営者情報</button>
           <button type="button" data-modal="contact">お問い合わせ</button>
