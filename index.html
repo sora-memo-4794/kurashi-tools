@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>くらしの行事計算帳 | 大人数イベントの食材・買い出し量・予算シミュレーター</title>
   <meta name="description" content="餅つき・BBQ・大人数カレー・豚汁など、家族の集まりや子ども会・町内会イベントの食材量と予算を人数から一発計算。スーパーで使える買い物リストやLINE共有機能付きの無料Webツール集。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -386,11 +386,34 @@
       color: var(--text-muted);
     }
 
+    /* Typography: prevent awkward mid-word line breaks */
+    h1, h2, h3 {
+      text-wrap: balance;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .ib {
+      display: inline-block;
+    }
+
     .tool-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 600;
+      line-height: 1.38;
       color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tool-card h3 .card-sub {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--sage);
+      letter-spacing: 0.02em;
     }
 
     .tool-card p {
@@ -754,7 +777,7 @@
         <div class="section-header">
           <div>
             <span class="section-en">Calculators</span>
-            <h2 class="section-title">季節・イベント別の計算ツール</h2>
+            <h2 class="section-title"><span class="ib">季節・イベント別の</span><span class="ib">計算ツール</span></h2>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="季節で絞り込み">
             <button type="button" class="filter-tab active" data-filter="all">すべて</button>
@@ -780,7 +803,7 @@
                 <span class="badge badge-live">公開中</span>
               </div>
             </div>
-            <h3>餅つき もち米・食材＆予算計算</h3>
+            <h3>餅つき<span class="card-sub">もち米・食材＆予算 計算</span></h3>
             <p>大人・子ども・幼児の人数から、必要なもち米（kg・升・袋数）、トッピング、お雑煮・豚汁、備品まで自動算出。前日浸水からの時系列タイムライン付き。</p>
             <div class="card-meta">
               <span class="meta-tag">買い物チェックリスト</span>
@@ -813,7 +836,7 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>BBQ・キャンプ 食材＆炭 計算</h3>
+            <h3>BBQ・キャンプ<span class="card-sub">食材＆炭の目安 計算</span></h3>
             <p>お肉（牛・豚・鶏）、野菜、焼きそば、飲み物の本数から炭の必要kg数まで人数別にシミュレーション。幹事の買いすぎ・不足を防ぎます。</p>
             <div class="card-meta">
               <span class="meta-tag">肉・野菜の配分</span>
@@ -845,7 +868,7 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>大人数カレー 分量＆ルー箱数 計算</h3>
+            <h3>大人数カレー<span class="card-sub">分量＆ルー箱数 計算</span></h3>
             <p>合宿・キャンプ・子ども会で定番の大量カレーに対応。お米の合数、カレールーの箱数（甘口・中辛比率）、じゃがいも・人参・玉ねぎの個数を算出します。</p>
             <div class="card-meta">
               <span class="meta-tag">ルー箱数計算</span>
@@ -877,7 +900,7 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>豚汁・おでん 具材＆だし 計算</h3>
+            <h3>豚汁・おでん<span class="card-sub">具材＆だし 計算</span></h3>
             <p>地域イベントや冬の炊き出し向け。豚肉・根菜類・こんにゃく・豆腐・味噌パック数と必要な水のリットル数を、鍋の容量に合わせて計算します。</p>
             <div class="card-meta">
               <span class="meta-tag">味噌・だし量</span>
@@ -909,7 +932,7 @@
                 <span class="badge badge-soon">準備中</span>
               </div>
             </div>
-            <h3>子ども会 お菓子詰め合わせ 予算計算</h3>
+            <h3>子ども会 お菓子詰め合わせ<span class="card-sub">予算・単価 計算</span></h3>
             <p>「1人300円×45人分」など、予算上限と人数に合わせて大袋菓子の購入数や単価バランス、袋詰め用のOPP袋サイズまで計算できます。</p>
             <div class="card-meta">
               <span class="meta-tag">単価シミュレーション</span>
@@ -933,23 +956,23 @@
         <div class="section-header">
           <div>
             <span class="section-en">Why Use This</span>
-            <h2 class="section-title">幹事・役員の「困った」に寄り添う3つの工夫</h2>
+            <h2 class="section-title"><span class="ib">幹事・役員の「困った」に</span><span class="ib">寄り添う3つの工夫</span></h2>
           </div>
         </div>
         <div class="features-grid">
           <div class="feature-item">
             <div class="feature-num">01</div>
-            <h3>スーパーでそのまま買える単位で表示</h3>
+            <h3><span class="ib">スーパーでそのまま</span><span class="ib">買える単位で表示</span></h3>
             <p>「もち米4.8kg」だけでなく、「1.4kg袋 × 4袋」や「醤油1L × 1本」のように、お店のカゴに入れやすい市販パッケージ基準で目安を提示します。</p>
           </div>
           <div class="feature-item">
             <div class="feature-num">02</div>
-            <h3>役員グループLINEにワンタップ共有</h3>
+            <h3><span class="ib">役員グループLINEに</span><span class="ib">ワンタップ共有</span></h3>
             <p>計算した買い物リストや時系列の段取りチェックリストは、見やすく整形されたテキストでコピー可能。そのままLINEやメモ帳に貼り付けて共有できます。</p>
           </div>
           <div class="feature-item">
             <div class="feature-num">03</div>
-            <h3>登録不要・入力データはすべて端末内で完結</h3>
+            <h3><span class="ib">登録不要・入力データは</span><span class="ib">すべて端末内で完結</span></h3>
             <p>会員登録やログインは一切不要です。入力した人数や予算データが外部サーバーへ送信されることはないため、どなたでも安心してご利用いただけます。</p>
           </div>
         </div>
