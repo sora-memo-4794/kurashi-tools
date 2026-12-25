@@ -140,6 +140,18 @@
     }
 
     @media (max-width: 720px) {
+      .header-inner {
+        height: 58px;
+      }
+      .brand {
+        font-size: 1.04rem;
+        gap: 8px;
+      }
+      .brand-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+      }
       .nav-links {
         display: none;
       }
@@ -147,63 +159,66 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
+      padding: 64px 0 44px;
       text-align: center;
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
+      gap: 7px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--sage);
-      letter-spacing: 0.06em;
-      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
     }
 
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+      font-size: clamp(1.75rem, 4.2vw, 2.75rem);
       font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
+      line-height: 1.42;
+      letter-spacing: 0.05em;
       color: var(--text-main);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-lead {
-      max-width: 600px;
-      margin: 0 auto 36px;
-      font-size: 0.98rem;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-size: 0.93rem;
       color: var(--text-sub);
       line-height: 1.9;
+      letter-spacing: 0.01em;
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 9px;
       background: var(--sage);
       color: #fff;
-      padding: 15px 30px;
+      padding: 14px 28px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      box-shadow: 0 6px 20px rgba(74, 107, 93, 0.22);
+      box-shadow: 0 6px 18px rgba(74, 107, 93, 0.22);
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -216,25 +231,92 @@
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg-card);
+      justify-content: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 15px 26px;
+      padding: 13px 26px;
       border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--sage);
       color: var(--sage);
+      background: var(--bg-card);
+    }
+
+    .hero-points {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-point {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-point svg {
+      color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 36px 0 28px;
+      }
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        padding: 5px 13px;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: 1.78rem;
+        margin-bottom: 14px;
+      }
+      .hero-lead {
+        font-size: 0.86rem;
+        line-height: 1.85;
+        margin-bottom: 24px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+      }
+      .hero-points {
+        margin-top: 18px;
+        gap: 6px 14px;
+        font-size: 0.74rem;
+      }
     }
 
     /* Section Headings */
     section {
-      padding: 56px 0;
+      padding: 48px 0;
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 32px 0;
+      }
+      .section-header {
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+      }
     }
 
     .section-header {
@@ -743,7 +825,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-eyebrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="2" width="16" height="20" rx="2"/>
             <line x1="8" y1="6" x2="16" y2="6"/>
             <line x1="8" y1="11" x2="10" y2="11"/>
@@ -751,12 +833,12 @@
             <line x1="8" y1="16" x2="10" y2="16"/>
             <line x1="14" y1="16" x2="16" y2="16"/>
           </svg>
-          登録不要・無料の行事買い出しシミュレーター
+          登録不要・無料の行事買い出し計算帳
         </div>
         <h1>行事の買い出し、<br>迷わずちょうどよく。</h1>
         <p class="hero-lead">
-          家族の集まり、子ども会、町内会などの大人数イベントで毎回悩む「何kg買えばいい？」「予算はいくら？」を人数から一発計算。<br>
-          スーパーでそのまま使える買い物リストと段取りメモまで自動で整います。
+          <span class="ib">家族の集まりや子ども会・町内会など、</span><span class="ib">行事の食材量と予算を人数から一発計算。</span><br>
+          <span class="ib">スーパーで使える買い物リストと</span><span class="ib">段取りメモまで自動で整います。</span>
         </p>
         <div class="hero-actions">
           <a href="./mochi/" class="btn-primary">
@@ -766,7 +848,26 @@
               <polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
-          <a href="#tools" class="btn-secondary">イベント一覧を見る</a>
+          <a href="#tools" class="btn-secondary">
+            イベント一覧を見る
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hero-points" aria-label="ツールのポイント">
+          <span class="hero-point">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            市販サイズで計算
+          </span>
+          <span class="hero-point">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            LINEへ一発コピー
+          </span>
+          <span class="hero-point">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            印刷・PDF対応
+          </span>
         </div>
       </div>
     </section>
