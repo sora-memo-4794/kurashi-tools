@@ -313,9 +313,6 @@
       border-radius: var(--radius-sm);
     }
 
-    .seg-group.cols-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
 
     .seg-btn {
       padding: 8px 6px;
@@ -371,11 +368,13 @@
 
     .chip-btn.active .chip-dot { background: var(--sage); }
 
-    /* Unit Price Accordion */
+    /* Unit Price Accordion (nested directly under Mochi Buying Unit) */
     .price-details {
-      border-top: 1px dashed var(--border);
-      padding-top: 14px;
-      margin-top: 18px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #FAFBF9;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
     }
 
     .price-details summary {
@@ -383,7 +382,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-sub);
       cursor: pointer;
@@ -391,11 +390,21 @@
 
     .price-details summary::-webkit-details-marker { display: none; }
 
+    .price-details summary svg {
+      transition: transform 0.2s ease;
+    }
+
+    .price-details[open] summary svg {
+      transform: rotate(180deg);
+    }
+
     .price-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #EAEFEA;
     }
 
     .price-field label {
@@ -1439,18 +1448,30 @@
           </div>
         </div>
 
-        <!-- Mochi Buying Unit -->
+        <!-- Mochi Buying Unit & Custom Price -->
         <div class="field-group">
           <div class="field-label">
             <span>もち米の買い方</span>
             <span class="field-hint">単価欄も自動切替</span>
           </div>
-          <div class="seg-group cols-2" id="mochiUnitGroup">
+          <div class="seg-group" id="mochiUnitGroup">
             <button type="button" class="seg-btn active" data-val="bag14">1.4kg袋</button>
-            <button type="button" class="seg-btn" data-val="bag10">1kg袋</button>
             <button type="button" class="seg-btn" data-val="bag50">5kg袋</button>
             <button type="button" class="seg-btn" data-val="bulk">量り売り (kg)</button>
           </div>
+
+          <details class="price-details">
+            <summary>
+              <span>もち米の単価を変更（任意）</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="price-grid">
+              <div class="price-field">
+                <label for="priceMochiBag" id="priceMochiLabel">もち米 1袋（1.4kg）の単価 (円)</label>
+                <input type="number" id="priceMochiBag" value="1050" step="50" min="0">
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- Toppings -->
@@ -1480,20 +1501,6 @@
             <button type="button" class="seg-btn" data-val="tonjiru">豚汁</button>
           </div>
         </div>
-
-        <!-- Custom Prices -->
-        <details class="price-details">
-          <summary>
-            <span>もち米の単価を変更（任意）</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
-          <div class="price-grid">
-            <div class="price-field">
-              <label for="priceMochiBag" id="priceMochiLabel">もち米 1袋（1.4kg）の単価 (円)</label>
-              <input type="number" id="priceMochiBag" value="1050" step="50" min="0">
-            </div>
-          </div>
-        </details>
       </aside>
 
       <!-- Right: Shopping List Hero Panel -->
@@ -1904,7 +1911,6 @@
       mochiUnit: 'bag14',
       mochiPrices: {
         bag14: 1050,
-        bag10: 750,
         bag50: 3500,
         bulk: 750
       },
@@ -1942,10 +1948,9 @@
 
       const categories = [];
 
-      // 1. もち米 (選択された買い方：1.4kg袋 / 1kg袋 / 5kg袋 / 量り売り に対応)
+      // 1. もち米 (選択された買い方：1.4kg袋 / 5kg袋 / 量り売り に対応)
       const mochiUnitConfig = {
         bag14: { weight: 1.4, qtyUnit: '袋 (1.4kg)', unitWord: '1袋', label: 'もち米 1袋（1.4kg）の単価 (円)' },
-        bag10: { weight: 1.0, qtyUnit: '袋 (1kg)',   unitWord: '1袋', label: 'もち米 1袋（1kg）の単価 (円)' },
         bag50: { weight: 5.0, qtyUnit: '袋 (5kg)',   unitWord: '1袋', label: 'もち米 1袋（5kg）の単価 (円)' },
         bulk:  { weight: 0.5, qtyUnit: 'kg',         unitWord: '1kg', label: 'もち米 1kgあたりの単価 (円)' }
       };
@@ -2368,7 +2373,6 @@
     // Mochi buying unit selector (syncs label & unit price input)
     const mochiLabelMap = {
       bag14: 'もち米 1袋（1.4kg）の単価 (円)',
-      bag10: 'もち米 1袋（1kg）の単価 (円)',
       bag50: 'もち米 1袋（5kg）の単価 (円)',
       bulk:  'もち米 1kgあたりの単価 (円)'
     };
