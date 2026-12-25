@@ -161,12 +161,23 @@
       margin-bottom: 10px;
     }
 
+    /* Typography: prevent awkward mid-word line breaks */
+    h1, h2, h3 {
+      text-wrap: balance;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .ib {
+      display: inline-block;
+    }
+
     .page-hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      font-size: clamp(1.36rem, 3.2vw, 2.1rem);
       font-weight: 600;
-      line-height: 1.35;
-      letter-spacing: 0.03em;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
     }
 
     .page-hero p {
@@ -849,8 +860,33 @@
 
     .sec-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.22rem, 2.3vw, 1.5rem);
+      font-size: clamp(1.2rem, 2.3vw, 1.5rem);
       font-weight: 600;
+      line-height: 1.42;
+    }
+
+    .sec-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    .table-heading {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .table-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
     /* Timeline Filter & List */
@@ -933,10 +969,17 @@
 
     .tl-phase-head {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tl-phase-meta {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
     .tl-badge {
@@ -950,10 +993,18 @@
       color: var(--sage-dark);
     }
 
+    .tl-timing {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: 0.02em;
+    }
+
     .tl-phase h3 {
       font-family: var(--font-serif);
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 600;
+      line-height: 1.4;
     }
 
     .tl-tasks {
@@ -1362,7 +1413,7 @@
     <div class="page-hero">
       <div>
         <span class="page-eyebrow">冬の行事シミュレーター</span>
-        <h1>餅つき もち米・食材＆予算 計算ツール</h1>
+        <h1><span class="ib">餅つき</span> <span class="ib">もち米・食材＆予算</span> <span class="ib">計算ツール</span></h1>
         <p>大人・子ども・幼児の人数を入れるだけで、もち米（kg・升・袋数）からトッピング・汁物・備品、前日浸水からの段取りまでまとめて算出します。</p>
       </div>
     </div>
@@ -1585,7 +1636,8 @@
       <div class="sec-head">
         <div>
           <span class="sec-en">Timeline Guide</span>
-          <h2 class="sec-title">買い出しから片付けまで｜時系列段取りチェックリスト</h2>
+          <span class="sec-sub">買い出しから片付けまで</span>
+          <h2 class="sec-title"><span class="ib">時系列段取り</span><span class="ib">チェックリスト</span></h2>
         </div>
         <button type="button" class="btn-outline-sm" id="copyTimelineBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1612,8 +1664,8 @@
         <div class="tl-phase" data-phase="p1">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-phase-head">
-            <span class="tl-badge">PHASE 01</span>
-            <h3>1週間〜3日前｜買い出し・道具の点検</h3>
+            <div class="tl-phase-meta"><span class="tl-badge">PHASE 01</span><span class="tl-timing">1週間〜3日前</span></div>
+            <h3><span class="ib">買い出し・</span><span class="ib">道具の点検</span></h3>
           </div>
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>もち米と乾物・調味料・消耗品を買い出す（上の買い物リストを参照）</span></label>
@@ -1630,8 +1682,8 @@
         <div class="tl-phase" data-phase="p2">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-phase-head">
-            <span class="tl-badge">PHASE 02</span>
-            <h3>前日（夕方〜夜）｜もち米の研ぎと浸水</h3>
+            <div class="tl-phase-meta"><span class="tl-badge">PHASE 02</span><span class="tl-timing">前日（夕方〜夜）</span></div>
+            <h3><span class="ib">もち米の</span><span class="ib">研ぎと浸水</span></h3>
           </div>
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>もち米を1臼分（約1.5〜2升＝2.25〜3kg）ごとに小分けにして優しく研ぐ</span></label>
@@ -1649,8 +1701,8 @@
         <div class="tl-phase" data-phase="p3">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-phase-head">
-            <span class="tl-badge">PHASE 03</span>
-            <h3>当日 開始1〜2時間前｜水切り・湯沸かし・設営</h3>
+            <div class="tl-phase-meta"><span class="tl-badge">PHASE 03</span><span class="tl-timing">当日 開始1〜2時間前</span></div>
+            <h3><span class="ib">水切り・湯沸かし・</span><span class="ib">設営</span></h3>
           </div>
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>蒸す30〜60分前に1臼目のもち米をザルに上げ、しっかり水切りをする</span></label>
@@ -1667,8 +1719,8 @@
         <div class="tl-phase" data-phase="p4">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-phase-head">
-            <span class="tl-badge">PHASE 04</span>
-            <h3>当日（本番）｜蒸し・つき・ちぎり・配膳</h3>
+            <div class="tl-phase-meta"><span class="tl-badge">PHASE 04</span><span class="tl-timing">当日（本番）</span></div>
+            <h3><span class="ib">蒸し・つき・</span><span class="ib">ちぎり・配膳</span></h3>
           </div>
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>強火で40〜50分蒸す（途中で1回「打ち水」をするとムラなくふっくら仕上がる）</span></label>
@@ -1686,8 +1738,8 @@
         <div class="tl-phase" data-phase="p5">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-phase-head">
-            <span class="tl-badge">PHASE 05</span>
-            <h3>当日（終了後）｜片付け・余ったお餅の保存</h3>
+            <div class="tl-phase-meta"><span class="tl-badge">PHASE 05</span><span class="tl-timing">当日（終了後）</span></div>
+            <h3><span class="ib">片付け・余った</span><span class="ib">お餅の保存</span></h3>
           </div>
           <div class="tl-tasks">
             <label class="tl-task"><input type="checkbox"><span>臼と杵についたお餅が乾き切る前に、ぬるま湯とたわしで洗う（洗剤は使わない）</span></label>
@@ -1707,7 +1759,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-en">Calculation Basis</span>
-          <h2 class="sec-title">計算の基準と人数別 もち米・予算早見表</h2>
+          <h2 class="sec-title"><span class="ib">計算の基準と</span> <span class="ib">人数別 もち米・予算早見表</span></h2>
         </div>
       </div>
 
@@ -1726,7 +1778,8 @@
         </div>
       </div>
 
-      <h3 style="font-family:var(--font-serif); font-size:1.05rem; margin-bottom:12px;">人数別 もち米・蒸し回数・予算の早見表（大人6割・子ども4割／予備+10%想定）</h3>
+      <h3 class="table-heading"><span class="ib">人数別 もち米・蒸し回数・予算の</span><span class="ib">早見表</span></h3>
+      <p class="table-note">※大人6割・子ども4割／予備＋10%想定の目安</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1756,7 +1809,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-en">FAQ</span>
-          <h2 class="sec-title">餅つき準備でよくある質問</h2>
+          <h2 class="sec-title"><span class="ib">餅つき準備で</span><span class="ib">よくある質問</span></h2>
         </div>
       </div>
 
@@ -1808,7 +1861,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-en">Other Tools</span>
-          <h2 class="sec-title">他のイベントを計算する</h2>
+          <h2 class="sec-title"><span class="ib">他のイベントを</span><span class="ib">計算する</span></h2>
         </div>
       </div>
       <div class="related-grid">
@@ -2488,8 +2541,9 @@
         ``
       ];
       tlPhases.forEach(phase => {
+        const timing = phase.querySelector('.tl-timing')?.textContent || '';
         const heading = phase.querySelector('h3').textContent;
-        lines.push(`■ ${heading}`);
+        lines.push(`■ ${timing ? timing + '｜' : ''}${heading}`);
         phase.querySelectorAll('.tl-task').forEach(t => {
           const done = t.querySelector('input').checked;
           const txt = t.querySelector('span').textContent.trim();
