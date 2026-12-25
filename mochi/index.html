@@ -1952,7 +1952,7 @@
       const mochiUnitConfig = {
         bag14: { weight: 1.4, qtyUnit: '袋 (1.4kg)', unitWord: '1袋', label: 'もち米 1袋（1.4kg）の単価 (円)' },
         bag50: { weight: 5.0, qtyUnit: '袋 (5kg)',   unitWord: '1袋', label: 'もち米 1袋（5kg）の単価 (円)' },
-        bulk:  { weight: 0.5, qtyUnit: 'kg',         unitWord: '1kg', label: 'もち米 1kgあたりの単価 (円)' }
+        bulk:  { weight: 0.1, qtyUnit: 'kg',         unitWord: '1kg', label: 'もち米 1kgあたりの単価 (円)' }
       };
       const mConf = mochiUnitConfig[state.mochiUnit];
       const mUnitPrice = state.mochiPrices[state.mochiUnit];
@@ -1964,9 +1964,9 @@
 
       if (totalPeople > 0) {
         if (state.mochiUnit === 'bulk') {
-          mochiQty = Math.ceil(mochiKg * 2) / 2; // 0.5kg刻みで切り上げ
+          mochiQty = Math.max(0.1, round1(mochiKg)); // 必要量ピッタリ（0.1kg単位）
           mochiCost = Math.round(mochiQty * mUnitPrice);
-          mochiDetail = `必要量 ${round1(mochiKg)}kg（約${round1(mochiSho)}升 / ${Math.round(totalGo)}合）※0.5kg単位切り上げ`;
+          mochiDetail = `必要量そのまま（約${round1(mochiSho)}升 / ${Math.round(totalGo)}合）※店頭は0.5〜1kg単位が一般的`;
           mochiUnitPriceText = mochiQty !== 1 ? `1kg 約${fmtYen(mUnitPrice)}` : '';
         } else {
           mochiQty = Math.ceil(mochiKg / mConf.weight);
