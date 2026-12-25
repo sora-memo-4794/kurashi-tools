@@ -724,7 +724,8 @@
     .item-detail {
       font-size: 0.77rem;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 3px;
+      line-height: 1.5;
     }
 
     .item-right {
@@ -1963,16 +1964,21 @@
       let mochiUnitPriceText = '';
 
       if (totalPeople > 0) {
+        const reqKg = Math.max(0.1, round1(mochiKg));
         if (state.mochiUnit === 'bulk') {
-          mochiQty = Math.max(0.1, round1(mochiKg)); // 必要量ピッタリ（0.1kg単位）
+          mochiQty = reqKg; // 必要量ピッタリ（0.1kg単位）
           mochiCost = Math.round(mochiQty * mUnitPrice);
-          mochiDetail = `必要量そのまま（約${round1(mochiSho)}升 / ${Math.round(totalGo)}合）※店頭は0.5〜1kg単位が一般的`;
+          mochiDetail = `必要量 ${reqKg}kg（約${round1(mochiSho)}升）<br>※店頭では0.5〜1kg単位での購入が一般的です`;
           mochiUnitPriceText = mochiQty !== 1 ? `1kg 約${fmtYen(mUnitPrice)}` : '';
         } else {
           mochiQty = Math.ceil(mochiKg / mConf.weight);
           mochiCost = Math.round(mochiQty * mUnitPrice);
           const totalBuyKg = round1(mochiQty * mConf.weight);
-          mochiDetail = `必要量 ${round1(mochiKg)}kg（約${round1(mochiSho)}升 / ${Math.round(totalGo)}合）｜購入計 ${totalBuyKg}kg`;
+          const extraKg = round1(totalBuyKg - reqKg);
+          const bagNote = extraKg > 0
+            ? `袋単位のため計 ${totalBuyKg}kg（余り 約${extraKg}kg）`
+            : `袋単位でちょうど ${totalBuyKg}kg`;
+          mochiDetail = `必要量 ${reqKg}kg（約${round1(mochiSho)}升）<br>${bagNote}`;
           mochiUnitPriceText = mochiQty > 1 ? `${mConf.unitWord} 約${fmtYen(mUnitPrice)}` : '';
         }
       }
