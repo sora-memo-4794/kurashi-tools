@@ -1492,7 +1492,7 @@
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="adults" data-delta="-1" aria-label="大人を減らす">−</button>
-              <input type="number" inputmode="numeric" id="adults" class="step-input" value="15" min="0" max="500">
+              <input type="number" inputmode="numeric" id="adults" class="step-input" value="12" min="0" max="500">
               <button type="button" class="step-btn" data-target="adults" data-delta="1" aria-label="大人を増やす">＋</button>
             </div>
           </div>
@@ -1504,7 +1504,7 @@
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="kids" data-delta="-1" aria-label="子どもを減らす">−</button>
-              <input type="number" inputmode="numeric" id="kids" class="step-input" value="10" min="0" max="500">
+              <input type="number" inputmode="numeric" id="kids" class="step-input" value="8" min="0" max="500">
               <button type="button" class="step-btn" data-target="kids" data-delta="1" aria-label="子どもを増やす">＋</button>
             </div>
           </div>
@@ -1516,7 +1516,7 @@
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="toddlers" data-delta="-1" aria-label="幼児を減らす">−</button>
-              <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="5" min="0" max="500">
+              <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="2" min="0" max="500">
               <button type="button" class="step-btn" data-target="toddlers" data-delta="1" aria-label="幼児を増やす">＋</button>
             </div>
           </div>
@@ -1616,7 +1616,7 @@
               </div>
               <div>
                 <h2>用意する買い物リスト</h2>
-                <span id="summarySubtitle">合計 30名分（大人15・子ども10・幼児5）</span>
+                <span id="summarySubtitle">合計 22名分（大人12・子ども8・幼児2）</span>
               </div>
             </div>
             <div class="action-bar">
@@ -1641,8 +1641,8 @@
           <div class="metrics-strip">
             <div class="metric-box">
               <div class="metric-label">必要なもち米</div>
-              <div class="metric-val" id="metricMochiKg">4.6<small>kg</small></div>
-              <div class="metric-sub" id="metricMochiUnit">約 3.1升（31合）</div>
+              <div class="metric-val" id="metricMochiKg">3.6<small>kg</small></div>
+              <div class="metric-sub" id="metricMochiUnit">約 2.4升（24合）</div>
             </div>
             <div class="metric-box">
               <div class="metric-label">蒸し・つきの回数目安</div>
@@ -1651,8 +1651,8 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">合計予算の目安</div>
-              <div class="metric-val" id="metricTotalCost">¥9,720</div>
-              <div class="metric-sub" id="metricPerPerson">1人あたり 約324円</div>
+              <div class="metric-val" id="metricTotalCost">¥6,700</div>
+              <div class="metric-sub" id="metricPerPerson">1人あたり 約305円</div>
             </div>
           </div>
         </div>
@@ -1953,12 +1953,13 @@
           </div>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <div class="related-card is-soon">
+        <a href="../curry/" class="related-card">
           <div>
             大人数カレー 分量計算
-            <span class="card-sub">準備中（通年向け）</span>
+            <span class="card-sub">公開中（通年向け）</span>
           </div>
-        </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
         <div class="related-card is-soon">
           <div>
             豚汁・おでん 具材計算
@@ -1987,6 +1988,7 @@
         <div class="footer-links">
           <a href="../">トップページ</a>
           <a href="../bbq/">BBQ計算</a>
+          <a href="../curry/">カレー計算</a>
           <button type="button" data-modal="privacy">プライバシーポリシー</button>
           <button type="button" data-modal="disclaimer">免責事項・運営者情報</button>
           <button type="button" data-modal="contact">お問い合わせ</button>
@@ -2001,10 +2003,10 @@
     <div class="sticky-nums">
       <span class="sticky-label">合計予算の目安</span>
       <div class="sticky-price-line">
-        <strong id="stickyCost">¥9,720</strong>
-        <span class="sticky-per" id="stickyPerPerson">（1人 約324円）</span>
+        <strong id="stickyCost">¥6,700</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1人 約305円）</span>
       </div>
-      <span class="sticky-sub" id="stickyMochi">もち米 4.6kg（約3.1升）</span>
+      <span class="sticky-sub" id="stickyMochi">もち米 3.6kg（約2.4升）</span>
     </div>
     <button type="button" class="btn-action-main" id="stickyCopyBtn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2040,9 +2042,9 @@
 
     // State
     const state = {
-      adults: 15,
-      kids: 10,
-      toddlers: 5,
+      adults: 12,
+      kids: 8,
+      toddlers: 2,
       appetite: 1.0,
       buffer: 0.1,
       mochiUnit: 'bag14',
@@ -2287,26 +2289,29 @@
         }
       }
 
-      // 4. 消耗品・衛生備品
+      // 4. 消耗品・衛生備品（取り分け・落とした場合の予備ゆとり込み）
       const supplyItems = [];
       if (totalPeople > 0) {
         const katakuri = Math.max(1, Math.ceil(mochiKg / 5));
-        const plates = Math.ceil((totalPeople * 1.4) / 20);
-        const chopsticks = Math.ceil((totalPeople * 1.3) / 50);
+        const platesReq = Math.ceil(totalPeople * 1.8 + 5);
+        const plates = Math.ceil(platesReq / 20);
+        const chopsticksReq = Math.ceil(totalPeople * 1.5 + 5);
+        const chopsticks = Math.ceil(chopsticksReq / 50);
         const wrap = Math.max(1, Math.ceil(totalPeople / 35));
-        const bowls = state.soup !== 'none' ? Math.ceil((totalPeople * 1.2) / 20) : 0;
+        const bowlsReq = state.soup !== 'none' ? Math.ceil(totalPeople * 1.3 + 3) : 0;
+        const bowls = bowlsReq > 0 ? Math.ceil(bowlsReq / 20) : 0;
 
         supplyItems.push(
           { id: 'sup_katakuri', name: '片栗粉（もちとり粉）', detail: 'ちぎりトレー・のし台に敷く用', qtyNum: katakuri, qtyUnit: '袋 (250g)', price: katakuri * 160, unitPriceText: katakuri > 1 ? `1袋 約${fmtYen(160)}` : '' },
-          { id: 'sup_plates', name: '使い捨て紙皿・フードパック', detail: '20枚入換算（予備含む）', qtyNum: plates, qtyUnit: 'パック', price: plates * 220, unitPriceText: plates > 1 ? `1パック 約${fmtYen(220)}` : '' },
-          { id: 'sup_chopsticks', name: '割り箸（50膳入）', detail: '予備・スタッフ分含む', qtyNum: chopsticks, qtyUnit: '袋', price: chopsticks * 160, unitPriceText: chopsticks > 1 ? `1袋 約${fmtYen(160)}` : '' },
+          { id: 'sup_plates', name: '使い捨て紙皿・フードパック（20枚入）', detail: `必要目安 約${platesReq}枚（1人1.8枚＋取り分け・予備5枚）｜計${plates * 20}枚`, qtyNum: plates, qtyUnit: 'パック', price: plates * 220, unitPriceText: plates > 1 ? `1パック 約${fmtYen(220)}` : '' },
+          { id: 'sup_chopsticks', name: '割り箸（50膳入）', detail: `必要目安 約${chopsticksReq}膳（1人1.5膳＋取り分け・予備5膳）｜計${chopsticks * 50}膳`, qtyNum: chopsticks, qtyUnit: '袋', price: chopsticks * 160, unitPriceText: chopsticks > 1 ? `1袋 約${fmtYen(160)}` : '' },
           { id: 'sup_wrap', name: '食品用ラップ・持ち帰り袋', detail: '余り保存・衛生管理用', qtyNum: wrap, qtyUnit: '本', price: wrap * 280, unitPriceText: wrap > 1 ? `1本 約${fmtYen(280)}` : '' }
         );
         if (bowls > 0) {
           supplyItems.push({
             id: 'sup_bowls',
             name: '耐熱お椀（汁物用・20個入）',
-            detail: 'お雑煮・豚汁の配膳用',
+            detail: `必要目安 約${bowlsReq}個（予備含む）｜計${bowls * 20}個`,
             qtyNum: bowls,
             qtyUnit: 'パック',
             price: bowls * 260,
