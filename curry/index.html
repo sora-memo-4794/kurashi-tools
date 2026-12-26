@@ -1,1 +1,2771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>大人数カレー 分量＆ルー箱数 計算シミュレーター | くらしの行事計算帳</title>
+  <meta name="description" content="合宿・キャンプ・子ども会・町内会の大人数カレーを人数から一発計算。甘口・中辛のルー箱数（8皿・12皿・業務用1kg）、お米の合数と炊飯回数、お肉・玉ねぎ・じゃがいも・にんじんの個数、寸胴鍋サイズと水量、予算目安まで自動算出します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F4F6F3;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EBEFE9;
+      --sage: #4A6B5D;
+      --sage-dark: #385347;
+      --sage-light: #E6EFEA;
+      --birch: #C68B59;
+      --birch-light: #F7EFE7;
+      --terracotta: #B8644B;
+      --terracotta-dark: #9B503A;
+      --terracotta-light: #F8ECE7;
+      --text-main: #2C302E;
+      --text-sub: #5B6460;
+      --text-muted: #86908B;
+      --border: #DCE2DC;
+      --shadow-sm: 0 2px 10px rgba(44, 48, 46, 0.04);
+      --shadow-md: 0 10px 30px rgba(44, 48, 46, 0.07);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-serif: 'Shippori Mincho', serif;
+      --font-sans: 'Zen Kaku Gothic New', sans-serif;
+      --font-num: 'Outfit', sans-serif;
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 124px;
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+    }
+
+    a { color: inherit; text-decoration: none; touch-action: manipulation; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .ib { display: inline-block; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 246, 243, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220, 226, 220, 0.8);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .header-nav a:hover { color: var(--sage); }
+
+    @media (max-width: 680px) {
+      .header-inner { height: 56px; gap: 8px; }
+      .brand { font-size: 0.94rem; gap: 7px; }
+      .brand-icon { width: 26px; height: 26px; border-radius: 7px; }
+      .header-nav { gap: 12px; font-size: 0.78rem; }
+      .header-nav .hide-sm { display: none; }
+    }
+
+    /* Breadcrumb & Page Hero */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 18px 0 6px;
+    }
+
+    .breadcrumb a:hover { color: var(--sage); text-decoration: underline; }
+
+    .page-hero {
+      padding: 10px 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8A5A2B;
+      background: var(--birch-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.48rem, 3.2vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.03em;
+    }
+
+    .page-hero p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-top: 8px;
+      max-width: 680px;
+    }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(310px, 345px) 1fr;
+        gap: 28px;
+      }
+      .input-panel {
+        position: sticky;
+        top: 80px;
+      }
+    }
+
+    /* Input Panel */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .panel-title svg { color: var(--sage); flex-shrink: 0; }
+
+    .field-group { margin-bottom: 22px; }
+    .field-group:last-child { margin-bottom: 0; }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Stepper Rows */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .stepper-row:last-child { margin-bottom: 0; }
+
+    .stepper-info strong {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .stepper-info span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .step-btn:hover { border-color: var(--sage); color: var(--sage); }
+    .step-btn:active { transform: scale(0.95); }
+
+    .step-input {
+      width: 52px;
+      height: 34px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      font-family: var(--font-num);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .step-input:focus {
+      outline: 2px solid var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    /* Segmented Controls */
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-base);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .seg-btn {
+      padding: 8px 6px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: all 0.18s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--sage);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .seg-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .seg-btn.active .seg-sub { color: var(--sage-dark); opacity: 0.85; }
+
+    /* Inline Unit Price Accordion right under Roux Buy Method */
+    .price-details {
+      margin-top: 10px;
+      background: #F9FAF8;
+      border: 1px solid #E4EAE4;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .price-details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .price-details summary::-webkit-details-marker { display: none; }
+    .price-details[open] summary svg { transform: rotate(180deg); }
+    .price-details summary svg { transition: transform 0.2s ease; color: var(--sage); }
+
+    .price-inline {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price-inline label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .price-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-input-wrap input {
+      width: 112px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: var(--font-num);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .price-input-wrap input:focus {
+      outline: 2px solid var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    .price-input-wrap span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Option Chips */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .chip-btn.active .chip-dot { background: var(--sage); }
+
+    /* Main Shopping List Hero Panel */
+    .shopping-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .shopping-header {
+      background: linear-gradient(135deg, #4A6B5D 0%, #385347 100%);
+      color: #fff;
+      padding: 26px 28px 24px;
+    }
+
+    .shopping-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .shopping-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shopping-heading-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .shopping-heading h2 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .shopping-heading span {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-action-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: background 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-action-main:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-action-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-action-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Summary Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metrics-strip .metric-box:last-child {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .metrics-strip .metric-box:last-child {
+        grid-column: auto;
+      }
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      opacity: 0.88;
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-family: var(--font-num);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .metric-val small {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      margin-left: 3px;
+      opacity: 0.9;
+    }
+
+    .metric-sub {
+      font-size: 0.72rem;
+      opacity: 0.84;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      padding: 14px 28px;
+      background: #F9FAF8;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 140px;
+      height: 8px;
+      background: #E2E7E1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .reset-checks {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    .reset-checks:hover { color: var(--terracotta); }
+
+    /* Shopping Categories */
+    .shopping-body { padding: 24px 28px 28px; }
+
+    .fallback-note {
+      text-align: center;
+      color: var(--text-sub);
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      padding: 24px 18px;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .shopping-header, .progress-bar-wrap, .shopping-body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    .shop-category { margin-bottom: 26px; }
+    .shop-category:last-child { margin-bottom: 0; }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .cat-count {
+      font-family: var(--font-num);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg-base);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 15px;
+      border: 1px solid #E5EAE4;
+      border-radius: 12px;
+      background: #FCFDFA;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .shop-item:hover { border-color: #C7D3C9; background: #FFFFFF; }
+
+    .shop-item.checked {
+      background: #F4F6F3;
+      border-color: transparent;
+      opacity: 0.62;
+    }
+
+    .shop-item.checked .item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.6px solid #B8C3BA;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .shop-item.checked .custom-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .item-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-detail {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.48;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .qty-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 100, 75, 0.22);
+      font-family: var(--font-num);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .qty-badge.is-primary {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+      font-size: 1.2rem;
+      padding: 7px 14px;
+    }
+
+    .qty-badge small {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .item-price-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 92px;
+      line-height: 1.25;
+    }
+
+    .price-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 1px;
+    }
+
+    .item-price {
+      font-family: var(--font-num);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .unit-price {
+      font-size: 0.69rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: nowrap;
+      background: var(--bg-base);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 540px) {
+      .shop-item {
+        flex-wrap: wrap;
+        padding: 12px 13px;
+      }
+      .item-right {
+        width: 100%;
+        justify-content: flex-end;
+        padding-left: 34px;
+      }
+    }
+
+    /* Ad Slot Wrapper (Reserved for future AdSense placement) */
+    .ad-slot {
+      margin-top: 28px;
+      min-height: 0;
+    }
+
+    /* Section Block (Timeline, Guide, FAQ) */
+    .content-section {
+      margin-top: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 600px) {
+      .content-section { padding: 24px 18px; }
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-en {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .sec-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* Timeline Filter & List */
+    .tl-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tl-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tl-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg-base);
+      transition: all 0.18s ease;
+    }
+
+    .tl-tab.active { background: var(--sage); color: #fff; }
+
+    .btn-outline-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline-sm:hover { background: var(--sage); color: #fff; }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #DCE4DD;
+    }
+
+    .tl-phase {
+      position: relative;
+      background: #FAFBF9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .tl-phase.hidden { display: none; }
+
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 22px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--sage);
+    }
+
+    .tl-phase-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tl-head-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tl-badge {
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+    }
+
+    .tl-timing {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .tl-phase h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .tl-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .tl-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.89rem;
+      cursor: pointer;
+    }
+
+    .tl-task input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: var(--sage);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .tl-task.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    .tl-caution {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--birch-light);
+      border-left: 3px solid var(--birch);
+      font-size: 0.83rem;
+      color: #5C432D;
+    }
+
+    .tl-caution svg { flex-shrink: 0; margin-top: 2px; color: var(--terracotta); }
+
+    /* Reference Table & Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .guide-box {
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .guide-box h4 { font-size: 0.9rem; color: var(--sage-dark); margin-bottom: 6px; }
+    .guide-box p { font-size: 0.84rem; color: var(--text-sub); }
+
+    .table-caption {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .table-caption small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #EAEFEA;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    td.num { font-family: var(--font-num); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #FAFBF9;
+    }
+
+    .faq-q svg { flex-shrink: 0; color: var(--sage); transition: transform 0.2s ease; }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+    .faq-a-inner {
+      padding: 14px 18px 18px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      border-top: 1px solid #EEF1EE;
+    }
+
+    /* Cross-Link Section */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .related-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    a.related-card:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+      background: #fff;
+    }
+
+    .card-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .related-card.is-soon {
+      opacity: 0.68;
+      cursor: default;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      background: #E9EEE8;
+      border-top: 1px solid var(--border);
+      padding: 40px 0 32px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+
+    .footer-links a, .footer-links button {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-links a:hover, .footer-links button:hover { color: var(--sage); }
+
+    .copyright {
+      padding-top: 16px;
+      border-top: 1px solid rgba(44, 48, 46, 0.08);
+      font-family: var(--font-num);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Sticky Bar */
+    .mobile-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-sticky { display: none; }
+    }
+
+    .sticky-nums {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sticky-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .sticky-price-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 5px;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .sticky-price-line strong {
+      font-family: var(--font-num);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+    }
+
+    .sticky-per {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .sticky-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-sticky .btn-action-main {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 40, 37, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 { font-family: var(--font-serif); font-size: 1.2rem; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--bg-base); display: grid; place-items: center;
+    }
+
+    .modal-body h4 { font-size: 0.92rem; color: var(--sage); margin: 16px 0 6px; }
+    .modal-body p { font-size: 0.86rem; color: var(--text-sub); margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 108px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #2C302E;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 900px) { .toast { bottom: 28px; } }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Styles (A4 Optimized) */
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        padding-bottom: 0;
+        font-size: 11pt;
+      }
+      header, .breadcrumb, .input-panel, .action-bar, .progress-bar-wrap,
+      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      .workspace { display: block; }
+      .shopping-panel, .content-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-top: 14px;
+      }
+      .shopping-header {
+        background: #f2f4f2 !important;
+        color: #111 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .metric-box { border: 1px solid #bbb; background: #fff; }
+      .qty-badge, .qty-badge.is-primary {
+        background: #eee !important;
+        color: #111 !important;
+        border: 1px solid #888 !important;
+      }
+      .tl-phase.hidden { display: block !important; }
+      .tl-phase { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9"/>
+            <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
+            <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
+          </svg>
+        </span>
+        くらしの行事計算帳
+      </a>
+      <nav class="header-nav">
+        <a href="#timeline">時系列段取り</a>
+        <a href="#guide" class="hide-sm">早見表・基準</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a href="../">トップへ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../">トップ</a>
+      <span>/</span>
+      <span>大人数カレー 分量＆ルー箱数計算</span>
+    </nav>
+
+    <div class="page-hero">
+      <div>
+        <span class="page-eyebrow">通年の行事シミュレーター</span>
+        <h1><span class="ib">大人数カレー</span> <span class="ib">分量＆ルー箱数</span> <span class="ib">計算ツール</span></h1>
+        <p>大人・子ども・幼児の人数を入れるだけで、甘口・中辛のルー箱数、お米の合数と炊飯回数、お肉や野菜の個数、寸胴鍋サイズと水量まで一発算出します。</p>
+      </div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <!-- Left: Input Panel -->
+      <aside class="panel-card input-panel" aria-label="条件の入力">
+        <div class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          参加人数と条件を設定
+        </div>
+
+        <!-- People -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>参加人数</span>
+            <span class="field-hint">皿数とお米の合数を算出</span>
+          </div>
+
+          <div class="stepper-row">
+            <div class="stepper-info">
+              <strong>大人</strong>
+              <span>中学生以上（1.0皿 / 米0.65合）</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="adults" data-delta="-1" aria-label="大人を減らす">−</button>
+              <input type="number" inputmode="numeric" id="adults" class="step-input" value="15" min="0" max="500">
+              <button type="button" class="step-btn" data-target="adults" data-delta="1" aria-label="大人を増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="stepper-row">
+            <div class="stepper-info">
+              <strong>子ども</strong>
+              <span>小学生（0.7皿 / 米0.45合）</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="kids" data-delta="-1" aria-label="子どもを減らす">−</button>
+              <input type="number" inputmode="numeric" id="kids" class="step-input" value="10" min="0" max="500">
+              <button type="button" class="step-btn" data-target="kids" data-delta="1" aria-label="子どもを増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="stepper-row">
+            <div class="stepper-info">
+              <strong>幼児</strong>
+              <span>未就学児（0.4皿 / 米0.25合）</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="toddlers" data-delta="-1" aria-label="幼児を減らす">−</button>
+              <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="5" min="0" max="500">
+              <button type="button" class="step-btn" data-target="toddlers" data-delta="1" aria-label="幼児を増やす">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appetite -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>食べる量・おかわり目安</span>
+          </div>
+          <div class="seg-group" id="appetiteGroup">
+            <button type="button" class="seg-btn" data-val="0.85">控えめ</button>
+            <button type="button" class="seg-btn active" data-val="1.0">ふつう</button>
+            <button type="button" class="seg-btn" data-val="1.25">おかわり多め</button>
+          </div>
+        </div>
+
+        <!-- Spice / Pot Split -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>辛さ・鍋の分け方</span>
+          </div>
+          <div class="seg-group" id="spiceGroup">
+            <button type="button" class="seg-btn" data-val="sweet">
+              全部甘口
+              <span class="seg-sub">1鍋</span>
+            </button>
+            <button type="button" class="seg-btn active" data-val="split">
+              甘口＋中辛
+              <span class="seg-sub">2鍋で作成</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="medium">
+              全部中辛
+              <span class="seg-sub">1鍋</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Roux Type + Direct Unit Price Accordion -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>カレールーの買い方</span>
+            <span class="field-hint">市販箱／業務用</span>
+          </div>
+          <div class="seg-group" id="rouxTypeGroup">
+            <button type="button" class="seg-btn active" data-val="box8">
+              8皿分/箱
+              <span class="seg-sub">標準サイズ</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="box12">
+              12皿分/箱
+              <span class="seg-sub">大箱</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="bulk1k">
+              業務用1kg
+              <span class="seg-sub">約50皿分</span>
+            </button>
+          </div>
+
+          <details class="price-details">
+            <summary>
+              <span>カレールーの単価を変更する（任意）</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="price-inline">
+              <label for="priceRoux" id="priceRouxLabel">カレールー 1箱（8皿分）の単価 (円)</label>
+              <div class="price-input-wrap">
+                <input type="number" inputmode="numeric" id="priceRoux" value="260" step="10" min="0">
+                <span id="priceRouxUnit">円 / 1箱</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Meat Type -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>使うお肉</span>
+          </div>
+          <div class="seg-group" id="meatGroup">
+            <button type="button" class="seg-btn active" data-val="pork">豚肉</button>
+            <button type="button" class="seg-btn" data-val="chicken">鶏肉</button>
+            <button type="button" class="seg-btn" data-val="beef">牛肉</button>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>付け合わせ・備品</span>
+            <span class="field-hint">複数選択可</span>
+          </div>
+          <div class="chip-grid" id="optionGroup">
+            <button type="button" class="chip-btn active" data-key="fukujin"><span class="chip-dot"></span>福神漬け</button>
+            <button type="button" class="chip-btn" data-key="salad"><span class="chip-dot"></span>ミニサラダ</button>
+            <button type="button" class="chip-btn" data-key="topping"><span class="chip-dot"></span>トッピング</button>
+            <button type="button" class="chip-btn active" data-key="rice"><span class="chip-dot"></span>お米を含める</button>
+            <button type="button" class="chip-btn active" data-key="supplies"><span class="chip-dot"></span>消耗品を含める</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Shopping List Hero Panel -->
+      <section class="shopping-panel" aria-label="用意する買い物リスト">
+        <div class="shopping-header">
+          <div class="shopping-header-top">
+            <div class="shopping-heading">
+              <div class="shopping-heading-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              </div>
+              <div>
+                <h2>用意する買い物リスト</h2>
+                <span id="summarySubtitle">合計 30名分（大人15・子ども10・幼児5）</span>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button type="button" class="btn-action-main" id="copyShoppingBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                LINE・メモ用にコピー
+              </button>
+              <button type="button" class="btn-action-ghost" id="printBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                印刷 / PDF保存
+              </button>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <div class="metric-label">カレールー・お米目安</div>
+              <div class="metric-val" id="metricRoux">4<small>箱</small></div>
+              <div class="metric-sub" id="metricRiceSub">お米 約16合（2.3kg）・5合炊き4回</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">水量・寸胴鍋の目安</div>
+              <div class="metric-val" id="metricWater">3.2<small>L</small></div>
+              <div class="metric-sub" id="metricPotSub">甘口22cm・中辛24cm（2鍋）</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">合計予算の目安</div>
+              <div class="metric-val" id="metricTotalCost">¥10,125</div>
+              <div class="metric-sub" id="metricPerPerson">1人あたり 約338円</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-info">
+            <span>買い物チェック進捗</span>
+            <strong id="progressText">0 / 0 完了</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <button type="button" class="reset-checks" id="resetChecksBtn">チェックをリセット</button>
+        </div>
+
+        <div class="shopping-body" id="shoppingBody">
+          <div class="fallback-note">
+            <strong style="display:block; color:#385347; margin-bottom:4px;">買い物リストを表示しています…</strong>
+            iPhoneの「ファイル」アプリの簡易プレビュー画面では計算プログラムが動かないためリストが表示されません。<br>
+            SafariやChromeなどのブラウザから開いてご確認ください。
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Ad Slot 1 (Between Shopping List and Timeline) -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <!-- Timeline Section -->
+    <section class="content-section" id="timeline">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">Timeline Guide</span>
+          <h2 class="sec-title">
+            <span class="ib">買い出しから</span><span class="ib">片付けまで</span>
+            <span class="sec-sub">時系列段取りチェックリスト</span>
+          </h2>
+        </div>
+        <button type="button" class="btn-outline-sm" id="copyTimelineBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          段取りをLINE用にコピー
+        </button>
+      </div>
+
+      <div class="tl-controls">
+        <div class="tl-tabs" id="tlTabs" role="tablist">
+          <button type="button" class="tl-tab active" data-phase="all">すべて表示</button>
+          <button type="button" class="tl-tab" data-phase="p1">事前準備</button>
+          <button type="button" class="tl-tab" data-phase="p2">前日仕込み</button>
+          <button type="button" class="tl-tab" data-phase="p3">炊飯・調理開始</button>
+          <button type="button" class="tl-tab" data-phase="p4">仕上げ・配膳</button>
+          <button type="button" class="tl-tab" data-phase="p5">保存・片付け</button>
+        </div>
+      </div>
+
+      <div class="timeline" id="timelineList">
+        <!-- Phase 1 -->
+        <div class="tl-phase" data-phase="p1">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 01</span>
+              <span class="tl-timing">1週間〜3日前</span>
+            </div>
+            <h3>鍋・炊飯器・コンロの容量確認</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>寸胴鍋のサイズ・個数（甘口と中辛を分ける場合は2鍋）と、お玉・木べらの数を点検する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>炊飯器の容量（5合炊き・1升炊き・ガス炊飯器）と電源ブレーカーの容量を確認する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>カレールー・お米・油・福神漬け・使い捨て紙皿とスプーンを先に買い揃えておく</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>家庭用炊飯器を複数台同時に同じコンセントへ繋ぐとブレーカーが落ちやすくなります。電源の系統を分けるか、時間差で炊いて保温ジャー・発泡スチロール箱で保温しましょう。</div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="tl-phase" data-phase="p2">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 02</span>
+              <span class="tl-timing">前日</span>
+            </div>
+            <h3>生鮮食材の買い出しと下ごしらえ</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>お肉と野菜（玉ねぎ・じゃがいも・にんじん）を買い出し、お肉はチルド室で保冷する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>可能であれば玉ねぎとにんじんは食べやすくカットし、密閉袋で冷蔵保存しておく</span></label>
+            <label class="tl-task"><input type="checkbox"><span>じゃがいもは変色を防ぐため当日朝に切るか、皮をむいて水に浸して冷蔵する</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>前日にカレーを煮込んで常温に放置すると、加熱に強い食中毒菌（ウェルシュ菌）が増殖する原因になります。調理は当日に行うのが最も安全です。</div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="tl-phase" data-phase="p3">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 03</span>
+              <span class="tl-timing">当日 調理開始1〜2時間前</span>
+            </div>
+            <h3>お米の浸水・炊飯と具材の炒め</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>お米を研いで30分以上浸水させ、配膳時間に間に合うよう早めに炊飯をスタートする</span></label>
+            <label class="tl-task"><input type="checkbox"><span>寸胴鍋に油を熱し、お肉と玉ねぎ・にんじんを数回に分けてしっかり炒める</span></label>
+            <label class="tl-task"><input type="checkbox"><span>水を入れ（大量調理は箱表示より1〜2割控えめが目安）、中火〜弱火でアクを取りながら煮込む</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>大量調理の寸胴鍋は水分が蒸発しにくく、野菜からも水分が多く出るため、箱の表示通りに水を入れるとシャバシャバになりがちです。水は控えめから始めて最後に調整しましょう。</div>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="tl-phase" data-phase="p4">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 04</span>
+              <span class="tl-timing">当日 仕上げ・配膳</span>
+            </div>
+            <h3>ルー投入・とろみ調整・盛り付け</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>じゃがいもは煮崩れ防止のため、にんじんが柔らかくなってから入れて10〜15分ほど煮る</span></label>
+            <label class="tl-task"><input type="checkbox"><span>いったん火を止め、カレールーを少しずつ割り入れてダマにならないよう完全に溶かす</span></label>
+            <label class="tl-task"><input type="checkbox"><span>極弱火にして鍋底を木べらでこするように混ぜながら、10分ほどとろみをつける</span></label>
+            <label class="tl-task"><input type="checkbox"><span>「ご飯担当」「ルー担当」「福神漬け・サラダ担当」で流れ作業にすると行列ができにくい</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>ルーを入れたあとに強火にすると鍋底が一気に焦げつきます。焦げてしまった場合は底をかき混ぜず、上澄みの美味しい部分だけを別の鍋へ移し替えてください。</div>
+          </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="tl-phase" data-phase="p5">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 05</span>
+              <span class="tl-timing">当日 終了後</span>
+            </div>
+            <h3>余りの冷却保存と鍋の洗浄</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>余ったカレーを保存する場合は、浅い容器に小分けして氷水などで急速に冷やしてから冷蔵・冷凍する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>鍋や調理器具についたカレーの油汚れは、洗う前にキッチンペーパーやヘラで拭き取る</span></label>
+            <label class="tl-task"><input type="checkbox"><span>ぬるま湯と食器用洗剤で洗浄し、排水溝の詰まりや臭い残りを防ぐ</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>大鍋のまま放置すると中心部の温度が下がるまでに何時間もかかり食中毒のリスクが高まります。夏場は持ち帰りを控え、食べ切れる量を作るのが安心です。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide & Reference Table -->
+    <section class="content-section seo-hide-print" id="guide">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">Calculation Basis</span>
+          <h2 class="sec-title">
+            <span class="ib">計算の基準と</span><span class="ib">人数別早見表</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h4>1人前の皿数・お米の基準</h4>
+          <p>大人<strong>1.0皿（米0.65合）</strong>、小学生<strong>0.7皿（米0.45合）</strong>、幼児<strong>0.4皿（米0.25合）</strong>を「ふつう」の基準にしています。1合＝約150g（炊き上がり約330g）換算です。</p>
+        </div>
+        <div class="guide-box">
+          <h4>大量調理の水量と寸胴鍋サイズ</h4>
+          <p>大量調理では蒸発が少ないため、水は<strong>1皿あたり約130ml</strong>（箱表示の1〜2割控えめ）で算出。吹きこぼれを防ぐため、容量に余裕のある寸胴鍋サイズを目安表示しています。</p>
+        </div>
+        <div class="guide-box">
+          <h4>お肉・基本野菜の配分</h4>
+          <p>1皿あたり<strong>お肉65g・玉ねぎ0.4個・じゃがいも0.4個・にんじん0.2本</strong>を基準に、スーパーで買いやすい100g・個数単位で切り上げ計算しています。</p>
+        </div>
+      </div>
+
+      <h3 class="table-caption">
+        人数別 ルー箱数・お米・寸胴鍋・予算の早見表
+        <small>大人6割・子ども4割／甘口＋中辛(2鍋)・8皿分箱・豚肉・福神漬け＆お米＆消耗品込み想定</small>
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>参加人数</th>
+              <th>ルー（8皿箱）</th>
+              <th>お米（合 / kg）</th>
+              <th>お肉目安</th>
+              <th>水量目安</th>
+              <th>合計予算目安</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>10人</strong>（家族・友人）</td><td class="num">2 箱（甘1・中1）</td><td class="num">6 合（0.8kg）</td><td class="num">0.6 kg</td><td class="num">約 1.1 L</td><td class="num">約 4,300円</td></tr>
+            <tr><td><strong>20人</strong>（大家族・グループ）</td><td class="num">3 箱（甘1・中2）</td><td class="num">11 合（1.6kg）</td><td class="num">1.2 kg</td><td class="num">約 2.2 L</td><td class="num">約 7,700円</td></tr>
+            <tr><td><strong>30人</strong>（子ども会・小規模）</td><td class="num">4 箱（甘1・中3）</td><td class="num">17 合（2.5kg）</td><td class="num">1.7 kg</td><td class="num">約 3.3 L</td><td class="num">約 10,500円</td></tr>
+            <tr><td><strong>50人</strong>（合宿・町内会）</td><td class="num">6 箱（甘2・中4）</td><td class="num">28 合（4.1kg）</td><td class="num">2.8 kg</td><td class="num">約 5.5 L</td><td class="num">約 16,700円</td></tr>
+            <tr><td><strong>80人</strong>（学校・地域行事）</td><td class="num">9 箱（甘3・中6）</td><td class="num">44 合（6.6kg）</td><td class="num">4.5 kg</td><td class="num">約 8.8 L</td><td class="num">約 26,000円</td></tr>
+            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">12 箱（甘4・中8）</td><td class="num">55 合（8.2kg）</td><td class="num">5.6 kg</td><td class="num">約 11.0 L</td><td class="num">約 32,300円</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ad Slot 2 (Between Guide and FAQ) -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <!-- FAQ -->
+    <section class="content-section seo-hide-print" id="faq">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">FAQ</span>
+          <h2 class="sec-title">大人数カレーでよくある質問</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>大量に作るとき、水の量はルーの箱に書いてある通りでいいですか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">箱の表示（1皿あたり約140〜150ml）そのままに入れると、寸胴鍋では水分が飛びにくくシャバシャバになりやすいです。<strong>表示の1〜2割控えめ（1皿あたり約125〜130ml）</strong>からスタートし、ルーを溶かして濃度を見ながら足りなければお湯を足すのが失敗しないコツです。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>甘口と中辛を分けるとき、必ず鍋は2つ必要ですか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">具材の煮込みまでは大きな鍋1つで行い、<strong>ルーを入れる直前に甘口用と中辛用で2つの鍋に取り分ける</strong>と効率的です。どうしても鍋が1つしかない場合は「全部甘口」で作って、大人用にガラムマサラや辛味スパイス・一味唐辛子を用意すると手早く対応できます。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>5合炊き・1升炊きの炊飯器で、それぞれ何人分炊けますか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">大人1人あたり約0.65合（ご飯約210g）、子ども約0.45合で計算すると、<strong>5合炊き1回で約8〜9人分、1升（10合）炊き1回で約16〜18人分</strong>が目安です。30人以上になる場合は炊飯器を2台用意するか、パックご飯を併用すると配膳時間に余裕が持てます。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>じゃがいもの煮崩れや、鍋底の焦げ付きを防ぐコツは？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">じゃがいもは煮崩れしにくい<strong>メークイン</strong>を選び、少し大きめに切って他の野菜が柔らかくなってから投入します。焦げ付き防止は「ルーを入れる前に必ず火を止めること」「再加熱は極弱火にして木べらで底を絶えず混ぜること」の2点が鉄則です。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>夏場の合宿やキャンプでカレーを作るときの食中毒対策は？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">大鍋カレーで最も注意すべきなのは加熱に強い<strong>ウェルシュ菌</strong>です。前日からの作り置きや常温放置は避け、当日調理して食べ切るのが基本です。やむを得ず残りを保存する場合は、大鍋のままにせず浅い容器へ小分けして保冷剤・氷水で一気に冷やしてから冷蔵庫へ入れてください。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross Navigation -->
+    <section class="content-section seo-hide-print">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">Other Tools</span>
+          <h2 class="sec-title">他のイベントを計算する</h2>
+        </div>
+      </div>
+      <div class="related-grid">
+        <a href="../" class="related-card">
+          <div>
+            すべての計算ツール一覧
+            <span class="card-sub">トップページへ戻る</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="../mochi/" class="related-card">
+          <div>
+            餅つき 食材＆予算計算
+            <span class="card-sub">公開中（冬向け）</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="../bbq/" class="related-card">
+          <div>
+            BBQ・キャンプ 食材＆炭計算
+            <span class="card-sub">公開中（春〜秋向け）</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <div class="related-card is-soon">
+          <div>
+            豚汁・おでん 具材計算
+            <span class="card-sub">準備中（冬向け）</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="../" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-9"/>
+                <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
+                <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
+              </svg>
+            </span>
+            くらしの行事計算帳
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../mochi/">餅つき計算</a>
+          <a href="../bbq/">BBQ計算</a>
+          <button type="button" data-modal="privacy">プライバシーポリシー</button>
+          <button type="button" data-modal="disclaimer">免責事項・運営者情報</button>
+          <button type="button" data-modal="contact">お問い合わせ</button>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 くらしの行事計算帳</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Summary Bar -->
+  <div class="mobile-sticky" aria-label="合計予算サマリー">
+    <div class="sticky-nums">
+      <span class="sticky-label">合計予算の目安</span>
+      <div class="sticky-price-line">
+        <strong id="stickyCost">¥10,125</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1人 約338円）</span>
+      </div>
+      <span class="sticky-sub" id="stickySummary">ルー 4箱・お米 16合（水 約3.2L）</span>
+    </div>
+    <button type="button" class="btn-action-main" id="stickyCopyBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      LINEコピー
+    </button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">タイトル</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="閉じる">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ROUX_CONF = {
+      box8:   { servings: 8,  qtyUnit: '箱 (8皿)',    shortUnit: '箱', unitWord: '1箱', unitSuffix: '円 / 1箱', label: 'カレールー 1箱（8皿分）の単価 (円)' },
+      box12:  { servings: 12, qtyUnit: '箱 (12皿)',   shortUnit: '箱', unitWord: '1箱', unitSuffix: '円 / 1箱', label: 'カレールー 1箱（12皿分）の単価 (円)' },
+      bulk1k: { servings: 50, qtyUnit: '袋 (1kg)',    shortUnit: '袋', unitWord: '1袋', unitSuffix: '円 / 1袋', label: '業務用フレーク 1袋（1kg/約50皿分）の単価 (円)' }
+    };
+
+    const MEAT_CONF = {
+      pork:    { name: '豚肉（こま切れ・カレー用角切り）', price100g: 160 },
+      chicken: { name: '鶏もも肉（一口大カット）',         price100g: 130 },
+      beef:    { name: '牛肉（カレー用角切り・薄切り）',   price100g: 290 }
+    };
+
+    // State
+    const state = {
+      adults: 15,
+      kids: 10,
+      toddlers: 5,
+      appetite: 1.0,
+      spice: 'split', // 'sweet' | 'split' | 'medium'
+      rouxType: 'box8', // 'box8' | 'box12' | 'bulk1k'
+      rouxPrices: { box8: 260, box12: 340, bulk1k: 1280 },
+      meat: 'pork',
+      options: new Set(['fukujin', 'rice', 'supplies']),
+      checkedItems: new Set()
+    };
+
+    let latestCalc = null;
+
+    // Helpers
+    const $ = id => document.getElementById(id);
+    const fmtYen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
+    const round1 = n => Math.round(n * 10) / 10;
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function getPotInfo(servings) {
+      if (servings <= 0) return { label: '—', short: '—' };
+      if (servings <= 12) return { label: '22cm鍋（容量5L〜）', short: '22cm' };
+      if (servings <= 25) return { label: '24〜27cm寸胴（容量10L〜）', short: '24〜27cm' };
+      if (servings <= 45) return { label: '30cm寸胴（容量18L〜）', short: '30cm' };
+      if (servings <= 70) return { label: '33〜36cm寸胴（容量27L〜）', short: '33〜36cm' };
+      if (servings <= 100) return { label: '39〜42cm寸胴（容量45L〜）', short: '39〜42cm' };
+      return { label: '45cm寸胴以上（2鍋分割推奨）', short: '45cm〜' };
+    }
+
+    // Core Calculation
+    function calculate() {
+      const totalPeople = state.adults + state.kids + state.toddlers;
+
+      const adultServings = state.adults * 1.0 * state.appetite;
+      const kidServings = (state.kids * 0.7 + state.toddlers * 0.4) * state.appetite;
+      const totalServings = adultServings + kidServings;
+      const reqServingsCeil = totalPeople > 0 ? Math.max(1, Math.ceil(totalServings)) : 0;
+
+      // Split sweet vs medium
+      let sweetServ = 0;
+      let medServ = 0;
+      if (state.spice === 'sweet') {
+        sweetServ = totalServings;
+      } else if (state.spice === 'medium') {
+        medServ = totalServings;
+      } else {
+        sweetServ = kidServings;
+        medServ = adultServings;
+      }
+
+      const rConf = ROUX_CONF[state.rouxType];
+      const rUnitPrice = state.rouxPrices[state.rouxType];
+
+      const sweetUnits = sweetServ > 0 ? Math.ceil(sweetServ / rConf.servings) : 0;
+      const medUnits = medServ > 0 ? Math.ceil(medServ / rConf.servings) : 0;
+      const totalRouxUnits = sweetUnits + medUnits;
+
+      // Rice (adults 0.65合, kids 0.45合, toddlers 0.25合)
+      const riceGo = (state.adults * 0.65 + state.kids * 0.45 + state.toddlers * 0.25) * state.appetite;
+      const riceGoRound = totalPeople > 0 ? Math.max(1, Math.ceil(riceGo)) : 0;
+      const riceReqKg = round1(riceGo * 0.15);
+      const riceBuyKg = totalPeople > 0 ? Math.max(1, Math.ceil(riceReqKg - 1e-9)) : 0;
+      const cookTimes5 = totalPeople > 0 ? Math.max(1, Math.ceil(riceGo / 5)) : 0;
+      const cookTimes10 = totalPeople > 0 ? Math.max(1, Math.ceil(riceGo / 10)) : 0;
+
+      // Water (130ml per serving for large-batch cooking)
+      const sweetWaterL = sweetServ > 0 ? round1(sweetServ * 0.13) : 0;
+      const medWaterL = medServ > 0 ? round1(medServ * 0.13) : 0;
+      const totalWaterL = round1(sweetWaterL + medWaterL);
+
+      const isTwoPots = (sweetServ > 0 && medServ > 0);
+      const potSummaryText = totalPeople === 0
+        ? '—'
+        : isTwoPots
+          ? `甘口${getPotInfo(sweetServ).short}・中辛${getPotInfo(medServ).short}（2鍋）`
+          : `${getPotInfo(totalServings).label}`;
+
+      const categories = [];
+
+      // 1. カレールー・お米
+      const baseItems = [];
+      if (totalPeople > 0) {
+        if (sweetUnits > 0) {
+          const reqS = Math.ceil(sweetServ);
+          const buyS = sweetUnits * rConf.servings;
+          const extraS = buyS - reqS;
+          const extraTxt = extraS > 0 ? `｜余り 約${extraS}皿分` : '';
+          baseItems.push({
+            id: 'roux_sweet',
+            name: 'カレールー（甘口）',
+            detail: `必要目安 約${reqS}皿分（水 約${sweetWaterL}L）${extraTxt}`,
+            qtyNum: sweetUnits,
+            qtyUnit: rConf.qtyUnit,
+            price: sweetUnits * rUnitPrice,
+            unitPriceText: sweetUnits > 1 ? `${rConf.unitWord} 約${fmtYen(rUnitPrice)}` : '',
+            primary: true
+          });
+        }
+        if (medUnits > 0) {
+          const reqM = Math.ceil(medServ);
+          const buyM = medUnits * rConf.servings;
+          const extraM = buyM - reqM;
+          const extraTxt = extraM > 0 ? `｜余り 約${extraM}皿分` : '';
+          baseItems.push({
+            id: 'roux_medium',
+            name: 'カレールー（中辛）',
+            detail: `必要目安 約${reqM}皿分（水 約${medWaterL}L）${extraTxt}`,
+            qtyNum: medUnits,
+            qtyUnit: rConf.qtyUnit,
+            price: medUnits * rUnitPrice,
+            unitPriceText: medUnits > 1 ? `${rConf.unitWord} 約${fmtYen(rUnitPrice)}` : '',
+            primary: sweetUnits === 0
+          });
+        }
+
+        if (state.options.has('rice')) {
+          const riceUnitPrice = 700; // 1kgあたり約700円（5kg=3,500円相場）
+          const bags5kg = Math.ceil(riceBuyKg / 5);
+          const riceExtra = round1(riceBuyKg - riceReqKg);
+          const extraNote = riceExtra > 0 ? `（余り 約${riceExtra}kg）` : '';
+          baseItems.push({
+            id: 'base_rice',
+            name: 'お米（白米）',
+            detail: `必要 約${riceGoRound}合（${riceReqKg}kg）｜5合炊き${cookTimes5}回・1升炊き${cookTimes10}回目安<br>※1kgごと切り上げ${extraNote}（5kg袋なら${bags5kg}袋）`,
+            qtyNum: riceBuyKg,
+            qtyUnit: 'kg',
+            price: riceBuyKg * riceUnitPrice,
+            unitPriceText: riceBuyKg > 1 ? `1kg 約${fmtYen(riceUnitPrice)}` : ''
+          });
+        }
+      }
+      if (baseItems.length > 0) {
+        categories.push({ id: 'base', title: 'カレールー・お米', items: baseItems });
+      }
+
+      // 2. お肉・基本野菜
+      const mainItems = [];
+      let buyMeatG = 0;
+      if (totalPeople > 0) {
+        const mConf = MEAT_CONF[state.meat];
+        buyMeatG = Math.max(200, Math.ceil((totalServings * 65) / 100) * 100);
+        const onions = Math.max(1, Math.ceil(totalServings * 0.4));
+        const potatoes = Math.max(1, Math.ceil(totalServings * 0.4));
+        const carrots = Math.max(1, Math.ceil(totalServings * 0.2));
+        const oilBottles = Math.max(1, Math.ceil(totalServings / 60));
+
+        mainItems.push(
+          {
+            id: 'main_meat',
+            name: mConf.name,
+            detail: `1皿あたり約65g目安（100g単位切り上げ）`,
+            qtyNum: buyMeatG,
+            qtyUnit: 'g',
+            price: (buyMeatG / 100) * mConf.price100g,
+            unitPriceText: `100g 約${fmtYen(mConf.price100g)}`
+          },
+          {
+            id: 'main_onion',
+            name: '玉ねぎ（中サイズ）',
+            detail: `1皿あたり約0.4個目安（くし切り・薄切り）`,
+            qtyNum: onions,
+            qtyUnit: '個',
+            price: onions * 80,
+            unitPriceText: onions > 1 ? `1個 約${fmtYen(80)}` : ''
+          },
+          {
+            id: 'main_potato',
+            name: 'じゃがいも（メークイン推奨）',
+            detail: `1皿あたり約0.4個目安（煮崩れしにくい品種がおすすめ）`,
+            qtyNum: potatoes,
+            qtyUnit: '個',
+            price: potatoes * 70,
+            unitPriceText: potatoes > 1 ? `1個 約${fmtYen(70)}` : ''
+          },
+          {
+            id: 'main_carrot',
+            name: 'にんじん（中サイズ）',
+            detail: `1皿あたり約0.2本目安（いちょう切り・乱切り）`,
+            qtyNum: carrots,
+            qtyUnit: '本',
+            price: carrots * 75,
+            unitPriceText: carrots > 1 ? `1本 約${fmtYen(75)}` : ''
+          },
+          {
+            id: 'main_oil',
+            name: 'サラダ油（炒め用）',
+            detail: '具材を数回に分けて炒めるため余裕を持って用意',
+            qtyNum: oilBottles,
+            qtyUnit: '本',
+            price: oilBottles * 250,
+            unitPriceText: oilBottles > 1 ? `1本 約${fmtYen(250)}` : ''
+          }
+        );
+      }
+      if (mainItems.length > 0) {
+        categories.push({ id: 'main', title: 'お肉・基本野菜', items: mainItems });
+      }
+
+      // 3. 付け合わせ・追加メニュー
+      const sideItems = [];
+      if (totalPeople > 0) {
+        if (state.options.has('fukujin')) {
+          const packs = Math.max(1, Math.ceil(totalPeople / 8));
+          sideItems.push({
+            id: 'side_fukujin',
+            name: '福神漬け（またはらっきょう）',
+            detail: '8人あたり1袋目安（100〜120g袋換算）',
+            qtyNum: packs,
+            qtyUnit: '袋',
+            price: packs * 160,
+            unitPriceText: packs > 1 ? `1袋 約${fmtYen(160)}` : ''
+          });
+        }
+
+        if (state.options.has('salad')) {
+          const cabBags = Math.max(1, Math.ceil(totalPeople / 6));
+          const cornCans = Math.max(1, Math.ceil(totalPeople / 10));
+          const dressing = Math.max(1, Math.ceil(totalPeople / 20));
+          sideItems.push(
+            {
+              id: 'side_salad_cab',
+              name: 'カットキャベツ・サラダミックス',
+              detail: '6人あたり1袋目安（そのまま盛り付けOK）',
+              qtyNum: cabBags,
+              qtyUnit: '袋',
+              price: cabBags * 140,
+              unitPriceText: cabBags > 1 ? `1袋 約${fmtYen(140)}` : ''
+            },
+            {
+              id: 'side_salad_corn',
+              name: 'ホールコーン缶（またはミニトマト）',
+              detail: 'サラダの彩り用（10人あたり1缶目安）',
+              qtyNum: cornCans,
+              qtyUnit: '缶',
+              price: cornCans * 150,
+              unitPriceText: cornCans > 1 ? `1缶 約${fmtYen(150)}` : ''
+            },
+            {
+              id: 'side_salad_dress',
+              name: 'ドレッシング（ごま・和風等）',
+              detail: '20人あたり1本目安',
+              qtyNum: dressing,
+              qtyUnit: '本',
+              price: dressing * 280,
+              unitPriceText: dressing > 1 ? `1本 約${fmtYen(280)}` : ''
+            }
+          );
+        }
+
+        if (state.options.has('topping')) {
+          const wienerBags = Math.max(1, Math.ceil(totalPeople / 6));
+          const eggPacks = Math.max(1, Math.ceil((state.adults + state.kids) / 10));
+          const cheeseBags = Math.max(1, Math.ceil(totalPeople / 10));
+          sideItems.push(
+            {
+              id: 'top_wiener',
+              name: 'ウインナー（トッピング用）',
+              detail: '6人あたり1袋目安（200g袋・ボイルや焼き添えに）',
+              qtyNum: wienerBags,
+              qtyUnit: '袋 (200g)',
+              price: wienerBags * 380,
+              unitPriceText: wienerBags > 1 ? `1袋 約${fmtYen(380)}` : ''
+            },
+            {
+              id: 'top_egg',
+              name: 'たまご（ゆで卵用・10個パック）',
+              detail: '大人・小学生1個目安（お好みで半分にカット）',
+              qtyNum: eggPacks,
+              qtyUnit: 'パック (10個)',
+              price: eggPacks * 280,
+              unitPriceText: eggPacks > 1 ? `1パック 約${fmtYen(280)}` : ''
+            },
+            {
+              id: 'top_cheese',
+              name: 'とろけるチーズ（シュレッド・200g袋）',
+              detail: '10人あたり1袋目安（熱いカレーにのせるだけ）',
+              qtyNum: cheeseBags,
+              qtyUnit: '袋',
+              price: cheeseBags * 360,
+              unitPriceText: cheeseBags > 1 ? `1袋 約${fmtYen(360)}` : ''
+            }
+          );
+        }
+      }
+      if (sideItems.length > 0) {
+        categories.push({ id: 'sides', title: '付け合わせ・追加メニュー', items: sideItems });
+      }
+
+      // 4. 消耗品・備品（ON時）
+      const supplyItems = [];
+      if (totalPeople > 0 && state.options.has('supplies')) {
+        const plates = Math.max(1, Math.ceil((totalPeople * 1.2) / 20));
+        const spoons = Math.max(1, Math.ceil((totalPeople * 1.2) / 20));
+        const wipes = Math.max(1, Math.ceil(totalPeople / 15));
+        const trashBags = Math.max(1, Math.ceil(totalPeople / 25));
+
+        supplyItems.push(
+          {
+            id: 'sup_plates',
+            name: '使い捨てカレー皿（深型・20枚入）',
+            detail: 'ルーがこぼれにくい楕円・深型タイプ（予備含む）',
+            qtyNum: plates,
+            qtyUnit: 'パック',
+            price: plates * 280,
+            unitPriceText: plates > 1 ? `1パック 約${fmtYen(280)}` : ''
+          },
+          {
+            id: 'sup_spoons',
+            name: '使い捨てスプーン（20本入）',
+            detail: '予備・おかわり用含む',
+            qtyNum: spoons,
+            qtyUnit: '袋',
+            price: spoons * 150,
+            unitPriceText: spoons > 1 ? `1袋 約${fmtYen(150)}` : ''
+          },
+          {
+            id: 'sup_wipes',
+            name: 'キッチンペーパー＆ウェットティッシュ',
+            detail: '鍋の油汚れ拭き取り・手拭き用',
+            qtyNum: wipes,
+            qtyUnit: 'セット',
+            price: wipes * 250,
+            unitPriceText: wipes > 1 ? `1セット 約${fmtYen(250)}` : ''
+          },
+          {
+            id: 'sup_trash',
+            name: 'ゴミ袋（45L・10枚入）',
+            detail: '生ゴミ・燃えるゴミ分別用',
+            qtyNum: trashBags,
+            qtyUnit: '袋',
+            price: trashBags * 150,
+            unitPriceText: trashBags > 1 ? `1袋 約${fmtYen(150)}` : ''
+          }
+        );
+      }
+      if (supplyItems.length > 0) {
+        categories.push({ id: 'supplies', title: '消耗品・備品', items: supplyItems });
+      }
+
+      let totalCost = 0;
+      const allItemIds = [];
+      categories.forEach(c => c.items.forEach(it => {
+        totalCost += it.price;
+        allItemIds.push(it.id);
+      }));
+
+      state.checkedItems.forEach(id => {
+        if (!allItemIds.includes(id)) state.checkedItems.delete(id);
+      });
+
+      latestCalc = {
+        totalPeople,
+        totalServings,
+        reqServingsCeil,
+        sweetUnits,
+        medUnits,
+        totalRouxUnits,
+        rConf,
+        riceGoRound,
+        riceReqKg,
+        riceBuyKg,
+        cookTimes5,
+        cookTimes10,
+        totalWaterL,
+        potSummaryText,
+        buyMeatG,
+        totalCost,
+        perPerson: totalPeople > 0 ? totalCost / totalPeople : 0,
+        categories,
+        allItemIds
+      };
+
+      render();
+    }
+
+    function render() {
+      const c = latestCalc;
+      $('summarySubtitle').textContent = `合計 ${c.totalPeople}名分（大人${state.adults}・子ども${state.kids}・幼児${state.toddlers}）`;
+
+      $('metricRoux').innerHTML = `${c.totalRouxUnits}<small>${c.rConf.shortUnit}</small>`;
+      $('metricRiceSub').textContent = c.totalPeople > 0
+        ? `お米 約${c.riceGoRound}合（${c.riceReqKg}kg）・5合炊き${c.cookTimes5}回`
+        : '人数を1人以上にしてください';
+
+      $('metricWater').innerHTML = `${c.totalWaterL}<small>L</small>`;
+      $('metricPotSub').textContent = c.potSummaryText;
+
+      $('metricTotalCost').textContent = fmtYen(c.totalCost);
+      $('metricPerPerson').textContent = `1人あたり 約${Math.round(c.perPerson).toLocaleString()}円`;
+
+      // Sticky bar
+      $('stickyCost').textContent = fmtYen(c.totalCost);
+      $('stickyPerPerson').textContent = `（1人 約${Math.round(c.perPerson).toLocaleString()}円）`;
+      $('stickySummary').textContent = `ルー ${c.totalRouxUnits}${c.rConf.shortUnit}・お米 ${c.riceGoRound}合（水 約${c.totalWaterL}L）`;
+
+      // Shopping List
+      const body = $('shoppingBody');
+      if (c.totalPeople === 0) {
+        body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:32px 0;">左側のパネルから参加人数を1人以上に設定してください。</p>`;
+        updateProgress();
+        return;
+      }
+
+      body.innerHTML = c.categories.map(cat => `
+        <div class="shop-category">
+          <div class="cat-header">
+            <span class="cat-title">${cat.title}</span>
+            <span class="cat-count">${cat.items.length}品目</span>
+          </div>
+          <div class="shop-list">
+            ${cat.items.map(it => {
+              const isChecked = state.checkedItems.has(it.id);
+              return `
+                <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${it.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                  <div class="item-left">
+                    <span class="custom-check" aria-hidden="true">
+                      ${isChecked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                    </span>
+                    <div>
+                      <div class="item-name">${it.name}</div>
+                      <div class="item-detail">${it.detail}</div>
+                    </div>
+                  </div>
+                  <div class="item-right">
+                    <span class="qty-badge ${it.primary ? 'is-primary' : ''}">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                    <div class="item-price-box">
+                      <span class="price-label">予算目安</span>
+                      <span class="item-price">${fmtYen(it.price)}</span>
+                      ${it.unitPriceText ? `<span class="unit-price">${it.unitPriceText}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      body.querySelectorAll('.shop-item').forEach(row => {
+        const toggle = () => {
+          const id = row.dataset.itemId;
+          if (state.checkedItems.has(id)) state.checkedItems.delete(id);
+          else state.checkedItems.add(id);
+          render();
+        };
+        row.addEventListener('click', toggle);
+        row.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = latestCalc.allItemIds.length;
+      const done = state.checkedItems.size;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      $('progressText').textContent = `${done} / ${total} 完了`;
+      $('progressFill').style.width = `${pct}%`;
+    }
+
+    // Steppers & Inputs
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.target;
+        const delta = Number(btn.dataset.delta);
+        const input = $(key);
+        const next = Math.max(0, Math.min(500, (Number(input.value) || 0) + delta));
+        input.value = next;
+        state[key] = next;
+        calculate();
+      });
+    });
+
+    ['adults', 'kids', 'toddlers'].forEach(key => {
+      $(key).addEventListener('input', e => {
+        const val = Math.max(0, Math.min(500, Number(e.target.value) || 0));
+        state[key] = val;
+        calculate();
+      });
+    });
+
+    // Segmented Groups
+    function bindSegGroup(groupId, stateKey, isFloat = true) {
+      const btns = document.querySelectorAll(`#${groupId} .seg-btn`);
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[stateKey] = isFloat ? parseFloat(btn.dataset.val) : btn.dataset.val;
+          calculate();
+        });
+      });
+    }
+    bindSegGroup('appetiteGroup', 'appetite', true);
+    bindSegGroup('spiceGroup', 'spice', false);
+    bindSegGroup('meatGroup', 'meat', false);
+
+    // Roux Type + Linked Unit Price
+    const rouxTypeBtns = document.querySelectorAll('#rouxTypeGroup .seg-btn');
+    rouxTypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        rouxTypeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const type = btn.dataset.val;
+        state.rouxType = type;
+        const conf = ROUX_CONF[type];
+        $('priceRouxLabel').textContent = conf.label;
+        $('priceRouxUnit').textContent = conf.unitSuffix;
+        $('priceRoux').value = state.rouxPrices[type];
+        calculate();
+      });
+    });
+
+    $('priceRoux').addEventListener('input', e => {
+      const val = Math.max(0, Math.min(20000, Number(e.target.value) || 0));
+      state.rouxPrices[state.rouxType] = val;
+      calculate();
+    });
+
+    // Option Chips
+    document.querySelectorAll('#optionGroup .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (state.options.has(key)) {
+          state.options.delete(key);
+          btn.classList.remove('active');
+        } else {
+          state.options.add(key);
+          btn.classList.add('active');
+        }
+        calculate();
+      });
+    });
+
+    // Reset Checks
+    $('resetChecksBtn').addEventListener('click', () => {
+      state.checkedItems.clear();
+      render();
+      showToast('買い物チェックをリセットしました');
+    });
+
+    // Copy Shopping List for LINE
+    function copyShoppingList() {
+      const c = latestCalc;
+      if (c.totalPeople === 0) {
+        showToast('人数を1人以上に設定してください');
+        return;
+      }
+      const lines = [
+        `【大人数カレー 買い物リスト】`,
+        `参加：合計${c.totalPeople}名（大人${state.adults} / 子ども${state.kids} / 幼児${state.toddlers}）`,
+        `カレールー：計${c.totalRouxUnits}${c.rConf.shortUnit}（必要目安 約${c.reqServingsCeil}皿分）`,
+        `お米目安：約${c.riceGoRound}合（${c.riceReqKg}kg / 5合炊き${c.cookTimes5}回）`,
+        `水量・鍋目安：水 約${c.totalWaterL}L（${c.potSummaryText}）`,
+        `合計予算の目安：${fmtYen(c.totalCost)}（1人 約${Math.round(c.perPerson).toLocaleString()}円）`,
+        ``
+      ];
+      c.categories.forEach(cat => {
+        lines.push(`■ ${cat.title}`);
+        cat.items.forEach(it => {
+          const mark = state.checkedItems.has(it.id) ? '☑' : '☐';
+          const unitInfo = it.unitPriceText ? ` / ${it.unitPriceText}` : '';
+          lines.push(`${mark} ${it.name}：${it.qtyNum.toLocaleString()}${it.qtyUnit}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
+        });
+        lines.push('');
+      });
+      lines.push('※くらしの行事計算帳より作成');
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('買い物リストをコピーしました！LINE等に貼り付けできます');
+      }).catch(() => {
+        showToast('コピーに失敗しました。ブラウザの権限をご確認ください');
+      });
+    }
+
+    $('copyShoppingBtn').addEventListener('click', copyShoppingList);
+    $('stickyCopyBtn').addEventListener('click', copyShoppingList);
+    $('printBtn').addEventListener('click', () => window.print());
+
+    // Timeline Tabs & Checkboxes
+    const tlTabs = document.querySelectorAll('#tlTabs .tl-tab');
+    const tlPhases = document.querySelectorAll('#timelineList .tl-phase');
+    tlTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tlTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.phase;
+        tlPhases.forEach(p => {
+          if (target === 'all' || p.dataset.phase === target) p.classList.remove('hidden');
+          else p.classList.add('hidden');
+        });
+      });
+    });
+
+    document.querySelectorAll('.tl-task input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.tl-task').classList.toggle('done', cb.checked);
+      });
+    });
+
+    $('copyTimelineBtn').addEventListener('click', () => {
+      const lines = [
+        `【大人数カレー 時系列段取りチェックリスト】`,
+        ``
+      ];
+      tlPhases.forEach(phase => {
+        const timing = phase.querySelector('.tl-timing').textContent.trim();
+        const heading = phase.querySelector('h3').textContent.trim();
+        lines.push(`■ ${timing}：${heading}`);
+        phase.querySelectorAll('.tl-task').forEach(t => {
+          const done = t.querySelector('input').checked;
+          const txt = t.querySelector('span').textContent.trim();
+          lines.push(`${done ? '☑' : '☐'} ${txt}`);
+        });
+        lines.push('');
+      });
+      lines.push('※くらしの行事計算帳より作成');
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('段取りチェックリストをコピーしました！');
+      }).catch(() => {
+        showToast('コピーに失敗しました。ブラウザの権限をご確認ください');
+      });
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      const panel = item.querySelector('.faq-a');
+      btn.addEventListener('click', () => {
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        panel.style.maxHeight = open ? panel.scrollHeight + 'px' : null;
+      });
+    });
+
+    // Modal
+    const modalContents = {
+      privacy: {
+        title: 'プライバシーポリシー',
+        html: `
+          <p>「くらしの行事計算帳」（以下、「当サイト」）では、利用者のプライバシーを尊重し、個人情報の適切な保護に努めています。</p>
+          <h4>1. 入力データの取り扱い</h4>
+          <p>当サイトの計算ツールに入力された人数・予算・チェック状態などの情報は、すべてご利用のブラウザ内のみで処理されます。外部サーバーへの送信は一切行いません。</p>
+          <h4>2. 広告の配信について（Google AdSense）</h4>
+          <p>当サイトでは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者はユーザーの興味に応じた広告を表示するためにCookie（クッキー）を使用することがあります。</p>
+          <h4>3. アクセス解析ツールについて</h4>
+          <p>当サイトでは、サイト改善のためGoogleアナリティクスを利用する場合があります。データは匿名で収集され、個人を特定するものではありません。</p>
+        `
+      },
+      disclaimer: {
+        title: '免責事項・運営者情報',
+        html: `
+          <h4>免責事項</h4>
+          <p>当サイトの計算結果・予算相場・段取りガイドは一般的な目安です。食材の過不足、アレルギー対応、加熱・冷却などの衛生管理については主催者様の責任にて最終確認を行ってください。</p>
+          <h4>運営者情報</h4>
+          <p>サイト名：くらしの行事計算帳<br>運営者：くらしの行事計算帳 運営事務局（個人運営）</p>
+        `
+      },
+      contact: {
+        title: 'お問い合わせ',
+        html: `
+          <p>不具合報告や新ツールのリクエストは、公開後に設置するGoogleフォームよりご連絡ください。</p>
+          <p style="background:#F4F6F3; padding:12px 14px; border-radius:8px; border:1px solid #DCE2DC;">
+            <strong>設定メモ：</strong>公開時にこの箇所へGoogleフォームのURLを貼り付けてご利用いただけます。
+          </p>
+        `
+      }
+    };
+
+    const modal = $('infoModal');
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = modalContents[btn.dataset.modal];
+        if (!data) return;
+        $('modalTitle').textContent = data.title;
+        $('modalBody').innerHTML = data.html;
+        modal.classList.add('open');
+      });
+    });
+    const closeModal = () => modal.classList.remove('open');
+    $('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Initial Run
+    calculate();
+  </script>
+</body>
+</html>
