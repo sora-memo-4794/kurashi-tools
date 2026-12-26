@@ -1595,13 +1595,13 @@
       <div>
         <span class="page-eyebrow">春〜秋の行事シミュレーター</span>
         <h1><span class="ib">BBQ・キャンプ</span> <span class="ib">食材＆炭の目安</span> <span class="ib">計算ツール</span></h1>
-        <p>お肉・串物（人数比指定）・サイドメニューと参加人数を選ぶだけで、食べきれるちょうどいい食材量と炭・コンロ・予算目安を自動算出します。</p>
+        <p>参加人数と用意するメニュー（お肉・串物の人数比・サイドメニュー）を選ぶだけで、食べきれるちょうどいい食材量と炭・コンロ・予算目安を自動算出します。</p>
       </div>
     </div>
 
     <!-- Workspace -->
     <div class="workspace">
-      <!-- Left: Input Panel (Step 1: Menu -> Step 2: People -> Step 3: Options) -->
+      <!-- Left: Input Panel (Step 1: People -> Step 2: Menu -> Step 3: Options) -->
       <aside class="panel-card input-panel" aria-label="条件の入力">
         <div class="panel-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1610,85 +1610,13 @@
             <path d="M9 12h6"/>
             <path d="M9 16h6"/>
           </svg>
-          メニューと人数を設定
+          参加人数とメニューを設定
         </div>
 
-        <!-- Step 1: Menu Selection FIRST -->
+        <!-- Step 1: People -->
         <div class="field-group">
           <div class="field-label">
-            <span class="field-label-main"><span class="step-badge">1</span>用意するメニュー・備品</span>
-            <span class="field-hint">複数選択可</span>
-          </div>
-
-          <!-- 1-A. お肉 -->
-          <div class="chip-sublabel">お肉（選んだ種類で自動配分）</div>
-          <div class="chip-grid" id="meatTypeGroup">
-            <button type="button" class="chip-btn active" data-key="beef"><span class="chip-dot"></span>牛肉</button>
-            <button type="button" class="chip-btn active" data-key="pork"><span class="chip-dot"></span>豚肉</button>
-            <button type="button" class="chip-btn active" data-key="chicken"><span class="chip-dot"></span>鶏肉</button>
-            <button type="button" class="chip-btn active" data-key="wiener"><span class="chip-dot"></span>ウインナー</button>
-          </div>
-
-          <!-- 1-B. 串物 -->
-          <div class="chip-sublabel">串物（人数比で本数を指定）</div>
-          <div class="chip-grid" id="skewerTypeGroup">
-            <button type="button" class="chip-btn" data-key="yakitori"><span class="chip-dot"></span>焼き鳥</button>
-            <button type="button" class="chip-btn active" data-key="frankfurter"><span class="chip-dot"></span>フランクフルト</button>
-          </div>
-
-          <!-- Dynamic Skewer Ratio Selectors -->
-          <div class="skewer-ratios" id="skewerRatiosWrap">
-            <div class="skewer-ratio-box hidden" id="ratioBoxYakitori">
-              <div class="skewer-ratio-head">
-                <strong>焼き鳥の人数比</strong>
-                <span id="ratioHintYakitori">100% ＝ 20本目安</span>
-              </div>
-              <div class="ratio-seg" data-skewer="yakitori">
-                <button type="button" class="ratio-btn" data-ratio="0.3">30%</button>
-                <button type="button" class="ratio-btn" data-ratio="0.5">50%</button>
-                <button type="button" class="ratio-btn" data-ratio="0.8">80%</button>
-                <button type="button" class="ratio-btn active" data-ratio="1.0">100%</button>
-                <button type="button" class="ratio-btn" data-ratio="1.2">120%</button>
-              </div>
-            </div>
-
-            <div class="skewer-ratio-box" id="ratioBoxFrankfurter">
-              <div class="skewer-ratio-head">
-                <strong>フランクフルトの人数比</strong>
-                <span id="ratioHintFrankfurter">50% ＝ 10本目安</span>
-              </div>
-              <div class="ratio-seg" data-skewer="frankfurter">
-                <button type="button" class="ratio-btn" data-ratio="0.3">30%</button>
-                <button type="button" class="ratio-btn active" data-ratio="0.5">50%</button>
-                <button type="button" class="ratio-btn" data-ratio="0.8">80%</button>
-                <button type="button" class="ratio-btn" data-ratio="1.0">100%</button>
-                <button type="button" class="ratio-btn" data-ratio="1.2">120%</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 1-C. サイド・備品 -->
-          <div class="chip-sublabel">サイドメニュー・飲み物・備品</div>
-          <div class="chip-grid" id="optionGroup">
-            <button type="button" class="chip-btn active" data-key="veggies"><span class="chip-dot"></span>焼き野菜</button>
-            <button type="button" class="chip-btn active" data-key="yakisoba"><span class="chip-dot"></span>焼きそば</button>
-            <button type="button" class="chip-btn" data-key="onigiri"><span class="chip-dot"></span>おにぎり</button>
-            <button type="button" class="chip-btn" data-key="seafood"><span class="chip-dot"></span>海鮮</button>
-            <button type="button" class="chip-btn" data-key="foil"><span class="chip-dot"></span>ホイル焼き</button>
-            <button type="button" class="chip-btn" data-key="marshmallow"><span class="chip-dot"></span>マシュマロ</button>
-            <button type="button" class="chip-btn" data-key="alcohol"><span class="chip-dot"></span>お酒（大人分）</button>
-            <button type="button" class="chip-btn active" data-key="supplies"><span class="chip-dot"></span>炭・消耗品を含める</button>
-          </div>
-
-          <div class="menu-adjust-note" id="menuAdjustNote">
-            焼きそば・串物ありのため、買いすぎないようお肉の量を自動調整しています。
-          </div>
-        </div>
-
-        <!-- Step 2: People -->
-        <div class="field-group">
-          <div class="field-label">
-            <span class="field-label-main"><span class="step-badge">2</span>参加人数</span>
+            <span class="field-label-main"><span class="step-badge">1</span>参加人数</span>
             <span class="field-hint">メニュー連動で目安調整</span>
           </div>
 
@@ -1758,6 +1686,78 @@
               <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="2" min="0" max="500">
               <button type="button" class="step-btn" data-target="toddlers" data-delta="1" aria-label="幼児を増やす">＋</button>
             </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Menu Selection -->
+        <div class="field-group">
+          <div class="field-label">
+            <span class="field-label-main"><span class="step-badge">2</span>用意するメニュー・備品</span>
+            <span class="field-hint">複数選択可</span>
+          </div>
+
+          <!-- 1-A. お肉 -->
+          <div class="chip-sublabel">お肉（選んだ種類で自動配分）</div>
+          <div class="chip-grid" id="meatTypeGroup">
+            <button type="button" class="chip-btn active" data-key="beef"><span class="chip-dot"></span>牛肉</button>
+            <button type="button" class="chip-btn active" data-key="pork"><span class="chip-dot"></span>豚肉</button>
+            <button type="button" class="chip-btn active" data-key="chicken"><span class="chip-dot"></span>鶏肉</button>
+            <button type="button" class="chip-btn active" data-key="wiener"><span class="chip-dot"></span>ウインナー</button>
+          </div>
+
+          <!-- 1-B. 串物 -->
+          <div class="chip-sublabel">串物（人数比で本数を指定）</div>
+          <div class="chip-grid" id="skewerTypeGroup">
+            <button type="button" class="chip-btn" data-key="yakitori"><span class="chip-dot"></span>焼き鳥</button>
+            <button type="button" class="chip-btn active" data-key="frankfurter"><span class="chip-dot"></span>フランクフルト</button>
+          </div>
+
+          <!-- Dynamic Skewer Ratio Selectors -->
+          <div class="skewer-ratios" id="skewerRatiosWrap">
+            <div class="skewer-ratio-box hidden" id="ratioBoxYakitori">
+              <div class="skewer-ratio-head">
+                <strong>焼き鳥の人数比</strong>
+                <span id="ratioHintYakitori">100% ＝ 20本目安</span>
+              </div>
+              <div class="ratio-seg" data-skewer="yakitori">
+                <button type="button" class="ratio-btn" data-ratio="0.3">30%</button>
+                <button type="button" class="ratio-btn" data-ratio="0.5">50%</button>
+                <button type="button" class="ratio-btn" data-ratio="0.8">80%</button>
+                <button type="button" class="ratio-btn active" data-ratio="1.0">100%</button>
+                <button type="button" class="ratio-btn" data-ratio="1.2">120%</button>
+              </div>
+            </div>
+
+            <div class="skewer-ratio-box" id="ratioBoxFrankfurter">
+              <div class="skewer-ratio-head">
+                <strong>フランクフルトの人数比</strong>
+                <span id="ratioHintFrankfurter">50% ＝ 10本目安</span>
+              </div>
+              <div class="ratio-seg" data-skewer="frankfurter">
+                <button type="button" class="ratio-btn" data-ratio="0.3">30%</button>
+                <button type="button" class="ratio-btn active" data-ratio="0.5">50%</button>
+                <button type="button" class="ratio-btn" data-ratio="0.8">80%</button>
+                <button type="button" class="ratio-btn" data-ratio="1.0">100%</button>
+                <button type="button" class="ratio-btn" data-ratio="1.2">120%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1-C. サイド・備品 -->
+          <div class="chip-sublabel">サイドメニュー・飲み物・備品</div>
+          <div class="chip-grid" id="optionGroup">
+            <button type="button" class="chip-btn active" data-key="veggies"><span class="chip-dot"></span>焼き野菜</button>
+            <button type="button" class="chip-btn active" data-key="yakisoba"><span class="chip-dot"></span>焼きそば</button>
+            <button type="button" class="chip-btn" data-key="onigiri"><span class="chip-dot"></span>おにぎり</button>
+            <button type="button" class="chip-btn" data-key="seafood"><span class="chip-dot"></span>海鮮</button>
+            <button type="button" class="chip-btn" data-key="foil"><span class="chip-dot"></span>ホイル焼き</button>
+            <button type="button" class="chip-btn" data-key="marshmallow"><span class="chip-dot"></span>マシュマロ</button>
+            <button type="button" class="chip-btn" data-key="alcohol"><span class="chip-dot"></span>お酒（大人分）</button>
+            <button type="button" class="chip-btn active" data-key="supplies"><span class="chip-dot"></span>炭・消耗品を含める</button>
+          </div>
+
+          <div class="menu-adjust-note" id="menuAdjustNote">
+            焼きそば・串物ありのため、買いすぎないようお肉の量を自動調整しています。
           </div>
         </div>
 
@@ -2173,12 +2173,13 @@
           </div>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <div class="related-card is-soon">
+        <a href="../curry/" class="related-card">
           <div>
             大人数カレー 分量計算
-            <span class="card-sub">準備中（通年向け）</span>
+            <span class="card-sub">公開中（通年向け）</span>
           </div>
-        </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
         <div class="related-card is-soon">
           <div>
             豚汁・おでん 具材計算
@@ -2207,6 +2208,7 @@
         <div class="footer-links">
           <a href="../">トップページ</a>
           <a href="../mochi/">餅つき計算</a>
+          <a href="../curry/">カレー計算</a>
           <button type="button" data-modal="privacy">プライバシーポリシー</button>
           <button type="button" data-modal="disclaimer">免責事項・運営者情報</button>
           <button type="button" data-modal="contact">お問い合わせ</button>
