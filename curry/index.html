@@ -1488,7 +1488,7 @@
           参加人数と条件を設定
         </div>
 
-        <!-- People -->
+        <!-- People (Default: Adult 10, Kids 8, Toddlers 2 = Total 20) -->
         <div class="field-group">
           <div class="field-label">
             <span>参加人数</span>
@@ -1502,7 +1502,7 @@
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="adults" data-delta="-1" aria-label="大人を減らす">−</button>
-              <input type="number" inputmode="numeric" id="adults" class="step-input" value="15" min="0" max="500">
+              <input type="number" inputmode="numeric" id="adults" class="step-input" value="10" min="0" max="500">
               <button type="button" class="step-btn" data-target="adults" data-delta="1" aria-label="大人を増やす">＋</button>
             </div>
           </div>
@@ -1514,7 +1514,7 @@
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="kids" data-delta="-1" aria-label="子どもを減らす">−</button>
-              <input type="number" inputmode="numeric" id="kids" class="step-input" value="10" min="0" max="500">
+              <input type="number" inputmode="numeric" id="kids" class="step-input" value="8" min="0" max="500">
               <button type="button" class="step-btn" data-target="kids" data-delta="1" aria-label="子どもを増やす">＋</button>
             </div>
           </div>
@@ -1526,7 +1526,7 @@
             </div>
             <div class="stepper-ctrl">
               <button type="button" class="step-btn" data-target="toddlers" data-delta="-1" aria-label="幼児を減らす">−</button>
-              <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="5" min="0" max="500">
+              <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="2" min="0" max="500">
               <button type="button" class="step-btn" data-target="toddlers" data-delta="1" aria-label="幼児を増やす">＋</button>
             </div>
           </div>
@@ -1643,7 +1643,7 @@
               </div>
               <div>
                 <h2>用意する買い物リスト</h2>
-                <span id="summarySubtitle">合計 30名分（大人15・子ども10・幼児5）</span>
+                <span id="summarySubtitle">合計 20名分（大人10・子ども8・幼児2）</span>
               </div>
             </div>
             <div class="action-bar">
@@ -1668,18 +1668,18 @@
           <div class="metrics-strip">
             <div class="metric-box">
               <div class="metric-label">カレールー・お米目安</div>
-              <div class="metric-val" id="metricRoux">4<small>箱</small></div>
-              <div class="metric-sub" id="metricRiceSub">お米 約16合（2.3kg）・5合炊き4回</div>
+              <div class="metric-val" id="metricRoux">3<small>箱</small></div>
+              <div class="metric-sub" id="metricRiceSub">お米 約11合（1.6kg）・5合炊き3回</div>
             </div>
             <div class="metric-box">
               <div class="metric-label">水量・寸胴鍋の目安</div>
-              <div class="metric-val" id="metricWater">3.2<small>L</small></div>
-              <div class="metric-sub" id="metricPotSub">甘口22cm・中辛24cm（2鍋）</div>
+              <div class="metric-val" id="metricWater">2.1<small>L</small></div>
+              <div class="metric-sub" id="metricPotSub">甘口22cm・中辛22cm（2鍋）</div>
             </div>
             <div class="metric-box">
               <div class="metric-label">合計予算の目安</div>
-              <div class="metric-val" id="metricTotalCost">¥10,125</div>
-              <div class="metric-sub" id="metricPerPerson">1人あたり 約338円</div>
+              <div class="metric-val" id="metricTotalCost">¥7,530</div>
+              <div class="metric-sub" id="metricPerPerson">1人あたり 約376円</div>
             </div>
           </div>
         </div>
@@ -1892,10 +1892,10 @@
           <tbody>
             <tr><td><strong>10人</strong>（家族・友人）</td><td class="num">2 箱（甘1・中1）</td><td class="num">6 合（0.8kg）</td><td class="num">0.6 kg</td><td class="num">約 1.1 L</td><td class="num">約 4,300円</td></tr>
             <tr><td><strong>20人</strong>（大家族・グループ）</td><td class="num">3 箱（甘1・中2）</td><td class="num">11 合（1.6kg）</td><td class="num">1.2 kg</td><td class="num">約 2.2 L</td><td class="num">約 7,700円</td></tr>
-            <tr><td><strong>30人</strong>（子ども会・小規模）</td><td class="num">4 箱（甘1・中3）</td><td class="num">17 合（2.5kg）</td><td class="num">1.7 kg</td><td class="num">約 3.3 L</td><td class="num">約 10,500円</td></tr>
-            <tr><td><strong>50人</strong>（合宿・町内会）</td><td class="num">6 箱（甘2・中4）</td><td class="num">28 合（4.1kg）</td><td class="num">2.8 kg</td><td class="num">約 5.5 L</td><td class="num">約 16,700円</td></tr>
-            <tr><td><strong>80人</strong>（学校・地域行事）</td><td class="num">9 箱（甘3・中6）</td><td class="num">44 合（6.6kg）</td><td class="num">4.5 kg</td><td class="num">約 8.8 L</td><td class="num">約 26,000円</td></tr>
-            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">12 箱（甘4・中8）</td><td class="num">55 合（8.2kg）</td><td class="num">5.6 kg</td><td class="num">約 11.0 L</td><td class="num">約 32,300円</td></tr>
+            <tr><td><strong>30人</strong>（子ども会・小規模）</td><td class="num">4 箱（甘1・中3）</td><td class="num">17 合（2.5kg）</td><td class="num">1.7 kg</td><td class="num">約 3.3 L</td><td class="num">約 10,900円</td></tr>
+            <tr><td><strong>50人</strong>（合宿・町内会）</td><td class="num">6 箱（甘2・中4）</td><td class="num">28 合（4.1kg）</td><td class="num">2.8 kg</td><td class="num">約 5.5 L</td><td class="num">約 17,200円</td></tr>
+            <tr><td><strong>80人</strong>（学校・地域行事）</td><td class="num">9 箱（甘3・中6）</td><td class="num">44 合（6.6kg）</td><td class="num">4.5 kg</td><td class="num">約 8.8 L</td><td class="num">約 26,500円</td></tr>
+            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">12 箱（甘4・中8）</td><td class="num">55 合（8.2kg）</td><td class="num">5.6 kg</td><td class="num">約 11.0 L</td><td class="num">約 32,700円</td></tr>
           </tbody>
         </table>
       </div>
@@ -2029,10 +2029,10 @@
     <div class="sticky-nums">
       <span class="sticky-label">合計予算の目安</span>
       <div class="sticky-price-line">
-        <strong id="stickyCost">¥10,125</strong>
-        <span class="sticky-per" id="stickyPerPerson">（1人 約338円）</span>
+        <strong id="stickyCost">¥7,530</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1人 約376円）</span>
       </div>
-      <span class="sticky-sub" id="stickySummary">ルー 4箱・お米 16合（水 約3.2L）</span>
+      <span class="sticky-sub" id="stickySummary">ルー 3箱・お米 11合（水 約2.1L）</span>
     </div>
     <button type="button" class="btn-action-main" id="stickyCopyBtn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2069,11 +2069,11 @@
       beef:    { name: '牛肉（カレー用角切り・薄切り）',   price100g: 290 }
     };
 
-    // State
+    // State (Default: Adult 10, Kids 8, Toddlers 2 = Total 20)
     const state = {
-      adults: 15,
-      kids: 10,
-      toddlers: 5,
+      adults: 10,
+      kids: 8,
+      toddlers: 2,
       appetite: 1.0,
       spice: 'split', // 'sweet' | 'split' | 'medium'
       rouxType: 'box8', // 'box8' | 'box12' | 'bulk1k'
@@ -2367,11 +2367,13 @@
         categories.push({ id: 'sides', title: '付け合わせ・追加メニュー', items: sideItems });
       }
 
-      // 4. 消耗品・備品（ON時）
+      // 4. 消耗品・備品（取り分け・落とした場合の予備ゆとり込み）
       const supplyItems = [];
       if (totalPeople > 0 && state.options.has('supplies')) {
-        const plates = Math.max(1, Math.ceil((totalPeople * 1.2) / 20));
-        const spoons = Math.max(1, Math.ceil((totalPeople * 1.2) / 20));
+        const platesReq = Math.ceil(totalPeople * 1.3 + 5);
+        const plates = Math.max(1, Math.ceil(platesReq / 20));
+        const spoonsReq = Math.ceil(totalPeople * 1.3 + 5);
+        const spoons = Math.max(1, Math.ceil(spoonsReq / 20));
         const wipes = Math.max(1, Math.ceil(totalPeople / 15));
         const trashBags = Math.max(1, Math.ceil(totalPeople / 25));
 
@@ -2379,7 +2381,7 @@
           {
             id: 'sup_plates',
             name: '使い捨てカレー皿（深型・20枚入）',
-            detail: 'ルーがこぼれにくい楕円・深型タイプ（予備含む）',
+            detail: `必要目安 約${platesReq}枚（おかわり・取り分け・予備5枚含む）｜計${plates * 20}枚`,
             qtyNum: plates,
             qtyUnit: 'パック',
             price: plates * 280,
@@ -2388,12 +2390,29 @@
           {
             id: 'sup_spoons',
             name: '使い捨てスプーン（20本入）',
-            detail: '予備・おかわり用含む',
+            detail: `必要目安 約${spoonsReq}本（落とし・おかわり予備5本含む）｜計${spoons * 20}本`,
             qtyNum: spoons,
             qtyUnit: '袋',
             price: spoons * 150,
             unitPriceText: spoons > 1 ? `1袋 約${fmtYen(150)}` : ''
-          },
+          }
+        );
+
+        if (state.options.has('salad')) {
+          const smallPlatesReq = Math.ceil(totalPeople * 1.2 + 3);
+          const smallPlates = Math.max(1, Math.ceil(smallPlatesReq / 20));
+          supplyItems.push({
+            id: 'sup_salad_plates',
+            name: '取り分け用小皿（サラダ用・20枚入）',
+            detail: `必要目安 約${smallPlatesReq}枚（予備含む）｜計${smallPlates * 20}枚`,
+            qtyNum: smallPlates,
+            qtyUnit: 'パック',
+            price: smallPlates * 160,
+            unitPriceText: smallPlates > 1 ? `1パック 約${fmtYen(160)}` : ''
+          });
+        }
+
+        supplyItems.push(
           {
             id: 'sup_wipes',
             name: 'キッチンペーパー＆ウェットティッシュ',
