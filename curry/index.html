@@ -344,12 +344,84 @@
       line-height: 1.3;
     }
 
+    .seg-group.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .seg-btn.active {
       background: var(--bg-card);
       color: var(--sage);
       font-weight: 700;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
+
+    .supply-style-wrap {
+      margin-top: 12px;
+      padding: 10px 11px;
+      background: #F8FAF7;
+      border: 1px solid #E2E8E2;
+      border-radius: var(--radius-sm);
+    }
+
+    .supply-style-wrap.hidden { display: none; }
+
+    .supply-style-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 7px;
+    }
+
+    .supply-style-label span {
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .supply-tip-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--birch-light);
+      border-left: 3px solid var(--birch);
+      font-size: 0.8rem;
+      color: #5C432D;
+      line-height: 1.62;
+    }
+
+    .supply-tip-title {
+      font-weight: 700;
+      color: #4A3420;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .supply-tip-list {
+      margin: 4px 0 9px 16px;
+      padding: 0;
+    }
+
+    .supply-tip-list li { margin-bottom: 3px; }
+
+    .supply-tip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--birch);
+      color: #6B4A2B;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .supply-tip-btn:hover { background: var(--birch); color: #fff; }
 
     .seg-sub {
       display: block;
@@ -1410,7 +1482,7 @@
         font-size: 11pt;
       }
       header, .breadcrumb, .input-panel, .action-bar, .progress-bar-wrap,
-      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop {
+      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop, .supply-tip-btn {
         display: none !important;
       }
       .workspace { display: block; }
@@ -1626,6 +1698,23 @@
             <button type="button" class="chip-btn active" data-key="rice"><span class="chip-dot"></span>お米を含める</button>
             <button type="button" class="chip-btn active" data-key="supplies"><span class="chip-dot"></span>消耗品を含める</button>
           </div>
+
+          <div class="supply-style-wrap" id="supplyStyleWrap">
+            <div class="supply-style-label">
+              消耗品の用意スタイル
+              <span>100均基準で算出</span>
+            </div>
+            <div class="seg-group cols-2" id="supplyStyleGroup">
+              <button type="button" class="seg-btn active" data-val="simple">
+                シンプル
+                <span class="seg-sub">コスパ・買い出し楽</span>
+              </button>
+              <button type="button" class="seg-btn" data-val="care">
+                気配り・充実
+                <span class="seg-sub">使いやすさ・子連れ配慮</span>
+              </button>
+            </div>
+          </div>
         </div>
       </aside>
 
@@ -1678,8 +1767,8 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">合計予算の目安</div>
-              <div class="metric-val" id="metricTotalCost">¥7,530</div>
-              <div class="metric-sub" id="metricPerPerson">1人あたり 約376円</div>
+              <div class="metric-val" id="metricTotalCost">¥7,550</div>
+              <div class="metric-sub" id="metricPerPerson">1人あたり 約378円</div>
             </div>
           </div>
         </div>
@@ -1890,12 +1979,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10人</strong>（家族・友人）</td><td class="num">2 箱（甘1・中1）</td><td class="num">6 合（0.8kg）</td><td class="num">0.6 kg</td><td class="num">約 1.1 L</td><td class="num">約 4,300円</td></tr>
+            <tr><td><strong>10人</strong>（家族・友人）</td><td class="num">2 箱（甘1・中1）</td><td class="num">6 合（0.8kg）</td><td class="num">0.6 kg</td><td class="num">約 1.1 L</td><td class="num">約 4,400円</td></tr>
             <tr><td><strong>20人</strong>（大家族・グループ）</td><td class="num">3 箱（甘1・中2）</td><td class="num">11 合（1.6kg）</td><td class="num">1.2 kg</td><td class="num">約 2.2 L</td><td class="num">約 7,700円</td></tr>
-            <tr><td><strong>30人</strong>（子ども会・小規模）</td><td class="num">4 箱（甘1・中3）</td><td class="num">17 合（2.5kg）</td><td class="num">1.7 kg</td><td class="num">約 3.3 L</td><td class="num">約 10,900円</td></tr>
-            <tr><td><strong>50人</strong>（合宿・町内会）</td><td class="num">6 箱（甘2・中4）</td><td class="num">28 合（4.1kg）</td><td class="num">2.8 kg</td><td class="num">約 5.5 L</td><td class="num">約 17,200円</td></tr>
-            <tr><td><strong>80人</strong>（学校・地域行事）</td><td class="num">9 箱（甘3・中6）</td><td class="num">44 合（6.6kg）</td><td class="num">4.5 kg</td><td class="num">約 8.8 L</td><td class="num">約 26,500円</td></tr>
-            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">12 箱（甘4・中8）</td><td class="num">55 合（8.2kg）</td><td class="num">5.6 kg</td><td class="num">約 11.0 L</td><td class="num">約 32,700円</td></tr>
+            <tr><td><strong>30人</strong>（子ども会・小規模）</td><td class="num">4 箱（甘1・中3）</td><td class="num">17 合（2.5kg）</td><td class="num">1.7 kg</td><td class="num">約 3.3 L</td><td class="num">約 11,000円</td></tr>
+            <tr><td><strong>50人</strong>（合宿・町内会）</td><td class="num">6 箱（甘2・中4）</td><td class="num">28 合（4.1kg）</td><td class="num">2.8 kg</td><td class="num">約 5.5 L</td><td class="num">約 17,400円</td></tr>
+            <tr><td><strong>80人</strong>（学校・地域行事）</td><td class="num">9 箱（甘3・中6）</td><td class="num">44 合（6.6kg）</td><td class="num">4.5 kg</td><td class="num">約 8.8 L</td><td class="num">約 27,100円</td></tr>
+            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">12 箱（甘4・中8）</td><td class="num">55 合（8.2kg）</td><td class="num">5.6 kg</td><td class="num">約 11.0 L</td><td class="num">約 33,500円</td></tr>
           </tbody>
         </table>
       </div>
@@ -2027,10 +2116,10 @@
   <!-- Mobile Sticky Summary Bar -->
   <div class="mobile-sticky" aria-label="合計予算サマリー">
     <div class="sticky-nums">
-      <span class="sticky-label">合計予算の目安</span>
+      <span class="sticky-label" id="stickyLabel">合計予算の目安（計20名）</span>
       <div class="sticky-price-line">
-        <strong id="stickyCost">¥7,530</strong>
-        <span class="sticky-per" id="stickyPerPerson">（1人 約376円）</span>
+        <strong id="stickyCost">¥7,550</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1人 約378円）</span>
       </div>
       <span class="sticky-sub" id="stickySummary">ルー 3箱・お米 11合（水 約2.1L）</span>
     </div>
@@ -2080,6 +2169,7 @@
       rouxPrices: { box8: 260, box12: 340, bulk1k: 1280 },
       meat: 'pork',
       options: new Set(['fukujin', 'rice', 'supplies']),
+      supplyStyle: 'simple',
       checkedItems: new Set()
     };
 
@@ -2089,6 +2179,7 @@
     const $ = id => document.getElementById(id);
     const fmtYen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
     const round1 = n => Math.round(n * 10) / 10;
+    const calcWithSpare = (base, minSpare) => base + Math.max(minSpare, Math.ceil(base * 0.2));
 
     function showToast(msg) {
       const el = $('toast');
@@ -2367,48 +2458,131 @@
         categories.push({ id: 'sides', title: '付け合わせ・追加メニュー', items: sideItems });
       }
 
-      // 4. 消耗品・備品（取り分け・落とした場合の予備ゆとり込み）
+      // 4. 消耗品・備品（100均基準・少人数固定／大人数+2割自動切替・シンプル/気配り切替）
       const supplyItems = [];
+      let supplyTipHtml = '';
       if (totalPeople > 0 && state.options.has('supplies')) {
-        const platesReq = Math.ceil(totalPeople * 1.3 + 5);
-        const plates = Math.max(1, Math.ceil(platesReq / 20));
-        const spoonsReq = Math.ceil(totalPeople * 1.3 + 5);
-        const spoons = Math.max(1, Math.ceil(spoonsReq / 20));
+        const platesReq = calcWithSpare(totalPeople, 3);
+        const plates = Math.max(1, Math.ceil(platesReq / 8));
+        const spoonsReq = calcWithSpare(totalPeople, 3);
+        const spoons = Math.max(1, Math.ceil(spoonsReq / 10));
         const wipes = Math.max(1, Math.ceil(totalPeople / 15));
         const trashBags = Math.max(1, Math.ceil(totalPeople / 25));
 
-        supplyItems.push(
-          {
-            id: 'sup_plates',
-            name: '使い捨てカレー皿（深型・20枚入）',
-            detail: `必要目安 約${platesReq}枚（おかわり・取り分け・予備5枚含む）｜計${plates * 20}枚`,
-            qtyNum: plates,
-            qtyUnit: 'パック',
-            price: plates * 280,
-            unitPriceText: plates > 1 ? `1パック 約${fmtYen(280)}` : ''
-          },
-          {
-            id: 'sup_spoons',
-            name: '使い捨てスプーン（20本入）',
-            detail: `必要目安 約${spoonsReq}本（落とし・おかわり予備5本含む）｜計${spoons * 20}本`,
-            qtyNum: spoons,
-            qtyUnit: '袋',
-            price: spoons * 150,
-            unitPriceText: spoons > 1 ? `1袋 約${fmtYen(150)}` : ''
-          }
-        );
+        supplyItems.push({
+          id: 'sup_plates',
+          name: '使い捨てカレー皿（深型・8枚入）',
+          detail: `必要目安 約${platesReq}枚（1人1枚＋予備｜100均深型8枚入基準）｜計${plates * 8}枚`,
+          qtyNum: plates,
+          qtyUnit: 'パック',
+          price: plates * 110,
+          unitPriceText: plates > 1 ? `1パック 約${fmtYen(110)}` : ''
+        });
 
         if (state.options.has('salad')) {
-          const smallPlatesReq = Math.ceil(totalPeople * 1.2 + 3);
-          const smallPlates = Math.max(1, Math.ceil(smallPlatesReq / 20));
+          const smallPlatesReq = calcWithSpare(totalPeople, 3);
+          const smallPlates = Math.max(1, Math.ceil(smallPlatesReq / 10));
           supplyItems.push({
             id: 'sup_salad_plates',
-            name: '取り分け用小皿（サラダ用・20枚入）',
-            detail: `必要目安 約${smallPlatesReq}枚（予備含む）｜計${smallPlates * 20}枚`,
+            name: '取り分け用小皿（紙皿・10枚入）',
+            detail: `必要目安 約${smallPlatesReq}枚（ミニサラダ用・予備含む）｜計${smallPlates * 10}枚`,
             qtyNum: smallPlates,
             qtyUnit: 'パック',
-            price: smallPlates * 160,
-            unitPriceText: smallPlates > 1 ? `1パック 約${fmtYen(160)}` : ''
+            price: smallPlates * 110,
+            unitPriceText: smallPlates > 1 ? `1パック 約${fmtYen(110)}` : ''
+          });
+        }
+
+        // コップ類
+        if (state.supplyStyle === 'simple') {
+          const cupsReq = calcWithSpare(totalPeople, 3);
+          const cups = Math.max(1, Math.ceil(cupsReq / 15));
+          supplyItems.push({
+            id: 'sup_cups_paper',
+            name: '使い捨て紙コップ（205ml・15個入）',
+            detail: `必要目安 約${cupsReq}個（1人1個＋予備｜冬場はホット対応厚手紙コップ推奨）｜計${cups * 15}個`,
+            qtyNum: cups,
+            qtyUnit: 'パック',
+            price: cups * 110,
+            unitPriceText: cups > 1 ? `1パック 約${fmtYen(110)}` : ''
+          });
+        } else {
+          if (state.adults > 0) {
+            const req = calcWithSpare(state.adults, 2);
+            const packs = Math.max(1, Math.ceil(req / 10));
+            supplyItems.push({
+              id: 'sup_cups_plastic',
+              name: 'プラスチックカップ（大人用・大きめ400ml・10個入）',
+              detail: `大人${state.adults}名分（必要 約${req}個｜氷を入れやすく持ちやすい・冬は厚手紙コップ推奨）｜計${packs * 10}個`,
+              qtyNum: packs,
+              qtyUnit: 'パック',
+              price: packs * 110,
+              unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
+            });
+          }
+          if (state.kids > 0) {
+            const req = calcWithSpare(state.kids, 2);
+            const packs = Math.max(1, Math.ceil(req / 15));
+            supplyItems.push({
+              id: 'sup_cups_kids',
+              name: '使い捨て紙コップ（子ども用・205ml・15個入）',
+              detail: `子ども${state.kids}名分（必要 約${req}個｜軽くて持ちやすいサイズ）｜計${packs * 15}個`,
+              qtyNum: packs,
+              qtyUnit: 'パック',
+              price: packs * 110,
+              unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
+            });
+          }
+          if (state.toddlers > 0) {
+            const req = calcWithSpare(state.toddlers, 2);
+            const packs = Math.max(1, Math.ceil(req / 5));
+            const strawPacks = Math.max(1, Math.ceil((state.toddlers * 2) / 30));
+            supplyItems.push(
+              {
+                id: 'sup_cups_toddler',
+                name: '蓋付きプラカップ（幼児用・5個入）',
+                detail: `幼児${state.toddlers}名分（必要 約${req}個｜こぼし防止に◎・冬は厚手紙コップで冷まして提供も可）｜計${packs * 5}個`,
+                qtyNum: packs,
+                qtyUnit: 'パック',
+                price: packs * 110,
+                unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
+              },
+              {
+                id: 'sup_straws',
+                name: '個包装 曲がるストロー（30本入）',
+                detail: '幼児の蓋付きカップ用（衛生的な個包装）',
+                qtyNum: strawPacks,
+                qtyUnit: '袋',
+                price: strawPacks * 110,
+                unitPriceText: strawPacks > 1 ? `1袋 約${fmtYen(110)}` : ''
+              }
+            );
+          }
+        }
+
+        // スプーン（しっかりめ個包装・10本入 ¥110）
+        supplyItems.push({
+          id: 'sup_spoons',
+          name: '個包装 使い捨てスプーン（しっかりめ・10本入）',
+          detail: `必要目安 約${spoonsReq}本（1人1本＋予備｜衛生的な個包装）｜計${spoons * 10}本`,
+          qtyNum: spoons,
+          qtyUnit: 'パック',
+          price: spoons * 110,
+          unitPriceText: spoons > 1 ? `1パック 約${fmtYen(110)}` : ''
+        });
+
+        const childCnt = state.kids + state.toddlers;
+        if (state.supplyStyle === 'care' && childCnt > 0) {
+          const cutReq = calcWithSpare(childCnt, 2);
+          const cutPacks = Math.max(1, Math.ceil(cutReq / 10));
+          supplyItems.push({
+            id: 'sup_kids_cutlery',
+            name: '子ども・幼児用 個包装フォーク・小さめスプーン（10本入）',
+            detail: `子ども・幼児${childCnt}名分（必要 約${cutReq}本｜サラダ・トッピングや小さいお口用）｜計${cutPacks * 10}本`,
+            qtyNum: cutPacks,
+            qtyUnit: 'パック',
+            price: cutPacks * 110,
+            unitPriceText: cutPacks > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
         }
 
@@ -2432,9 +2606,22 @@
             unitPriceText: trashBags > 1 ? `1袋 約${fmtYen(150)}` : ''
           }
         );
+
+        if (state.supplyStyle === 'simple') {
+          supplyTipHtml = `
+            <div class="supply-tip-box">
+              <span class="supply-tip-title">気配り買い出しのおすすめポイント</span>
+              <ul class="supply-tip-list">
+                <li><strong>コップの工夫：</strong>大人は氷を入れやすく持ちやすい<strong>大きめプラカップ</strong>、幼児にはこぼし防止の<strong>蓋付きカップ＋曲がるストロー</strong>が便利です（冬場は幼児も温かい飲み物を少し冷まして飲める<strong>厚手紙コップ</strong>が安心）。</li>
+                <li><strong>カトラリーの工夫：</strong>子ども・幼児がいる場合は、サラダ・トッピング用や小さいお口向けに<strong>個包装のフォーク・小さめスプーン</strong>を用意しておくと親切です。</li>
+              </ul>
+              <button type="button" class="supply-tip-btn" data-switch-care="true">「気配り・充実」に切り替えて自動計算する →</button>
+            </div>
+          `;
+        }
       }
       if (supplyItems.length > 0) {
-        categories.push({ id: 'supplies', title: '消耗品・備品', items: supplyItems });
+        categories.push({ id: 'supplies', title: '消耗品・備品', items: supplyItems, tipHtml: supplyTipHtml });
       }
 
       let totalCost = 0;
@@ -2475,6 +2662,7 @@
 
     function render() {
       const c = latestCalc;
+      $('supplyStyleWrap').classList.toggle('hidden', !state.options.has('supplies'));
       $('summarySubtitle').textContent = `合計 ${c.totalPeople}名分（大人${state.adults}・子ども${state.kids}・幼児${state.toddlers}）`;
 
       $('metricRoux').innerHTML = `${c.totalRouxUnits}<small>${c.rConf.shortUnit}</small>`;
@@ -2488,7 +2676,8 @@
       $('metricTotalCost').textContent = fmtYen(c.totalCost);
       $('metricPerPerson').textContent = `1人あたり 約${Math.round(c.perPerson).toLocaleString()}円`;
 
-      // Sticky bar
+      // Sticky bar (with headcount)
+      $('stickyLabel').textContent = `合計予算の目安（計${c.totalPeople}名）`;
       $('stickyCost').textContent = fmtYen(c.totalCost);
       $('stickyPerPerson').textContent = `（1人 約${Math.round(c.perPerson).toLocaleString()}円）`;
       $('stickySummary').textContent = `ルー ${c.totalRouxUnits}${c.rConf.shortUnit}・お米 ${c.riceGoRound}合（水 約${c.totalWaterL}L）`;
@@ -2533,6 +2722,7 @@
               `;
             }).join('')}
           </div>
+          ${cat.tipHtml || ''}
         </div>
       `).join('');
 
@@ -2548,6 +2738,18 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
       });
+
+      const switchBtn = body.querySelector('[data-switch-care]');
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          state.supplyStyle = 'care';
+          document.querySelectorAll('#supplyStyleGroup .seg-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.val === 'care');
+          });
+          calculate();
+          showToast('消耗品を「気配り・充実」に切り替えました');
+        });
+      }
 
       updateProgress();
     }
@@ -2596,6 +2798,7 @@
     bindSegGroup('appetiteGroup', 'appetite', true);
     bindSegGroup('spiceGroup', 'spice', false);
     bindSegGroup('meatGroup', 'meat', false);
+    bindSegGroup('supplyStyleGroup', 'supplyStyle', false);
 
     // Roux Type + Linked Unit Price
     const rouxTypeBtns = document.querySelectorAll('#rouxTypeGroup .seg-btn');
