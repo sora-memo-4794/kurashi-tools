@@ -937,8 +937,24 @@
     .item-detail {
       font-size: 0.77rem;
       color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.48;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .req-highlight {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 4px;
+      font-size: 0.78rem;
+    }
+
+    .shop-item.checked .req-highlight {
+      background: #E5E9E5;
+      color: var(--text-muted);
     }
 
     .item-right {
@@ -947,6 +963,13 @@
       gap: 12px;
       flex-shrink: 0;
       text-align: right;
+    }
+
+    .qty-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
     }
 
     .qty-badge {
@@ -977,6 +1000,13 @@
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 600;
+    }
+
+    .qty-sub {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
     .item-price-box {
@@ -1956,7 +1986,7 @@
               </div>
               <div>
                 <h2>用意する買い物リスト</h2>
-                <span id="summarySubtitle">合計 10名分（大人6・子ども2・幼児2）</span>
+                <span id="summarySubtitle">合計 10名分（大人6・子ども2・幼児2）｜春・秋</span>
               </div>
             </div>
             <div class="action-bar">
@@ -2240,7 +2270,7 @@
             <span>消耗品の「シンプル」と「気配り・充実」の違いは何ですか？</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner"><strong>シンプル</strong>は100均で手早く安く揃う最小限の構成（全員紙コップ＋紙皿＋個包装割り箸）です。<strong>気配り・充実</strong>を選ぶと、春〜秋・夏は大人が持ちやすい大きめプラカップ、幼児にはこぼし・虫よけ対策の蓋付きカップ＋曲がるストロー、さらに子ども・幼児向けに個包装フォーク＆スプーンを自動でリストへ追加します。</div></div>
+          <div class="faq-a"><div class="faq-a-inner"><strong>シンプル</strong>は100均で手早く安く揃う最小限の構成（全員紙コップ＋紙皿＋個包装割り箸）です。<strong>気配り・充実</strong>を選ぶと、春〜秋・夏は大人が持ちやすい大きめプラカップ、幼児には持つ時・飲む時のこぼしリスクを減らせる蓋付きカップ＋曲がるストロー、さらに子ども・幼児向けに個包装フォーク＆スプーンを自動でリストへ追加します。</div></div>
         </div>
 
         <div class="faq-item">
@@ -2429,8 +2459,8 @@
       skewerTypes: new Set(['frankfurter']),
       skewerRatios: { yakitori: 1.0, frankfurter: 0.5 },
       options: new Set(['veggies', 'yakisoba', 'supplies']),
-      supplyStyle: 'simple', // 'simple' | 'care'
-      peopleMode: 'simple',  // 'simple' | 'gender'
+      supplyStyle: 'simple',
+      peopleMode: 'simple',
       adults: 6,
       men: 3,
       women: 3,
@@ -2439,7 +2469,7 @@
       appetite: 1.0,
       meatGrade: 'standard',
       meatPrices: { budget: 180, standard: 260, premium: 380 },
-      season: 'mild',        // 'mild' | 'summer' | 'winter'
+      season: 'mild',
       duration: 'standard',
       checkedItems: new Set()
     };
@@ -2451,7 +2481,6 @@
     const fmtYen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
     const round1 = n => Math.round(n * 10) / 10;
     const round10 = n => Math.max(10, Math.round(n / 10) * 10);
-    // Small group: fixed spare / Large group: +20% (automatically takes whichever is larger)
     const calcWithSpare = (base, minSpare) => base + Math.max(minSpare, Math.ceil(base * 0.2));
 
     function showToast(msg) {
@@ -2974,9 +3003,10 @@
           {
             id: 'sup_plates',
             name: '使い捨て紙皿（深め・10枚入）',
-            detail: `必要目安 約${platesReq}枚（1人2枚＋予備｜100均10枚入基準）｜計${plates * 10}枚`,
+            detail: `<span class="req-highlight">必要目安 約${platesReq}枚</span>（1人2枚＋予備）`,
             qtyNum: plates,
             qtyUnit: 'パック',
+            qtyNote: `計${plates * 10}枚・100均基準`,
             price: plates * 110,
             unitPriceText: plates > 1 ? `1パック 約${fmtYen(110)}` : ''
           }
@@ -2984,15 +3014,15 @@
 
         // コップ類（季節 × 消耗品スタイル連動）
         if (seasonConf.hotCup) {
-          // 冬：シンプル・気配りとも全員ホット対応厚手紙コップ（幼児も温かい飲み物を少し冷まして飲める）
           const cupsReq = calcWithSpare(totalPeople, 3);
           const cups = Math.max(1, Math.ceil(cupsReq / 10));
           supplyItems.push({
             id: 'sup_cups_hot',
             name: 'ホット対応 厚手紙コップ（10個入）',
-            detail: `必要目安 約${cupsReq}個（1人1個＋予備｜幼児も温かい飲み物を少し冷まして飲めます）｜計${cups * 10}個`,
+            detail: `<span class="req-highlight">必要目安 約${cupsReq}個</span>（1人1個＋予備｜幼児も温かい飲み物を少し冷まして飲めます）`,
             qtyNum: cups,
             qtyUnit: 'パック',
+            qtyNote: `計${cups * 10}個・100均基準`,
             price: cups * 110,
             unitPriceText: cups > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
@@ -3002,23 +3032,24 @@
           supplyItems.push({
             id: 'sup_cups_paper',
             name: '使い捨て紙コップ（205ml・15個入）',
-            detail: `必要目安 約${cupsReq}個（1人1個＋予備｜100均15個入基準）｜計${cups * 15}個`,
+            detail: `<span class="req-highlight">必要目安 約${cupsReq}個</span>（1人1個＋予備）`,
             qtyNum: cups,
             qtyUnit: 'パック',
+            qtyNote: `計${cups * 15}個・100均基準`,
             price: cups * 110,
             unitPriceText: cups > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
         } else {
-          // 春・秋・夏 × 気配り・充実
           if (adultTotal > 0) {
             const req = calcWithSpare(adultTotal, 2);
             const packs = Math.max(1, Math.ceil(req / 10));
             supplyItems.push({
               id: 'sup_cups_plastic',
               name: 'プラスチックカップ（大人用・大きめ400ml・10個入）',
-              detail: `大人${adultTotal}名分（必要 約${req}個｜氷を入れやすく持ちやすい）｜計${packs * 10}個`,
+              detail: `<span class="req-highlight">必要目安 約${req}個</span>（大人${adultTotal}名分｜氷を入れやすく持ちやすい）`,
               qtyNum: packs,
               qtyUnit: 'パック',
+              qtyNote: `計${packs * 10}個・100均基準`,
               price: packs * 110,
               unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
             });
@@ -3029,9 +3060,10 @@
             supplyItems.push({
               id: 'sup_cups_kids',
               name: '使い捨て紙コップ（子ども用・205ml・15個入）',
-              detail: `子ども${state.kids}名分（必要 約${req}個｜軽くて持ちやすいサイズ）｜計${packs * 15}個`,
+              detail: `<span class="req-highlight">必要目安 約${req}個</span>（子ども${state.kids}名分｜軽くて持ちやすいサイズ）`,
               qtyNum: packs,
               qtyUnit: 'パック',
+              qtyNote: `計${packs * 15}個・100均基準`,
               price: packs * 110,
               unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
             });
@@ -3044,9 +3076,10 @@
               {
                 id: 'sup_cups_toddler',
                 name: '蓋付きプラカップ（幼児用・5個入）',
-                detail: `幼児${state.toddlers}名分（必要 約${req}個｜こぼし・虫よけ対策に◎）｜計${packs * 5}個`,
+                detail: `<span class="req-highlight">必要目安 約${req}個</span>（幼児${state.toddlers}名分｜持つ時・飲む時のこぼし防止に）`,
                 qtyNum: packs,
                 qtyUnit: 'パック',
+                qtyNote: `計${packs * 5}個・100均基準`,
                 price: packs * 110,
                 unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
               },
@@ -3056,6 +3089,7 @@
                 detail: '幼児の蓋付きカップ用（衛生的な個包装）',
                 qtyNum: strawPacks,
                 qtyUnit: '袋',
+                qtyNote: `計${strawPacks * 30}本・100均基準`,
                 price: strawPacks * 110,
                 unitPriceText: strawPacks > 1 ? `1袋 約${fmtYen(110)}` : ''
               }
@@ -3067,14 +3101,14 @@
         supplyItems.push({
           id: 'sup_chopsticks',
           name: '個包装 割り箸（完封箸・30膳入）',
-          detail: `必要目安 約${chopsticksReq}膳（1人1膳＋予備｜衛生的な個包装）｜計${chopsticks * 30}膳`,
+          detail: `<span class="req-highlight">必要目安 約${chopsticksReq}膳</span>（1人1膳＋予備｜衛生的な個包装）`,
           qtyNum: chopsticks,
           qtyUnit: '袋',
+          qtyNote: `計${chopsticks * 30}膳・100均基準`,
           price: chopsticks * 110,
           unitPriceText: chopsticks > 1 ? `1袋 約${fmtYen(110)}` : ''
         });
 
-        // 気配り・充実 × 子ども・幼児がいる場合：個包装フォーク＆スプーン自動追加
         const childCnt = state.kids + state.toddlers;
         if (state.supplyStyle === 'care' && childCnt > 0) {
           const req = calcWithSpare(childCnt, 2);
@@ -3082,9 +3116,10 @@
           supplyItems.push({
             id: 'sup_kids_cutlery',
             name: '子ども・幼児用 個包装フォーク＆スプーン（10本入）',
-            detail: `子ども・幼児${childCnt}名分（必要 約${req}本｜お箸がまだ難しいお子様用）｜計${packs * 10}本`,
+            detail: `<span class="req-highlight">必要目安 約${req}本</span>（子ども・幼児${childCnt}名分｜お箸がまだ難しいお子様用）`,
             qtyNum: packs,
             qtyUnit: 'パック',
+            qtyNote: `計${packs * 10}本・100均基準`,
             price: packs * 110,
             unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
@@ -3111,13 +3146,12 @@
           }
         );
 
-        // Build Simple-mode recommendation note (explicitly includes cups + forks/spoons)
         if (state.supplyStyle === 'simple') {
           const tipLines = [];
           if (seasonConf.hotCup) {
-            tipLines.push('<li><strong>コップの工夫：</strong>冬は幼児も温かい飲み物を少し冷まして飲める厚手紙コップが安心です（冷たい飲み物用に<strong>蓋付きプラカップ＋曲がるストロー</strong>を添えても便利です）。</li>');
+            tipLines.push('<li><strong>コップの工夫：</strong>冬は幼児も温かい飲み物を少し冷まして飲める厚手紙コップが安心です（冷たい飲み物用に、持つ時・飲む時のこぼしを防げる<strong>蓋付きプラカップ＋曲がるストロー</strong>を添えても便利です）。</li>');
           } else {
-            tipLines.push('<li><strong>コップの工夫：</strong>大人は氷が入れやすく持ちやすい<strong>大きめプラカップ</strong>、幼児にはこぼし・虫よけ防止の<strong>蓋付きカップ＋曲がるストロー</strong>があると喜ばれます。</li>');
+            tipLines.push('<li><strong>コップの工夫：</strong>大人は氷が入れやすく持ちやすい<strong>大きめプラカップ</strong>、幼児には持つ時・飲む時のこぼしリスクを減らせる<strong>蓋付きカップ＋曲がるストロー</strong>があると安心です。</li>');
           }
           tipLines.push('<li><strong>カトラリーの工夫：</strong>子ども・幼児がいる場合は、お箸がまだ難しいお子様向けに<strong>個包装の使い捨てフォーク・スプーン</strong>を用意しておくと親切です。</li>');
 
@@ -3181,10 +3215,8 @@
     function render() {
       const c = latestCalc;
 
-      // Toggle supply style wrap visibility
       $('supplyStyleWrap').classList.toggle('hidden', !c.includeSupplies);
 
-      // Update skewer ratio boxes visibility & live stick hints
       $('skewerRatiosWrap').classList.toggle('hidden', !c.hasSkewers);
       $('ratioBoxYakitori').classList.toggle('hidden', !state.skewerTypes.has('yakitori'));
       $('ratioBoxFrankfurter').classList.toggle('hidden', !state.skewerTypes.has('frankfurter'));
@@ -3204,7 +3236,6 @@
         $('ratioHintFrankfurter').textContent = txt;
       }
 
-      // Update dynamic hints in People section & Menu Adjustment banner
       const noteEl = $('menuAdjustNote');
       if (!c.hasAnyProtein) {
         noteEl.className = 'menu-adjust-note is-warn';
@@ -3300,7 +3331,6 @@
       $('metricTotalCost').textContent = fmtYen(c.totalCost);
       $('metricPerPerson').textContent = `1人あたり 約${Math.round(c.perPerson).toLocaleString()}円`;
 
-      // Sticky bar (with headcount)
       $('stickyLabel').textContent = `合計予算の目安（計${c.totalPeople}名）`;
       $('stickyCost').textContent = fmtYen(c.totalCost);
       $('stickyPerPerson').textContent = `（1人 約${Math.round(c.perPerson).toLocaleString()}円）`;
@@ -3313,7 +3343,6 @@
         ? `${proteinSummary}・炭 ${c.buyCharcoalKg}kg`
         : `${proteinSummary}（コンロ${c.grills}台）`;
 
-      // Shopping List
       const body = $('shoppingBody');
       if (c.totalPeople === 0) {
         body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:32px 0;">左側のパネルから参加人数を1人以上に設定してください。</p>`;
@@ -3342,7 +3371,10 @@
                     </div>
                   </div>
                   <div class="item-right">
-                    <span class="qty-badge ${it.primary ? 'is-primary' : ''}">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                    <div class="qty-box">
+                      <span class="qty-badge ${it.primary ? 'is-primary' : ''}">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                      ${it.qtyNote ? `<span class="qty-sub">${it.qtyNote}</span>` : ''}
+                    </div>
                     <div class="item-price-box">
                       <span class="price-label">予算目安</span>
                       <span class="item-price">${fmtYen(it.price)}</span>
@@ -3393,7 +3425,6 @@
       $('progressFill').style.width = `${pct}%`;
     }
 
-    // Meat Type Chips
     document.querySelectorAll('#meatTypeGroup .chip-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.key;
@@ -3408,7 +3439,6 @@
       });
     });
 
-    // Skewer Type Chips
     document.querySelectorAll('#skewerTypeGroup .chip-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.key;
@@ -3423,7 +3453,6 @@
       });
     });
 
-    // Skewer Ratio Buttons
     document.querySelectorAll('.ratio-seg').forEach(seg => {
       const skewerKey = seg.dataset.skewer;
       const btns = seg.querySelectorAll('.ratio-btn');
@@ -3437,7 +3466,6 @@
       });
     });
 
-    // Side Menu & Supplies Chips
     document.querySelectorAll('#optionGroup .chip-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.key;
@@ -3452,7 +3480,6 @@
       });
     });
 
-    // People Mode Toggle
     const peopleModeBtns = document.querySelectorAll('#peopleModeGroup .seg-btn');
     peopleModeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3485,7 +3512,6 @@
       });
     });
 
-    // Steppers & Numeric Inputs
     document.querySelectorAll('.step-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.target;
@@ -3506,7 +3532,6 @@
       });
     });
 
-    // Segmented Groups
     function bindSegGroup(groupId, stateKey, isFloat = true) {
       const btns = document.querySelectorAll(`#${groupId} .seg-btn`);
       btns.forEach(btn => {
@@ -3523,7 +3548,6 @@
     bindSegGroup('durationGroup', 'duration', false);
     bindSegGroup('supplyStyleGroup', 'supplyStyle', false);
 
-    // Meat Grade + Linked Unit Price
     const meatGradeBtns = document.querySelectorAll('#meatGradeGroup .seg-btn');
     meatGradeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3543,14 +3567,12 @@
       calculate();
     });
 
-    // Reset Checks
     $('resetChecksBtn').addEventListener('click', () => {
       state.checkedItems.clear();
       render();
       showToast('買い物チェックをリセットしました');
     });
 
-    // Copy Shopping List for LINE
     function copyShoppingList() {
       const c = latestCalc;
       if (c.totalPeople === 0) {
@@ -3584,7 +3606,8 @@
         cat.items.forEach(it => {
           const mark = state.checkedItems.has(it.id) ? '☑' : '☐';
           const unitInfo = it.unitPriceText ? ` / ${it.unitPriceText}` : '';
-          lines.push(`${mark} ${it.name}：${it.qtyNum.toLocaleString()}${it.qtyUnit}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
+          const qtyExtra = it.qtyNote ? `（${it.qtyNote}）` : '';
+          lines.push(`${mark} ${it.name}：${it.qtyNum.toLocaleString()}${it.qtyUnit}${qtyExtra}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
         });
         lines.push('');
       });
@@ -3600,7 +3623,6 @@
     $('stickyCopyBtn').addEventListener('click', copyShoppingList);
     $('printBtn').addEventListener('click', () => window.print());
 
-    // Timeline Tabs & Checkboxes
     const tlTabs = document.querySelectorAll('#tlTabs .tl-tab');
     const tlPhases = document.querySelectorAll('#timelineList .tl-phase');
     tlTabs.forEach(tab => {
@@ -3645,7 +3667,6 @@
       });
     });
 
-    // FAQ
     document.querySelectorAll('.faq-item').forEach(item => {
       const btn = item.querySelector('.faq-q');
       const panel = item.querySelector('.faq-a');
@@ -3656,7 +3677,6 @@
       });
     });
 
-    // Modal
     const modalContents = {
       privacy: {
         title: 'プライバシーポリシー',
@@ -3705,7 +3725,6 @@
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-    // Initial Run
     calculate();
   </script>
 </body>
