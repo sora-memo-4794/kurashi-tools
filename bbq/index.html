@@ -1094,15 +1094,7 @@
       white-space: nowrap;
     }
 
-    .qty-badge.is-primary {
-      background: var(--terracotta);
-      color: #fff;
-      border-color: var(--terracotta);
-      font-size: 1.2rem;
-      padding: 7px 14px;
-    }
-
-    .qty-badge small {
+.qty-badge small {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 600;
@@ -1775,7 +1767,7 @@
         print-color-adjust: exact;
       }
       .metric-box { border: 1px solid #bbb; background: #fff; }
-      .qty-badge, .qty-badge.is-primary {
+      .qty-badge {
         background: #eee !important;
         color: #111 !important;
         border: 1px solid #888 !important;
@@ -2699,8 +2691,7 @@
             price: yakitoriPacks * SKEWER_SPEC.yakitori.packPrice,
             unitPriceText: yakitoriPacks > 1
               ? `1パック 約${fmtYen(SKEWER_SPEC.yakitori.packPrice)}`
-              : `1本 約${fmtYen(SKEWER_SPEC.yakitori.packPrice / 5)}`,
-            primary: !hasMeat
+              : `1本 約${fmtYen(SKEWER_SPEC.yakitori.packPrice / 5)}`
           });
         }
 
@@ -2718,8 +2709,7 @@
             qtyNum: frankSticks,
             qtyUnit: '本',
             price: frankSticks * SKEWER_SPEC.frankfurter.stickPrice,
-            unitPriceText: frankSticks > 1 ? `1本 約${fmtYen(SKEWER_SPEC.frankfurter.stickPrice)}` : '',
-            primary: !hasMeat && !state.skewerTypes.has('yakitori')
+            unitPriceText: frankSticks > 1 ? `1本 約${fmtYen(SKEWER_SPEC.frankfurter.stickPrice)}` : ''
           });
         }
       }
@@ -2737,7 +2727,6 @@
         let weightSum = 0;
         state.meatTypes.forEach(k => { weightSum += (gradeConf.weights[k] || 0.25); });
 
-        let isFirstMeat = true;
         const shareOf = key => (gradeConf.weights[key] || 0.25) / weightSum;
 
         if (state.meatTypes.has('beef')) {
@@ -2752,10 +2741,8 @@
             qtyNum: beefG,
             qtyUnit: 'g',
             price: (beefG / 100) * unit,
-            unitPriceText: `100g 約${fmtYen(unit)}`,
-            primary: isFirstMeat
+            unitPriceText: `100g 約${fmtYen(unit)}`
           });
-          isFirstMeat = false;
         }
 
         if (state.meatTypes.has('pork')) {
@@ -2770,10 +2757,8 @@
             qtyNum: porkG,
             qtyUnit: 'g',
             price: (porkG / 100) * unit,
-            unitPriceText: `100g 約${fmtYen(unit)}`,
-            primary: isFirstMeat
+            unitPriceText: `100g 約${fmtYen(unit)}`
           });
-          isFirstMeat = false;
         }
 
         if (state.meatTypes.has('chicken')) {
@@ -2788,10 +2773,8 @@
             qtyNum: chickenG,
             qtyUnit: 'g',
             price: (chickenG / 100) * unit,
-            unitPriceText: `100g 約${fmtYen(unit)}`,
-            primary: isFirstMeat
+            unitPriceText: `100g 約${fmtYen(unit)}`
           });
-          isFirstMeat = false;
         }
 
         if (state.meatTypes.has('wiener')) {
@@ -2807,10 +2790,8 @@
             qtyNum: wienerPacks,
             qtyUnit: '袋 (200g)',
             price: wienerPacks * packUnit,
-            unitPriceText: wienerPacks > 1 ? `1袋 約${fmtYen(packUnit)}` : '',
-            primary: isFirstMeat
+            unitPriceText: wienerPacks > 1 ? `1袋 約${fmtYen(packUnit)}` : ''
           });
-          isFirstMeat = false;
         }
       }
 
@@ -3082,8 +3063,7 @@
             qtyNum: charcoalBoxes,
             qtyUnit: '箱 (3kg)',
             price: charcoalBoxes * 680,
-            unitPriceText: charcoalBoxes > 1 ? `1箱 約${fmtYen(680)}` : '',
-            primary: true
+            unitPriceText: charcoalBoxes > 1 ? `1箱 約${fmtYen(680)}` : ''
           },
           {
             id: 'sup_igniter',
@@ -3509,7 +3489,7 @@
                   </div>
                   <div class="item-right">
                     <div class="qty-box">
-                      <span class="qty-badge ${it.primary ? 'is-primary' : ''}">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                      <span class="qty-badge">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
                       ${it.qtyNote ? `<span class="qty-sub">${it.qtyNote}</span>` : ''}
                     </div>
                     <div class="item-price-box">
