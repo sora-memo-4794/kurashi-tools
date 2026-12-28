@@ -793,16 +793,122 @@
     }
 
     .shop-item {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 13px 15px;
+      padding: 13px 40px 13px 15px;
       border: 1px solid #E5EAE4;
       border-radius: 12px;
       background: #FCFDFA;
       transition: all 0.18s ease;
       cursor: pointer;
+    }
+
+    .item-exclude-btn {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #9BA49F;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .item-exclude-btn:hover,
+    .item-exclude-btn:active {
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+    }
+
+    .progress-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .excluded-jump {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      background: var(--terracotta-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .excluded-jump:hover {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .excluded-jump.hidden { display: none; }
+
+    .excluded-panel {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #F7F8F6;
+      border: 1px dashed #CFD7D0;
+    }
+
+    .excluded-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+      color: var(--text-sub);
+    }
+
+    .excluded-head strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .restore-all-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sage);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .restore-all-btn:hover { color: var(--sage-dark); }
+
+    .excluded-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .restore-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+
+    .restore-chip:hover {
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      background: var(--sage-light);
     }
 
     .shop-item:hover { border-color: #C7D3C9; background: #FFFFFF; }
@@ -852,8 +958,24 @@
     .item-detail {
       font-size: 0.77rem;
       color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.48;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .req-highlight {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 4px;
+      font-size: 0.78rem;
+    }
+
+    .shop-item.checked .req-highlight {
+      background: #E5E9E5;
+      color: var(--text-muted);
     }
 
     .item-right {
@@ -862,6 +984,20 @@
       gap: 12px;
       flex-shrink: 0;
       text-align: right;
+    }
+
+    .qty-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qty-sub {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
     .qty-badge {
@@ -880,15 +1016,7 @@
       white-space: nowrap;
     }
 
-    .qty-badge.is-primary {
-      background: var(--terracotta);
-      color: #fff;
-      border-color: var(--terracotta);
-      font-size: 1.2rem;
-      padding: 7px 14px;
-    }
-
-    .qty-badge small {
+.qty-badge small {
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 600;
@@ -931,6 +1059,15 @@
       .shop-item {
         flex-wrap: wrap;
         padding: 12px 13px;
+      }
+      .item-left {
+        width: 100%;
+        padding-right: 30px;
+      }
+      .item-exclude-btn {
+        top: 9px;
+        right: 8px;
+        transform: none;
       }
       .item-right {
         width: 100%;
@@ -1482,7 +1619,7 @@
         font-size: 11pt;
       }
       header, .breadcrumb, .input-panel, .action-bar, .progress-bar-wrap,
-      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop, .supply-tip-btn {
+      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop, .supply-tip-btn, .item-exclude-btn, .excluded-panel, .excluded-jump {
         display: none !important;
       }
       .workspace { display: block; }
@@ -1498,7 +1635,7 @@
         print-color-adjust: exact;
       }
       .metric-box { border: 1px solid #bbb; background: #fff; }
-      .qty-badge, .qty-badge.is-primary {
+      .qty-badge {
         background: #eee !important;
         color: #111 !important;
         border: 1px solid #888 !important;
@@ -1781,7 +1918,10 @@
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
           </div>
-          <button type="button" class="reset-checks" id="resetChecksBtn">チェックをリセット</button>
+          <div class="progress-actions">
+            <button type="button" class="excluded-jump hidden" id="excludedJumpBtn">除外中 0件</button>
+            <button type="button" class="reset-checks" id="resetChecksBtn">チェックをリセット</button>
+          </div>
         </div>
 
         <div class="shopping-body" id="shoppingBody">
@@ -2170,7 +2310,8 @@
       meat: 'pork',
       options: new Set(['fukujin', 'rice', 'supplies']),
       supplyStyle: 'simple',
-      checkedItems: new Set()
+      checkedItems: new Set(),
+      excludedItems: new Set()
     };
 
     let latestCalc = null;
@@ -2264,8 +2405,7 @@
             qtyNum: sweetUnits,
             qtyUnit: rConf.qtyUnit,
             price: sweetUnits * rUnitPrice,
-            unitPriceText: sweetUnits > 1 ? `${rConf.unitWord} 約${fmtYen(rUnitPrice)}` : '',
-            primary: true
+            unitPriceText: sweetUnits > 1 ? `${rConf.unitWord} 約${fmtYen(rUnitPrice)}` : ''
           });
         }
         if (medUnits > 0) {
@@ -2280,8 +2420,7 @@
             qtyNum: medUnits,
             qtyUnit: rConf.qtyUnit,
             price: medUnits * rUnitPrice,
-            unitPriceText: medUnits > 1 ? `${rConf.unitWord} 約${fmtYen(rUnitPrice)}` : '',
-            primary: sweetUnits === 0
+            unitPriceText: medUnits > 1 ? `${rConf.unitWord} 約${fmtYen(rUnitPrice)}` : ''
           });
         }
 
@@ -2472,9 +2611,10 @@
         supplyItems.push({
           id: 'sup_plates',
           name: '使い捨てカレー皿（深型・8枚入）',
-          detail: `必要目安 約${platesReq}枚（1人1枚＋予備｜100均深型8枚入基準）｜計${plates * 8}枚`,
+          detail: `<span class="req-highlight">必要目安 約${platesReq}枚</span>（1人1枚＋予備）`,
           qtyNum: plates,
           qtyUnit: 'パック',
+          qtyNote: `計${plates * 8}枚・100均基準`,
           price: plates * 110,
           unitPriceText: plates > 1 ? `1パック 約${fmtYen(110)}` : ''
         });
@@ -2485,9 +2625,10 @@
           supplyItems.push({
             id: 'sup_salad_plates',
             name: '取り分け用小皿（紙皿・10枚入）',
-            detail: `必要目安 約${smallPlatesReq}枚（ミニサラダ用・予備含む）｜計${smallPlates * 10}枚`,
+            detail: `<span class="req-highlight">必要目安 約${smallPlatesReq}枚</span>（ミニサラダ用・予備含む）`,
             qtyNum: smallPlates,
             qtyUnit: 'パック',
+            qtyNote: `計${smallPlates * 10}枚・100均基準`,
             price: smallPlates * 110,
             unitPriceText: smallPlates > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
@@ -2500,9 +2641,10 @@
           supplyItems.push({
             id: 'sup_cups_paper',
             name: '使い捨て紙コップ（205ml・15個入）',
-            detail: `必要目安 約${cupsReq}個（1人1個＋予備｜冬場はホット対応厚手紙コップ推奨）｜計${cups * 15}個`,
+            detail: `<span class="req-highlight">必要目安 約${cupsReq}個</span>（1人1個＋予備｜冬場はホット対応厚手紙コップ推奨）`,
             qtyNum: cups,
             qtyUnit: 'パック',
+            qtyNote: `計${cups * 15}個・100均基準`,
             price: cups * 110,
             unitPriceText: cups > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
@@ -2513,9 +2655,10 @@
             supplyItems.push({
               id: 'sup_cups_plastic',
               name: 'プラスチックカップ（大人用・大きめ400ml・10個入）',
-              detail: `大人${state.adults}名分（必要 約${req}個｜氷を入れやすく持ちやすい・冬は厚手紙コップ推奨）｜計${packs * 10}個`,
+              detail: `<span class="req-highlight">必要目安 約${req}個</span>（大人${state.adults}名分｜氷を入れやすく持ちやすい・冬は厚手紙コップ推奨）`,
               qtyNum: packs,
               qtyUnit: 'パック',
+              qtyNote: `計${packs * 10}個・100均基準`,
               price: packs * 110,
               unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
             });
@@ -2526,9 +2669,10 @@
             supplyItems.push({
               id: 'sup_cups_kids',
               name: '使い捨て紙コップ（子ども用・205ml・15個入）',
-              detail: `子ども${state.kids}名分（必要 約${req}個｜軽くて持ちやすいサイズ）｜計${packs * 15}個`,
+              detail: `<span class="req-highlight">必要目安 約${req}個</span>（子ども${state.kids}名分｜軽くて持ちやすいサイズ）`,
               qtyNum: packs,
               qtyUnit: 'パック',
+              qtyNote: `計${packs * 15}個・100均基準`,
               price: packs * 110,
               unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
             });
@@ -2541,9 +2685,10 @@
               {
                 id: 'sup_cups_toddler',
                 name: '蓋付きプラカップ（幼児用・5個入）',
-                detail: `幼児${state.toddlers}名分（必要 約${req}個｜こぼし防止に◎・冬は厚手紙コップで冷まして提供も可）｜計${packs * 5}個`,
+                detail: `<span class="req-highlight">必要目安 約${req}個</span>（幼児${state.toddlers}名分｜持つ時・飲む時のこぼし防止に・冬は厚手紙コップ推奨）`,
                 qtyNum: packs,
                 qtyUnit: 'パック',
+                qtyNote: `計${packs * 5}個・100均基準`,
                 price: packs * 110,
                 unitPriceText: packs > 1 ? `1パック 約${fmtYen(110)}` : ''
               },
@@ -2553,6 +2698,7 @@
                 detail: '幼児の蓋付きカップ用（衛生的な個包装）',
                 qtyNum: strawPacks,
                 qtyUnit: '袋',
+                qtyNote: `計${strawPacks * 30}本・100均基準`,
                 price: strawPacks * 110,
                 unitPriceText: strawPacks > 1 ? `1袋 約${fmtYen(110)}` : ''
               }
@@ -2564,9 +2710,10 @@
         supplyItems.push({
           id: 'sup_spoons',
           name: '個包装 使い捨てスプーン（しっかりめ・10本入）',
-          detail: `必要目安 約${spoonsReq}本（1人1本＋予備｜衛生的な個包装）｜計${spoons * 10}本`,
+          detail: `<span class="req-highlight">必要目安 約${spoonsReq}本</span>（1人1本＋予備｜衛生的な個包装）`,
           qtyNum: spoons,
           qtyUnit: 'パック',
+          qtyNote: `計${spoons * 10}本・100均基準`,
           price: spoons * 110,
           unitPriceText: spoons > 1 ? `1パック 約${fmtYen(110)}` : ''
         });
@@ -2578,9 +2725,10 @@
           supplyItems.push({
             id: 'sup_kids_cutlery',
             name: '子ども・幼児用 個包装フォーク・小さめスプーン（10本入）',
-            detail: `子ども・幼児${childCnt}名分（必要 約${cutReq}本｜サラダ・トッピングや小さいお口用）｜計${cutPacks * 10}本`,
+            detail: `<span class="req-highlight">必要目安 約${cutReq}本</span>（子ども・幼児${childCnt}名分｜サラダ・トッピングや小さいお口用）`,
             qtyNum: cutPacks,
             qtyUnit: 'パック',
+            qtyNote: `計${cutPacks * 10}本・100均基準`,
             price: cutPacks * 110,
             unitPriceText: cutPacks > 1 ? `1パック 約${fmtYen(110)}` : ''
           });
@@ -2612,7 +2760,7 @@
             <div class="supply-tip-box">
               <span class="supply-tip-title">気配り買い出しのおすすめポイント</span>
               <ul class="supply-tip-list">
-                <li><strong>コップの工夫：</strong>大人は氷を入れやすく持ちやすい<strong>大きめプラカップ</strong>、幼児にはこぼし防止の<strong>蓋付きカップ＋曲がるストロー</strong>が便利です（冬場は幼児も温かい飲み物を少し冷まして飲める<strong>厚手紙コップ</strong>が安心）。</li>
+                <li><strong>コップの工夫：</strong>大人は氷を入れやすく持ちやすい<strong>大きめプラカップ</strong>、幼児には持つ時・飲む時のこぼしリスクを減らせる<strong>蓋付きカップ＋曲がるストロー</strong>が便利です（冬場は幼児も温かい飲み物を少し冷まして飲める<strong>厚手紙コップ</strong>が安心）。</li>
                 <li><strong>カトラリーの工夫：</strong>子ども・幼児がいる場合は、サラダ・トッピング用や小さいお口向けに<strong>個包装のフォーク・小さめスプーン</strong>を用意しておくと親切です。</li>
               </ul>
               <button type="button" class="supply-tip-btn" data-switch-care="true">「気配り・充実」に切り替えて自動計算する →</button>
@@ -2624,9 +2772,25 @@
         categories.push({ id: 'supplies', title: '消耗品・備品', items: supplyItems, tipHtml: supplyTipHtml });
       }
 
+      const excludedList = [];
+      const visibleCategories = [];
+      categories.forEach(cat => {
+        const kept = [];
+        cat.items.forEach(it => {
+          if (state.excludedItems.has(it.id)) {
+            excludedList.push({ id: it.id, name: it.name });
+          } else {
+            kept.push(it);
+          }
+        });
+        if (kept.length > 0) {
+          visibleCategories.push({ ...cat, items: kept });
+        }
+      });
+
       let totalCost = 0;
       const allItemIds = [];
-      categories.forEach(c => c.items.forEach(it => {
+      visibleCategories.forEach(c => c.items.forEach(it => {
         totalCost += it.price;
         allItemIds.push(it.id);
       }));
@@ -2653,7 +2817,8 @@
         buyMeatG,
         totalCost,
         perPerson: totalPeople > 0 ? totalCost / totalPeople : 0,
-        categories,
+        categories: visibleCategories,
+        excludedList,
         allItemIds
       };
 
@@ -2684,6 +2849,16 @@
 
       // Shopping List
       const body = $('shoppingBody');
+      const exJump = $('excludedJumpBtn');
+      if (exJump) {
+        if (c.totalPeople > 0 && c.excludedList.length > 0) {
+          exJump.textContent = `除外中 ${c.excludedList.length}件`;
+          exJump.classList.remove('hidden');
+        } else {
+          exJump.classList.add('hidden');
+        }
+      }
+
       if (c.totalPeople === 0) {
         body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:32px 0;">左側のパネルから参加人数を1人以上に設定してください。</p>`;
         updateProgress();
@@ -2711,13 +2886,19 @@
                     </div>
                   </div>
                   <div class="item-right">
-                    <span class="qty-badge ${it.primary ? 'is-primary' : ''}">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                    <div class="qty-box">
+                      <span class="qty-badge">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                      ${it.qtyNote ? `<span class="qty-sub">${it.qtyNote}</span>` : ''}
+                    </div>
                     <div class="item-price-box">
                       <span class="price-label">予算目安</span>
                       <span class="item-price">${fmtYen(it.price)}</span>
                       ${it.unitPriceText ? `<span class="unit-price">${it.unitPriceText}</span>` : ''}
                     </div>
                   </div>
+                  <button type="button" class="item-exclude-btn" data-exclude-id="${it.id}" data-exclude-name="${it.name}" aria-label="${it.name}をリストから除外" title="不要・家にあるものを除外">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
                 </div>
               `;
             }).join('')}
@@ -2725,6 +2906,24 @@
           ${cat.tipHtml || ''}
         </div>
       `).join('');
+
+      if (c.categories.length === 0 && c.excludedList.length > 0) {
+        body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px 0 6px; font-size:0.86rem;">すべての品目がリストから除外されています。下のボタンから戻してください。</p>`;
+      }
+
+      if (c.excludedList.length > 0) {
+        body.innerHTML += `
+          <div class="excluded-panel" id="excludedPanel">
+            <div class="excluded-head">
+              <span><strong>リストから外した品目（${c.excludedList.length}件）</strong>・タップで戻せます</span>
+              <button type="button" class="restore-all-btn" id="restoreAllBtn">すべて戻す</button>
+            </div>
+            <div class="excluded-chips">
+              ${c.excludedList.map(ex => `<button type="button" class="restore-chip" data-restore-id="${ex.id}">＋ ${ex.name}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
 
       body.querySelectorAll('.shop-item').forEach(row => {
         const toggle = () => {
@@ -2738,6 +2937,34 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
       });
+
+      body.querySelectorAll('.item-exclude-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.excludeId;
+          const name = btn.dataset.excludeName;
+          state.excludedItems.add(id);
+          calculate();
+          showToast(`「${name}」をリストから外しました`);
+        });
+      });
+
+      body.querySelectorAll('.restore-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.excludedItems.delete(btn.dataset.restoreId);
+          calculate();
+          showToast('リストに戻しました');
+        });
+      });
+
+      const restoreAllBtn = $('restoreAllBtn');
+      if (restoreAllBtn) {
+        restoreAllBtn.addEventListener('click', () => {
+          state.excludedItems.clear();
+          calculate();
+          showToast('除外した品目をすべて戻しました');
+        });
+      }
 
       const switchBtn = body.querySelector('[data-switch-care]');
       if (switchBtn) {
@@ -2844,11 +3071,20 @@
       showToast('買い物チェックをリセットしました');
     });
 
+    $('excludedJumpBtn').addEventListener('click', () => {
+      const panel = $('excludedPanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
     // Copy Shopping List for LINE
     function copyShoppingList() {
       const c = latestCalc;
       if (c.totalPeople === 0) {
         showToast('人数を1人以上に設定してください');
+        return;
+      }
+      if (c.allItemIds.length === 0) {
+        showToast('コピーする品目がありません（下の除外リストから戻せます）');
         return;
       }
       const lines = [
@@ -2865,7 +3101,8 @@
         cat.items.forEach(it => {
           const mark = state.checkedItems.has(it.id) ? '☑' : '☐';
           const unitInfo = it.unitPriceText ? ` / ${it.unitPriceText}` : '';
-          lines.push(`${mark} ${it.name}：${it.qtyNum.toLocaleString()}${it.qtyUnit}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
+          const qtyExtra = it.qtyNote ? `（${it.qtyNote}）` : '';
+          lines.push(`${mark} ${it.name}：${it.qtyNum.toLocaleString()}${it.qtyUnit}${qtyExtra}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
         });
         lines.push('');
       });
