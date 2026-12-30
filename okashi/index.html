@@ -1,1 +1,3108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>子ども会 お菓子詰め合わせ 予算・単価 計算シミュレーター | くらしの行事計算帳</title>
+  <meta name="description" content="子ども会・学童・お祭り・ハロウィン・クリスマスのお菓子詰め合わせを人数と1人予算（200円・300円・500円等）から一発計算。大袋シェア・駄菓子箱買い・小袋セット別の購入数、1袋あたりの品数と実費、推奨OPP袋サイズ、夏場・アレルギー配慮メモまで自動算出します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F4F6F3;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EBEFE9;
+      --sage: #4A6B5D;
+      --sage-dark: #385347;
+      --sage-light: #E6EFEA;
+      --birch: #C68B59;
+      --birch-light: #F7EFE7;
+      --terracotta: #B8644B;
+      --terracotta-dark: #9B503A;
+      --terracotta-light: #F8ECE7;
+      --text-main: #2C302E;
+      --text-sub: #5B6460;
+      --text-muted: #86908B;
+      --border: #DCE2DC;
+      --shadow-sm: 0 2px 10px rgba(44, 48, 46, 0.04);
+      --shadow-md: 0 10px 30px rgba(44, 48, 46, 0.07);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-serif: 'Shippori Mincho', serif;
+      --font-sans: 'Zen Kaku Gothic New', sans-serif;
+      --font-num: 'Outfit', sans-serif;
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 124px;
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+    }
+
+    a { color: inherit; text-decoration: none; touch-action: manipulation; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .ib { display: inline-block; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 246, 243, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220, 226, 220, 0.8);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .header-nav a:hover { color: var(--sage); }
+
+    @media (max-width: 680px) {
+      .header-inner { height: 56px; gap: 8px; }
+      .brand { font-size: 0.94rem; gap: 7px; }
+      .brand-icon { width: 26px; height: 26px; border-radius: 7px; }
+      .header-nav { gap: 12px; font-size: 0.78rem; }
+      .header-nav .hide-sm { display: none; }
+    }
+
+    /* Breadcrumb & Page Hero */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 18px 0 6px;
+    }
+
+    .breadcrumb a:hover { color: var(--sage); text-decoration: underline; }
+
+    .page-hero {
+      padding: 10px 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8A4A5A;
+      background: #F4ECEE;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.48rem, 3.2vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.03em;
+    }
+
+    .page-hero p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-top: 8px;
+      max-width: 680px;
+    }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(320px, 355px) 1fr;
+        gap: 28px;
+      }
+      .input-panel {
+        position: sticky;
+        top: 80px;
+      }
+    }
+
+    /* Input Panel */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .panel-title svg { color: var(--sage); flex-shrink: 0; }
+
+    .field-group { margin-bottom: 22px; }
+    .field-group:last-child { margin-bottom: 0; }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .field-label-main {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .field-hint {
+      font-size: 0.73rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Stepper Rows */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .stepper-row:last-child { margin-bottom: 0; }
+
+    .stepper-info strong {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .stepper-info span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .step-btn:hover { border-color: var(--sage); color: var(--sage); }
+    .step-btn:active { transform: scale(0.95); }
+
+    .step-input {
+      width: 52px;
+      height: 34px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      font-family: var(--font-num);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .step-input:focus {
+      outline: 2px solid var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    /* Segmented Controls */
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-base);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .seg-group.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-btn {
+      padding: 8px 6px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: all 0.18s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--sage);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .seg-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .seg-btn.active .seg-sub { color: var(--sage-dark); opacity: 0.85; }
+
+    /* Supply Style Box */
+    .supply-style-wrap {
+      margin-top: 12px;
+      padding: 10px 11px;
+      background: #F8FAF7;
+      border: 1px solid #E2E8E2;
+      border-radius: var(--radius-sm);
+    }
+
+    .supply-style-wrap.hidden { display: none; }
+
+    .supply-style-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 7px;
+    }
+
+    .supply-style-label span {
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .supply-tip-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--birch-light);
+      border-left: 3px solid var(--birch);
+      font-size: 0.8rem;
+      color: #5C432D;
+      line-height: 1.62;
+    }
+
+    .supply-tip-title {
+      font-weight: 700;
+      color: #4A3420;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .supply-tip-list {
+      margin: 4px 0 9px 16px;
+      padding: 0;
+    }
+
+    .supply-tip-list li { margin-bottom: 3px; }
+
+    .supply-tip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--birch);
+      color: #6B4A2B;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .supply-tip-btn:hover { background: var(--birch); color: #fff; }
+
+    /* Inline Unit Price / Budget Accordion */
+    .price-details {
+      margin-top: 10px;
+      background: #F9FAF8;
+      border: 1px solid #E4EAE4;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .price-details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .price-details summary::-webkit-details-marker { display: none; }
+    .price-details[open] summary svg { transform: rotate(180deg); }
+    .price-details summary svg { transition: transform 0.2s ease; color: var(--sage); }
+
+    .price-inline {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price-inline label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .price-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-input-wrap input {
+      width: 112px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: var(--font-num);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .price-input-wrap input:focus {
+      outline: 2px solid var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    .price-input-wrap span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Option Chips */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .chip-btn.active .chip-dot { background: var(--sage); }
+
+    /* Main Shopping List Hero Panel */
+    .shopping-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .shopping-header {
+      background: linear-gradient(135deg, #4A6B5D 0%, #385347 100%);
+      color: #fff;
+      padding: 26px 28px 24px;
+    }
+
+    .shopping-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .shopping-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shopping-heading-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .shopping-heading h2 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .shopping-heading span {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-action-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: background 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-action-main:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-action-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-action-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Summary Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metrics-strip .metric-box:last-child {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .metrics-strip .metric-box:last-child {
+        grid-column: auto;
+      }
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      opacity: 0.88;
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-family: var(--font-num);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .metric-val small {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      margin-left: 3px;
+      opacity: 0.9;
+    }
+
+    .metric-sub {
+      font-size: 0.72rem;
+      opacity: 0.84;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      padding: 14px 28px;
+      background: #F9FAF8;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 140px;
+      height: 8px;
+      background: #E2E7E1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .excluded-jump {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      background: var(--terracotta-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .excluded-jump:hover {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .excluded-jump.hidden { display: none; }
+
+    .reset-checks {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    .reset-checks:hover { color: var(--terracotta); }
+
+    /* Shopping Categories */
+    .shopping-body { padding: 24px 28px 28px; }
+
+    .fallback-note {
+      text-align: center;
+      color: var(--text-sub);
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      padding: 24px 18px;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .shopping-header, .progress-bar-wrap, .shopping-body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    /* Care & Allergy Notes inside Shopping Body */
+    .care-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .care-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--birch-light);
+      border-left: 3px solid var(--birch);
+      font-size: 0.79rem;
+      color: #5C432D;
+      line-height: 1.55;
+    }
+
+    .care-note.is-info {
+      background: var(--sage-light);
+      border-left-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .care-note svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .shop-category { margin-bottom: 26px; }
+    .shop-category:last-child { margin-bottom: 0; }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .cat-count {
+      font-family: var(--font-num);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg-base);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .shop-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 40px 13px 15px;
+      border: 1px solid #E5EAE4;
+      border-radius: 12px;
+      background: #FCFDFA;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .shop-item:hover { border-color: #C7D3C9; background: #FFFFFF; }
+
+    .shop-item.checked {
+      background: #F4F6F3;
+      border-color: transparent;
+      opacity: 0.62;
+    }
+
+    .shop-item.checked .item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-exclude-btn {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #9BA49F;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .item-exclude-btn:hover,
+    .item-exclude-btn:active {
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+    }
+
+    .excluded-panel {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #F7F8F6;
+      border: 1px dashed #CFD7D0;
+    }
+
+    .excluded-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+      color: var(--text-sub);
+    }
+
+    .excluded-head strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .restore-all-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sage);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .restore-all-btn:hover { color: var(--sage-dark); }
+
+    .excluded-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .restore-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+
+    .restore-chip:hover {
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      background: var(--sage-light);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.6px solid #B8C3BA;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .shop-item.checked .custom-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .item-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-detail {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .req-highlight {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 4px;
+      font-size: 0.78rem;
+    }
+
+    .shop-item.checked .req-highlight {
+      background: #E5E9E5;
+      color: var(--text-muted);
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .qty-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qty-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 100, 75, 0.22);
+      font-family: var(--font-num);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .qty-badge small {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .qty-sub {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .item-price-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 92px;
+      line-height: 1.25;
+    }
+
+    .price-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 1px;
+    }
+
+    .item-price {
+      font-family: var(--font-num);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .unit-price {
+      font-size: 0.69rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: nowrap;
+      background: var(--bg-base);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 540px) {
+      .shop-item {
+        flex-wrap: wrap;
+        padding: 12px 13px;
+      }
+      .item-left {
+        width: 100%;
+        padding-right: 30px;
+      }
+      .item-exclude-btn {
+        top: 9px;
+        right: 8px;
+        transform: none;
+      }
+      .item-right {
+        width: 100%;
+        justify-content: flex-end;
+        padding-left: 34px;
+      }
+    }
+
+    /* Ad Slot Wrapper */
+    .ad-slot {
+      margin-top: 28px;
+      min-height: 0;
+    }
+
+    /* Section Block (Timeline, Guide, FAQ) */
+    .content-section {
+      margin-top: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 600px) {
+      .content-section { padding: 24px 18px; }
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-en {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .sec-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* Timeline Filter & List */
+    .tl-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tl-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tl-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg-base);
+      transition: all 0.18s ease;
+    }
+
+    .tl-tab.active { background: var(--sage); color: #fff; }
+
+    .btn-outline-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline-sm:hover { background: var(--sage); color: #fff; }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #DCE4DD;
+    }
+
+    .tl-phase {
+      position: relative;
+      background: #FAFBF9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .tl-phase.hidden { display: none; }
+
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 22px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--sage);
+    }
+
+    .tl-phase-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tl-head-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tl-badge {
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+    }
+
+    .tl-timing {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .tl-phase h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .tl-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .tl-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.89rem;
+      cursor: pointer;
+    }
+
+    .tl-task input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: var(--sage);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .tl-task.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    .tl-caution {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--birch-light);
+      border-left: 3px solid var(--birch);
+      font-size: 0.83rem;
+      color: #5C432D;
+    }
+
+    .tl-caution svg { flex-shrink: 0; margin-top: 2px; color: var(--terracotta); }
+
+    /* Reference Table & Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .guide-box {
+      background: var(--bg-base);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .guide-box h4 { font-size: 0.9rem; color: var(--sage-dark); margin-bottom: 6px; }
+    .guide-box p { font-size: 0.84rem; color: var(--text-sub); }
+
+    .table-caption {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .table-caption small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #EAEFEA;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    td.num { font-family: var(--font-num); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #FAFBF9;
+    }
+
+    .faq-q svg { flex-shrink: 0; color: var(--sage); transition: transform 0.2s ease; }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+    .faq-a-inner {
+      padding: 14px 18px 18px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      border-top: 1px solid #EEF1EE;
+    }
+
+    /* Cross-Link Section */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .related-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    a.related-card:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+      background: #fff;
+    }
+
+    .card-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      background: #E9EEE8;
+      border-top: 1px solid var(--border);
+      padding: 40px 0 32px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+
+    .footer-links a, .footer-links button {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-links a:hover, .footer-links button:hover { color: var(--sage); }
+
+    .copyright {
+      padding-top: 16px;
+      border-top: 1px solid rgba(44, 48, 46, 0.08);
+      font-family: var(--font-num);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Sticky Bar */
+    .mobile-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-sticky { display: none; }
+    }
+
+    .sticky-nums {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sticky-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .sticky-price-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 5px;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .sticky-price-line strong {
+      font-family: var(--font-num);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+    }
+
+    .sticky-per {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .sticky-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-sticky .btn-action-main {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 40, 37, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 { font-family: var(--font-serif); font-size: 1.2rem; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--bg-base); display: grid; place-items: center;
+    }
+
+    .modal-body h4 { font-size: 0.92rem; color: var(--sage); margin: 16px 0 6px; }
+    .modal-body p { font-size: 0.86rem; color: var(--text-sub); margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 108px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #2C302E;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 900px) { .toast { bottom: 28px; } }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Styles (A4 Optimized) */
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        padding-bottom: 0;
+        font-size: 11pt;
+      }
+      header, .breadcrumb, .input-panel, .action-bar, .progress-bar-wrap,
+      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop, .supply-tip-btn, .item-exclude-btn, .excluded-panel, .excluded-jump {
+        display: none !important;
+      }
+      .workspace { display: block; }
+      .shopping-panel, .content-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-top: 14px;
+      }
+      .shopping-header {
+        background: #f2f4f2 !important;
+        color: #111 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .metric-box { border: 1px solid #bbb; background: #fff; }
+      .qty-badge {
+        background: #eee !important;
+        color: #111 !important;
+        border: 1px solid #888 !important;
+      }
+      .tl-phase.hidden { display: block !important; }
+      .tl-phase { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9"/>
+            <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
+            <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
+          </svg>
+        </span>
+        くらしの行事計算帳
+      </a>
+      <nav class="header-nav">
+        <a href="#timeline">時系列段取り</a>
+        <a href="#guide" class="hide-sm">早見表・基準</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a href="../">トップへ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../">トップ</a>
+      <span>/</span>
+      <span>子ども会 お菓子詰め合わせ 予算・単価計算</span>
+    </nav>
+
+    <div class="page-hero">
+      <div>
+        <span class="page-eyebrow">通年の行事シミュレーター</span>
+        <h1><span class="ib">子ども会</span> <span class="ib">お菓子詰め合わせ</span> <span class="ib">予算・単価計算ツール</span></h1>
+        <p>配る人数と1人あたりの予算（200円・300円・500円など）を入れるだけで、大袋シェア・駄菓子箱買い・小袋別の購入数、1袋の品数、推奨OPP袋サイズまで自動算出します。</p>
+      </div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <!-- Left: Input Panel -->
+      <aside class="panel-card input-panel" aria-label="条件の入力">
+        <div class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="13" rx="2"/>
+            <path d="M12 8v13"/>
+            <path d="M3 12h18"/>
+            <path d="M12 8H7.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8z"/>
+            <path d="M12 8h4.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/>
+          </svg>
+          人数と予算を設定
+        </div>
+
+        <!-- Step 1: People (Default: Kids 25, Toddlers 5 = Total 30) -->
+        <div class="field-group">
+          <div class="field-label">
+            <span class="field-label-main"><span class="step-badge">1</span>配る人数</span>
+            <span class="field-hint">幼児がいると配慮メモ表示</span>
+          </div>
+
+          <div class="stepper-row">
+            <div class="stepper-info">
+              <strong>子ども（小学生〜）</strong>
+              <span>通常の詰め合わせ対象</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="kids" data-delta="-1" aria-label="子どもを減らす">−</button>
+              <input type="number" inputmode="numeric" id="kids" class="step-input" value="25" min="0" max="500">
+              <button type="button" class="step-btn" data-target="kids" data-delta="1" aria-label="子どもを増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="stepper-row">
+            <div class="stepper-info">
+              <strong>幼児（未就学児）</strong>
+              <span>誤嚥・硬い菓子に配慮</span>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-target="toddlers" data-delta="-1" aria-label="幼児を減らす">−</button>
+              <input type="number" inputmode="numeric" id="toddlers" class="step-input" value="5" min="0" max="500">
+              <button type="button" class="step-btn" data-target="toddlers" data-delta="1" aria-label="幼児を増やす">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Budget per bag + Custom accordion -->
+        <div class="field-group">
+          <div class="field-label">
+            <span class="field-label-main"><span class="step-badge">2</span>1袋あたりの目標予算</span>
+            <span class="field-hint">袋代込みで配分</span>
+          </div>
+          <div class="seg-group" id="budgetGroup">
+            <button type="button" class="seg-btn" data-val="200">
+              200円
+              <span class="seg-sub">プチギフト</span>
+            </button>
+            <button type="button" class="seg-btn active" data-val="300">
+              300円
+              <span class="seg-sub">子ども会定番</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="500">
+              500円
+              <span class="seg-sub">豪華・Xmas等</span>
+            </button>
+          </div>
+
+          <details class="price-details">
+            <summary>
+              <span>1袋あたりの目標予算を細かく指定する（任意）</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="price-inline">
+              <label for="customBudget">1袋あたりの目標予算（円）</label>
+              <div class="price-input-wrap">
+                <input type="number" inputmode="numeric" id="customBudget" value="300" step="10" min="100" max="2000">
+                <span>円 / 1袋</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Step 3: Buying Method -->
+        <div class="field-group">
+          <div class="field-label">
+            <span class="field-label-main"><span class="step-badge">3</span>お菓子の買い方</span>
+            <span class="field-hint">購入単位が連動</span>
+          </div>
+          <div class="seg-group" id="buyModeGroup">
+            <button type="button" class="seg-btn active" data-val="share">
+              大袋シェア
+              <span class="seg-sub">スーパー向け</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="box">
+              駄菓子箱買い
+              <span class="seg-sub">問屋・通販</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="small">
+              小袋セット
+              <span class="seg-sub">少人数・手軽</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buffer Bags -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>予備袋（飛び入り・破損用）</span>
+          </div>
+          <div class="seg-group" id="bufferGroup">
+            <button type="button" class="seg-btn" data-val="0">なし</button>
+            <button type="button" class="seg-btn active" data-val="0.1">+10%</button>
+            <button type="button" class="seg-btn" data-val="0.2">+20%</button>
+          </div>
+        </div>
+
+        <!-- Genres -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>入れるお菓子のジャンル</span>
+            <span class="field-hint">複数選択可</span>
+          </div>
+          <div class="chip-grid" id="genreGroup">
+            <button type="button" class="chip-btn active" data-key="snack"><span class="chip-dot"></span>スナック系</button>
+            <button type="button" class="chip-btn active" data-key="choco"><span class="chip-dot"></span>チョコ・クッキー</button>
+            <button type="button" class="chip-btn active" data-key="senbei"><span class="chip-dot"></span>せんべい・あられ</button>
+            <button type="button" class="chip-btn active" data-key="ramune"><span class="chip-dot"></span>ラムネ・グミ・ゼリー</button>
+            <button type="button" class="chip-btn active" data-key="dagashi"><span class="chip-dot"></span>駄菓子・ボリューム枠</button>
+            <button type="button" class="chip-btn" data-key="juice"><span class="chip-dot"></span>ミニ紙パックジュース</button>
+          </div>
+        </div>
+
+        <!-- Care & Wrapping Options -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>季節・アレルギー・資材オプション</span>
+            <span class="field-hint">複数選択可</span>
+          </div>
+          <div class="chip-grid" id="optionGroup">
+            <button type="button" class="chip-btn" data-key="summer"><span class="chip-dot"></span>夏場対策（溶けにくい）</button>
+            <button type="button" class="chip-btn" data-key="allergy"><span class="chip-dot"></span>アレルギー配慮メモ</button>
+            <button type="button" class="chip-btn active" data-key="wrapping"><span class="chip-dot"></span>ラッピング資材を含める</button>
+          </div>
+
+          <div class="supply-style-wrap" id="wrapStyleWrap">
+            <div class="supply-style-label">
+              ラッピングの用意スタイル
+              <span>100均基準で算出</span>
+            </div>
+            <div class="seg-group cols-2" id="wrapStyleGroup">
+              <button type="button" class="seg-btn active" data-val="simple">
+                シンプル
+                <span class="seg-sub">OPP袋＋タイ</span>
+              </button>
+              <button type="button" class="seg-btn" data-val="care">
+                気配り・充実
+                <span class="seg-sub">シール・手提げ付</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Shopping List Hero Panel -->
+      <section class="shopping-panel" aria-label="用意する買い物リスト">
+        <div class="shopping-header">
+          <div class="shopping-header-top">
+            <div class="shopping-heading">
+              <div class="shopping-heading-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              </div>
+              <div>
+                <h2>お菓子詰め合わせ 買い物リスト</h2>
+                <span id="summarySubtitle">合計 30名分（子ども25・幼児5）＋予備3袋</span>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button type="button" class="btn-action-main" id="copyShoppingBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                LINE・メモ用にコピー
+              </button>
+              <button type="button" class="btn-action-ghost" id="printBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                印刷 / PDF保存
+              </button>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <div class="metric-label">1袋の品数・単価目安</div>
+              <div class="metric-val" id="metricPieces">10<small>品</small></div>
+              <div class="metric-sub" id="metricBudgetStatus">1袋 約298円（目標300円内）</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">作る袋数・推奨OPP袋</div>
+              <div class="metric-val" id="metricBags">33<small>袋</small></div>
+              <div class="metric-sub" id="metricOppSub">OPP袋：LL（20×30cm）目安</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">合計予算の目安</div>
+              <div class="metric-val" id="metricTotalCost">¥9,850</div>
+              <div class="metric-sub" id="metricPerPerson">30名割 約328円（1袋 約298円）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-info">
+            <span>買い物チェック進捗</span>
+            <strong id="progressText">0 / 0 完了</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-actions">
+            <button type="button" class="excluded-jump hidden" id="excludedJumpBtn">除外中 0件</button>
+            <button type="button" class="reset-checks" id="resetChecksBtn">チェックをリセット</button>
+          </div>
+        </div>
+
+        <div class="shopping-body" id="shoppingBody">
+          <div class="fallback-note">
+            <strong style="display:block; color:#385347; margin-bottom:4px;">買い物リストを表示しています…</strong>
+            iPhoneの「ファイル」アプリの簡易プレビュー画面では計算プログラムが動かないためリストが表示されません。<br>
+            SafariやChromeなどのブラウザから開いてご確認ください。
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Ad Slot 1 -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <!-- Timeline Section -->
+    <section class="content-section" id="timeline">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">Timeline Guide</span>
+          <h2 class="sec-title">
+            <span class="ib">買い出しから</span><span class="ib">配布・精算まで</span>
+            <span class="sec-sub">時系列段取りチェックリスト</span>
+          </h2>
+        </div>
+        <button type="button" class="btn-outline-sm" id="copyTimelineBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          段取りをLINE用にコピー
+        </button>
+      </div>
+
+      <div class="tl-controls">
+        <div class="tl-tabs" id="tlTabs" role="tablist">
+          <button type="button" class="tl-tab active" data-phase="all">すべて表示</button>
+          <button type="button" class="tl-tab" data-phase="p1">事前確認</button>
+          <button type="button" class="tl-tab" data-phase="p2">買い出し</button>
+          <button type="button" class="tl-tab" data-phase="p3">袋詰め作業</button>
+          <button type="button" class="tl-tab" data-phase="p4">当日配布</button>
+          <button type="button" class="tl-tab" data-phase="p5">精算・片付け</button>
+        </div>
+      </div>
+
+      <div class="timeline" id="timelineList">
+        <div class="tl-phase" data-phase="p1">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 01</span>
+              <span class="tl-timing">2週間〜1週間前</span>
+            </div>
+            <h3>人数・予算上限・アレルギーの事前確認</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>参加予定の子ども人数（未就学児の人数も含む）と、1人あたりの予算上限（袋代込みか別か）を役員で確認する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>食物アレルギー（卵・乳・小麦・落花生・えび等）の有無を事前にアンケートまたは連絡網で確認する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>スーパーの大袋シェアにするか、お菓子問屋・ネット通販の箱買いにするか購入先を決める</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>ハロウィン（10月）やクリスマス（12月）・卒園時期（3月）は100均の柄入りOPP袋や大袋お菓子が売り切れやすいため、資材は早めに確保しておくと安心です。</div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-phase="p2">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 02</span>
+              <span class="tl-timing">1週間〜3日前</span>
+            </div>
+            <h3>お菓子と100均ラッピング資材の買い出し</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>すべて「個包装」かつ「イベント当日より十分長い賞味期限」であることを確認して購入する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>100均でOPP袋（推奨サイズ）・ラッピングタイ・必要なら名札シールや手提げ袋を買い揃える</span></label>
+            <label class="tl-task"><input type="checkbox"><span>会計提出用のレシート・領収書（宛名・但し書き「お菓子代として」等）を忘れずに保管する</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>大袋から小分けにする場合、個包装の袋に原材料表示がないお菓子もあります。アレルギーがあるお子様向けには、個包装にアレルゲン記載がある商品や市販の小袋で別枠を用意しておくと安全です。</div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-phase="p3">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 03</span>
+              <span class="tl-timing">前日〜当日朝</span>
+            </div>
+            <h3>流れ作業での袋詰めと検品</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>テーブルにお菓子を種類ごとに並べ、「大きいスナック・ジュースを奥、カラフルな小菓子を手前」に詰める見本を1袋作る</span></label>
+            <label class="tl-task"><input type="checkbox"><span>複数人で「袋を開いて入れる係」「口をタイで留める係」「個数チェック＆箱詰め係」に分かれて作業する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>幼児用やアレルギー対応の別袋を作った場合は、色違いのタイや名札シールで一目で分かるように区別する</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>ポテチ小袋などの膨らんだお菓子を下にして重ね積みすると割れやすくなります。段ボールやコンテナには立てて並べ、夏場は涼しい部屋で保管してください。</div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-phase="p4">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 04</span>
+              <span class="tl-timing">当日 本番</span>
+            </div>
+            <h3>スムーズな配布と飛び入り対応</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>参加名簿をチェックしながら1人1袋ずつ手渡し、アレルギー対応袋・幼児用袋は保護者へ直接確認して渡す</span></label>
+            <label class="tl-task"><input type="checkbox"><span>兄弟の飛び入り参加や袋の破れがあった場合は、用意しておいた予備袋で落ち着いて対応する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>屋外イベントや夏場は直射日光の当たらない日陰（または保冷バッグ内）に保管して配布する</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>その場で開けて食べる子がいる場合、小さな包装ゴミが散らかりやすいため、配布場所の近くにゴミ袋を1つ置いておくと後片付けがぐっと楽になります。</div>
+          </div>
+        </div>
+
+        <div class="tl-phase" data-phase="p5">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-phase-head">
+            <div class="tl-head-meta">
+              <span class="tl-badge">PHASE 05</span>
+              <span class="tl-timing">終了後</span>
+            </div>
+            <h3>余りお菓子の活用と会計・次回メモ</h3>
+          </div>
+          <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>余った予備袋や端数のお菓子は、手伝ってくれた役員・スタッフへ配るか、次回定例会のお茶請けに回す</span></label>
+            <label class="tl-task"><input type="checkbox"><span>レシートの合計金額と実費単価を会計報告へ記録し、領収書を提出する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>「ちょうど良かったOPP袋のサイズ」「子どもに特に人気だったお菓子」を来年の引き継ぎメモに残す</span></label>
+          </div>
+          <div class="tl-caution">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>ここだけは注意：</strong>お菓子は軽減税率（8%）、OPP袋やリボンなどのラッピング資材は標準税率（10%）と税率が異なるため、会計ソフトや報告書に記入する際はレシートの税率区分も確認しておきましょう。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide & Reference Table -->
+    <section class="content-section seo-hide-print" id="guide">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">Calculation Basis</span>
+          <h2 class="sec-title">
+            <span class="ib">計算の基準と</span><span class="ib">人数別早見表</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h4>予算内に収める自動配分ルール</h4>
+          <p>選んだ買い方（大袋・箱買い・小袋）の市販パック単位で切り上げた<strong>実際の購入金額</strong>を計算しながら、1袋あたりが目標予算を超えない範囲で最大限の品数をバランスよく配分しています。</p>
+        </div>
+        <div class="guide-box">
+          <h4>買い方3パターンの使い分け</h4>
+          <p><strong>大袋シェア</strong>は近所のスーパーでコスパ良く揃う万能型、<strong>駄菓子箱買い</strong>は30人以上のお祭り・問屋買い向け、<strong>小袋セット</strong>は10人前後の少人数や袋詰めを手早く済ませたい時におすすめです。</p>
+        </div>
+        <div class="guide-box">
+          <h4>OPP袋サイズの自動判定基準</h4>
+          <p>100均の定番規格をもとに、<strong>〜5品はM（15×25cm）</strong>、<strong>6〜9品またはジュース入りはL（18×28cm）</strong>、<strong>10品以上のボリューム構成はLL（20×30cm）</strong>を自動で案内します。</p>
+        </div>
+      </div>
+
+      <h3 class="table-caption">
+        人数別 お菓子詰め合わせ 予算・品数・OPP袋の早見表
+        <small>1袋あたり目標300円／大袋シェア・5ジャンル選択／予備袋+10%・シンプルラッピング込み想定</small>
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>配る人数</th>
+              <th>作成袋数（+10%）</th>
+              <th>1袋の品数目安</th>
+              <th>推奨OPP袋</th>
+              <th>1袋実費（1人割）</th>
+              <th>合計予算目安</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>10人</strong>（少人数・誕生日会）</td><td class="num">11 袋</td><td class="num">8 品</td><td class="num">L（18×28cm）</td><td class="num">約298円（328円）</td><td class="num">約 3,300円</td></tr>
+            <tr><td><strong>20人</strong>（学童・クラブ）</td><td class="num">22 袋</td><td class="num">9 品</td><td class="num">L（18×28cm）</td><td class="num">約285円（314円）</td><td class="num">約 6,300円</td></tr>
+            <tr><td><strong>30人</strong>（子ども会・1クラス）</td><td class="num">33 袋</td><td class="num">10 品</td><td class="num">LL（20×30cm）</td><td class="num">約298円（328円）</td><td class="num">約 9,900円</td></tr>
+            <tr><td><strong>50人</strong>（地域子ども会・お祭り）</td><td class="num">56 袋</td><td class="num">10 品</td><td class="num">LL（20×30cm）</td><td class="num">約288円（322円）</td><td class="num">約 16,100円</td></tr>
+            <tr><td><strong>80人</strong>（町内会・学校行事）</td><td class="num">88 袋</td><td class="num">11 品</td><td class="num">LL（20×30cm）</td><td class="num">約298円（328円）</td><td class="num">約 26,300円</td></tr>
+            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">111 袋</td><td class="num">11 品</td><td class="num">LL（20×30cm）</td><td class="num">約300円（332円）</td><td class="num">約 33,300円</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ad Slot 2 -->
+    <div class="ad-slot" aria-hidden="true"></div>
+
+    <!-- FAQ -->
+    <section class="content-section seo-hide-print" id="faq">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">FAQ</span>
+          <h2 class="sec-title">お菓子詰め合わせでよくある質問</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>子ども会のお菓子詰め合わせは1人いくらくらいが相場ですか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">最も多い定番は<strong>1人300円（袋代込み）</strong>です。ちょっとした参加賞やハロウィン配り用なら<strong>150〜200円</strong>、クリスマス会や卒園・歓送迎会など特別な行事なら<strong>500円前後</strong>で組むと満足度が高くなります。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>未就学児（幼児）がいるときに避けた方がいいお菓子はありますか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">喉に詰まらせやすい<strong>硬い飴・棒付きキャンディ・ガム・こんにゃくゼリー・ナッツ類（ピーナッツ等）</strong>は避けるのが安心です。代わりに、口どけのよいラムネ・たまごボーロ・ソフトせんべい・ビスケットなどを中心に選ぶと小さな子も保護者も安心できます。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>夏場（7〜9月）のお祭りやイベントでチョコを入れても大丈夫ですか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">屋外や車内での移動を伴う夏場のイベントでは、通常のチョコレートやクリームサンド系は溶けて手が汚れやすくなります。入力パネルの<strong>「夏場対策（溶けにくい）」</strong>をオンにすると、ビスケット・クッキー・せんべい・ラムネ中心の構成に自動で切り替わります。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>OPP袋は何センチのサイズを選べば口がきちんと留まりますか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">お菓子を入れて上部をタイで絞るには<strong>高さに6〜8cmほどの余裕</strong>が必要です。小袋5品程度なら<strong>15×25cm（M）</strong>、7〜9品やミニジュース付きなら<strong>18×28cm（L）</strong>、10品以上のたっぷり詰め合わせなら<strong>20×30cm（LL）</strong>を選んでおくと口が留まらない失敗を防げます。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>大袋から小分けにするとき、余ったお菓子はどう計算されていますか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">各品目の補足欄に「必要数」と「市販パック単位で切り上げた購入計・余り個数」を明記しています。予算は切り上げ後の実際のレジ支払い合計で計算しているため、会計が足りなくなる心配がありません。余った端数は予備袋の増量や役員スタッフのお茶請けに活用できます。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross Navigation -->
+    <section class="content-section seo-hide-print">
+      <div class="sec-head">
+        <div>
+          <span class="sec-en">Other Tools</span>
+          <h2 class="sec-title">他のイベントを計算する</h2>
+        </div>
+      </div>
+      <div class="related-grid">
+        <a href="../" class="related-card">
+          <div>
+            すべての計算ツール一覧
+            <span class="card-sub">トップページへ戻る</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="../mochi/" class="related-card">
+          <div>
+            餅つき 食材＆予算計算
+            <span class="card-sub">公開中（冬向け）</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="../bbq/" class="related-card">
+          <div>
+            BBQ・キャンプ 食材＆炭計算
+            <span class="card-sub">公開中（春〜冬対応）</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="../curry/" class="related-card">
+          <div>
+            大人数カレー 分量計算
+            <span class="card-sub">公開中（通年向け）</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="../tonjiru/" class="related-card">
+          <div>
+            豚汁・おでん 具材計算
+            <span class="card-sub">公開中（冬向け）</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="../" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-9"/>
+                <path d="M12 13C12 8 16 4 21 3c-1 5-5 9-9 10z"/>
+                <path d="M12 15C12 10 8 6 3 5c1 5 5 9 9 10z"/>
+              </svg>
+            </span>
+            くらしの行事計算帳
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../mochi/">餅つき計算</a>
+          <a href="../bbq/">BBQ計算</a>
+          <a href="../curry/">カレー計算</a>
+          <a href="../tonjiru/">豚汁・おでん計算</a>
+          <button type="button" data-modal="privacy">プライバシーポリシー</button>
+          <button type="button" data-modal="disclaimer">免責事項・運営者情報</button>
+          <button type="button" data-modal="contact">お問い合わせ</button>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 くらしの行事計算帳</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Summary Bar -->
+  <div class="mobile-sticky" aria-label="合計予算サマリー">
+    <div class="sticky-nums">
+      <span class="sticky-label" id="stickyLabel">合計予算の目安（計30名・33袋）</span>
+      <div class="sticky-price-line">
+        <strong id="stickyCost">¥9,850</strong>
+        <span class="sticky-per" id="stickyPerPerson">（1袋 約298円）</span>
+      </div>
+      <span class="sticky-sub" id="stickySummary">1袋 10品・OPP袋 LL（20×30cm）</span>
+    </div>
+    <button type="button" class="btn-action-main" id="stickyCopyBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      LINEコピー
+    </button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">タイトル</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="閉じる">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BUY_MODES = {
+      share: {
+        label: '大袋シェア（スーパー向け）',
+        items: {
+          snack:        { name: '食べきりミニスナック（4連パック）',           perPack: 4,  price: 240, unit: '連 (4袋入)',  unitWord: '1連',    pieceUnit: '袋', weight: 1.3, maxPerBag: 4, hint: 'ポテチ・かっぱえびせん・ベビースター等の4連小袋' },
+          choco:        { name: 'チョコ・クッキー大袋（個包装ファミリーパック）', perPack: 12, price: 300, unit: '袋 (12個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.2, maxPerBag: 5, hint: 'カントリーマアム・アルフォート・ミニキットカット等' },
+          choco_summer: { name: '焼き菓子・ビスケット大袋（溶けにくい個包装）',   perPack: 12, price: 290, unit: '袋 (12個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.2, maxPerBag: 5, hint: 'たべっ子どうぶつ・ミニビスケット・ウエハース等' },
+          senbei:       { name: 'おせんべい・あられ大袋（個包装）',               perPack: 16, price: 240, unit: '袋 (16個入)', unitWord: '1袋',    pieceUnit: '枚', weight: 1.1, maxPerBag: 5, hint: 'ハッピーターン・ぱりんこ・星たべよ等（しょっぱい枠）' },
+          ramune:       { name: 'ラムネ・ミニゼリー・グミ大袋（個包装）',         perPack: 15, price: 240, unit: '袋 (15個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.0, maxPerBag: 5, hint: 'クッピーラムネ・プチゼリー等（幼児は硬い飴を避ける）' },
+          dagashi:      { name: '定番駄菓子パック（うまい棒・ミニ菓子等）',       perPack: 20, price: 300, unit: '袋 (20個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.1, maxPerBag: 5, hint: 'うまい棒・ミニチョコ・マシュマロ等のボリューム枠' },
+          juice:        { name: 'ミニ紙パックジュース（125ml・3本パック）',       perPack: 3,  price: 210, unit: 'パック (3本)',unitWord: '1パック', pieceUnit: '本', fixed: 1, hint: 'りんご・オレンジ・麦茶等（ストロー付き125ml）' }
+        }
+      },
+      box: {
+        label: '駄菓子箱買い（問屋・通販向け）',
+        items: {
+          snack:        { name: '小袋スナック駄菓子（30袋入ボックス）',           perPack: 30, price: 1050, unit: '箱 (30袋入)', unitWord: '1箱', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'キャベツ太郎・もろこし輪太郎・ベビースター等' },
+          choco:        { name: '個包装チョコ駄菓子（20個入ボックス）',           perPack: 20, price: 760,  unit: '箱 (20個入)', unitWord: '1箱', pieceUnit: '個', weight: 1.2, maxPerBag: 4, hint: 'ブラックサンダー・チロルチョコ・ミニチョコ等' },
+          choco_summer: { name: 'ビスケット・焼き菓子駄菓子（20袋入ボックス）',   perPack: 20, price: 800,  unit: '箱 (20袋入)', unitWord: '1箱', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: '溶けにくいミニビスケット・クッキー小袋' },
+          senbei:       { name: 'ミニせんべい・餅太郎等（30袋入ボックス）',       perPack: 30, price: 600,  unit: '箱 (30袋入)', unitWord: '1箱', pieceUnit: '袋', weight: 1.1, maxPerBag: 5, hint: '餅太郎・どんどん焼・ミニサラダせんべい等' },
+          ramune:       { name: '個包装ラムネ・グミ・ゼリー（30個入ボックス）',   perPack: 30, price: 660,  unit: '箱 (30個入)', unitWord: '1箱', pieceUnit: '個', weight: 1.0, maxPerBag: 5, hint: 'クッピーラムネ・プチゼリー・ミニグミ等' },
+          dagashi:      { name: 'うまい棒・棒スナック（30本入袋）',               perPack: 30, price: 450,  unit: '袋 (30本入)', unitWord: '1袋', pieceUnit: '本', weight: 1.1, maxPerBag: 5, hint: 'コーンポタージュ・チーズ・めんたい等の定番味' },
+          juice:        { name: 'ミニ紙パックジュース（125ml・24本ケース）',      perPack: 24, price: 1440, unit: '箱 (24本入)', unitWord: '1箱', pieceUnit: '本', fixed: 1, hint: 'まとめ買いケース（1本あたり約60円）' }
+        }
+      },
+      small: {
+        label: '小袋セット（少人数・手軽）',
+        items: {
+          snack:        { name: '食べきりミニスナック小袋',                       perPack: 1, price: 65, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'ミニポテチ・おっとっと・じゃがりこミニ等' },
+          choco:        { name: 'ミニチョコ・クッキー小袋',                       perPack: 1, price: 75, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'コアラのマーチミニ・小枝・アポロミニ等' },
+          choco_summer: { name: 'ミニクッキー・ビスケット小袋（溶けにくい）',     perPack: 1, price: 75, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'たべっ子どうぶつミニ・マリー小袋等' },
+          senbei:       { name: 'ミニせんべい・あられ小袋',                       perPack: 1, price: 60, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.0, maxPerBag: 4, hint: 'ハッピーターンミニ・歌舞伎揚ミニ等' },
+          ramune:       { name: 'ミニグミ・ラムネ・ゼリー小袋',                   perPack: 1, price: 55, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.0, maxPerBag: 4, hint: 'ミニラムネ・小袋グミ・フルーツゼリー等' },
+          dagashi:      { name: '定番駄菓子（単品・ボリューム枠）',               perPack: 1, price: 40, unit: '個', unitWord: '1個', pieceUnit: '個', weight: 1.1, maxPerBag: 5, hint: 'うまい棒・ポテトフライ・ヤッターめん等' },
+          juice:        { name: 'ミニ紙パックジュース（125ml）',                  perPack: 1, price: 70, unit: '本', unitWord: '1本', pieceUnit: '本', fixed: 1, hint: '125ml飲みきりサイズ（ストロー付き）' }
+        }
+      }
+    };
+
+    // State (Default: Kids 25, Toddlers 5 = Total 30, Budget 300, Buffer +10%)
+    const state = {
+      kids: 25,
+      toddlers: 5,
+      budgetPerBag: 300,
+      buyMode: 'share',
+      buffer: 0.1,
+      genres: new Set(['snack', 'choco', 'senbei', 'ramune', 'dagashi']),
+      options: new Set(['wrapping']),
+      wrapStyle: 'simple',
+      checkedItems: new Set(),
+      excludedItems: new Set()
+    };
+
+    let latestCalc = null;
+
+    // Helpers
+    const $ = id => document.getElementById(id);
+    const fmtYen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
+    const calcWithSpare = (base, minSpare) => base + Math.max(minSpare, Math.ceil(base * 0.2));
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function getOppSpec(piecesPerBag, hasJuice) {
+      if (piecesPerBag >= 10 || (hasJuice && piecesPerBag >= 7)) {
+        return { label: 'LL（20×30cm）', short: 'LL(20×30cm)', perPack: 10, name: '透明OPP袋 LLサイズ（約20×30cm・10枚入）' };
+      }
+      if (piecesPerBag >= 6 || hasJuice) {
+        return { label: 'L（18×28cm）', short: 'L(18×28cm)', perPack: 15, name: '透明OPP袋 Lサイズ（約18×28cm・15枚入）' };
+      }
+      return { label: 'M（15×25cm）', short: 'M(15×25cm)', perPack: 20, name: '透明OPP袋 Mサイズ（約15×25cm・20枚入）' };
+    }
+
+    function calcWrapCostForAllocation(totalBags, piecesPerBag, hasJuice, includeWrap, wrapStyle) {
+      if (!includeWrap || totalBags <= 0) return 0;
+      const opp = getOppSpec(piecesPerBag, hasJuice);
+      const req = calcWithSpare(totalBags, 3);
+      const oppPacks = Math.max(1, Math.ceil(req / opp.perPack));
+      const tiePer = wrapStyle === 'simple' ? 50 : 20;
+      const tiePacks = Math.max(1, Math.ceil(req / tiePer));
+      let cost = (oppPacks + tiePacks) * 110;
+      if (wrapStyle === 'care') {
+        cost += (Math.max(1, Math.ceil(req / 30)) + Math.max(1, Math.ceil(req / 15))) * 110;
+      }
+      return cost;
+    }
+
+    // Core Calculation
+    function calculate() {
+      const totalPeople = state.kids + state.toddlers;
+      const totalBags = totalPeople > 0 ? Math.ceil(totalPeople * (1 + state.buffer)) : 0;
+      const extraBags = Math.max(0, totalBags - totalPeople);
+      const targetTotal = state.budgetPerBag * totalBags;
+      const isSummer = state.options.has('summer');
+      const isAllergy = state.options.has('allergy');
+      const includeWrap = state.options.has('wrapping');
+      const hasJuice = state.genres.has('juice');
+
+      const modeConf = BUY_MODES[state.buyMode];
+      const getSpec = key => (key === 'choco' && isSummer) ? modeConf.items.choco_summer : modeConf.items[key];
+
+      const snackKeys = ['snack', 'choco', 'senbei', 'ramune', 'dagashi'].filter(k => state.genres.has(k));
+      const counts = {};
+
+      if (totalBags > 0) {
+        if (hasJuice) counts.juice = 1;
+        snackKeys.forEach(k => { counts[k] = 1; });
+
+        const evalCost = cntMap => {
+          let sc = 0;
+          Object.keys(cntMap).forEach(k => {
+            const sp = getSpec(k);
+            sc += Math.ceil((cntMap[k] * totalBags) / sp.perPack) * sp.price;
+          });
+          const pcs = Object.values(cntMap).reduce((a, b) => a + b, 0);
+          const wc = calcWrapCostForAllocation(totalBags, pcs, hasJuice, includeWrap, state.wrapStyle);
+          return sc + wc;
+        };
+
+        // Greedily add items while actual pack purchase cost <= targetTotal
+        for (let step = 0; step < 30; step++) {
+          let bestK = null;
+          let bestScore = -1;
+          snackKeys.forEach(k => {
+            const sp = getSpec(k);
+            if (counts[k] >= sp.maxPerBag) return;
+            const cand = { ...counts, [k]: counts[k] + 1 };
+            const nextTotal = evalCost(cand);
+            if (nextTotal <= targetTotal) {
+              const score = sp.weight / (counts[k] + 0.4);
+              if (score > bestScore) {
+                bestScore = score;
+                bestK = k;
+              }
+            }
+          });
+          if (!bestK) break;
+          counts[bestK] += 1;
+        }
+      }
+
+      const categories = [];
+      let piecesPerBag = 0;
+
+      // 1. お菓子・飲み物
+      const snackItems = [];
+      if (totalBags > 0) {
+        const orderKeys = ['snack', 'choco', 'senbei', 'ramune', 'dagashi', 'juice'];
+        orderKeys.forEach(k => {
+          if (!counts[k]) return;
+          const sp = getSpec(k);
+          const perBag = counts[k];
+          const reqPieces = perBag * totalBags;
+          const buyQty = Math.max(1, Math.ceil(reqPieces / sp.perPack));
+          const buyPieces = buyQty * sp.perPack;
+          const leftover = buyPieces - reqPieces;
+          const perBagDetail = `1袋あたり <strong>${perBag}${sp.pieceUnit}</strong>（必要 ${reqPieces.toLocaleString()}${sp.pieceUnit}）`;
+          const packNote = sp.perPack > 1
+            ? (leftover > 0 ? `計${buyPieces.toLocaleString()}${sp.pieceUnit}・余り${leftover}${sp.pieceUnit}` : `ちょうど${buyPieces.toLocaleString()}${sp.pieceUnit}`)
+            : '';
+
+          snackItems.push({
+            id: `ok_${k}`,
+            perBagCount: perBag,
+            name: sp.name,
+            detail: `<span class="req-highlight">1袋 ${perBag}${sp.pieceUnit}入</span>${sp.hint}<br>必要 ${reqPieces.toLocaleString()}${sp.pieceUnit}${leftover > 0 ? `（余り ${leftover}${sp.pieceUnit}は予備・役員用に）` : ''}`,
+            qtyNum: buyQty,
+            qtyUnit: sp.unit,
+            qtyNote: packNote,
+            price: buyQty * sp.price,
+            unitPriceText: buyQty > 1 ? `${sp.unitWord} 約${fmtYen(sp.price)}` : ''
+          });
+        });
+      }
+      if (snackItems.length > 0) {
+        categories.push({ id: 'snacks', title: 'お菓子・飲み物', items: snackItems });
+      }
+
+      // Compute visible piecesPerBag (excluding user-excluded snack items)
+      snackItems.forEach(it => {
+        if (!state.excludedItems.has(it.id)) piecesPerBag += it.perBagCount;
+      });
+      const activeHasJuice = hasJuice && !state.excludedItems.has('ok_juice');
+      const oppSpec = getOppSpec(piecesPerBag || 5, activeHasJuice);
+
+      // 2. ラッピング資材（100均基準）
+      const wrapItems = [];
+      let wrapTipHtml = '';
+      if (totalBags > 0 && includeWrap) {
+        const oppReq = calcWithSpare(totalBags, 3);
+        const oppPacks = Math.max(1, Math.ceil(oppReq / oppSpec.perPack));
+        const tieReq = calcWithSpare(totalBags, 3);
+
+        wrapItems.push({
+          id: 'wrap_opp',
+          name: oppSpec.name,
+          detail: `<span class="req-highlight">必要目安 約${oppReq}枚</span>（${totalBags}袋＋予備｜${piecesPerBag}品に合うサイズ）`,
+          qtyNum: oppPacks,
+          qtyUnit: 'パック',
+          qtyNote: `計${oppPacks * oppSpec.perPack}枚・100均基準`,
+          price: oppPacks * 110,
+          unitPriceText: oppPacks > 1 ? `1パック 約${fmtYen(110)}` : ''
+        });
+
+        if (state.wrapStyle === 'simple') {
+          const tiePacks = Math.max(1, Math.ceil(tieReq / 50));
+          wrapItems.push({
+            id: 'wrap_tie_simple',
+            name: 'ビニールタイ（ラッピングタイ・50本入）',
+            detail: `<span class="req-highlight">必要目安 約${tieReq}本</span>（袋の口を留める用・予備含む）`,
+            qtyNum: tiePacks,
+            qtyUnit: '袋',
+            qtyNote: `計${tiePacks * 50}本・100均基準`,
+            price: tiePacks * 110,
+            unitPriceText: tiePacks > 1 ? `1袋 約${fmtYen(110)}` : ''
+          });
+
+          wrapTipHtml = `
+            <div class="supply-tip-box">
+              <span class="supply-tip-title">気配り準備のおすすめポイント</span>
+              <ul class="supply-tip-list">
+                <li><strong>見た目の工夫：</strong>通常のビニタイを<strong>リボン付きカラータイ</strong>に変えるだけで、100均予算のまま子どもが喜ぶ華やかな仕上がりになります。</li>
+                <li><strong>配布・持ち帰りの工夫：</strong>幼児用やアレルギー配慮袋を見分けるための<strong>名札・確認シール</strong>や、子どもがそのまま腕にかけて持ち帰れる<strong>手提げポリ袋</strong>を添えると親切です。</li>
+              </ul>
+              <button type="button" class="supply-tip-btn" data-switch-care="true">「気配り・充実」に切り替えて自動計算する →</button>
+            </div>
+          `;
+        } else {
+          const ribbonPacks = Math.max(1, Math.ceil(tieReq / 20));
+          const sealPacks = Math.max(1, Math.ceil(tieReq / 30));
+          const carryPacks = Math.max(1, Math.ceil(tieReq / 15));
+          wrapItems.push(
+            {
+              id: 'wrap_tie_ribbon',
+              name: 'リボン付きカラータイ（20本入）',
+              detail: `<span class="req-highlight">必要目安 約${tieReq}本</span>（幼児・アレルギー別袋は色違いで識別可）`,
+              qtyNum: ribbonPacks,
+              qtyUnit: 'パック',
+              qtyNote: `計${ribbonPacks * 20}本・100均基準`,
+              price: ribbonPacks * 110,
+              unitPriceText: ribbonPacks > 1 ? `1パック 約${fmtYen(110)}` : ''
+            },
+            {
+              id: 'wrap_seal',
+              name: '名札・メッセージシール（アレルギー確認兼用・30片入）',
+              detail: `<span class="req-highlight">必要目安 約${tieReq}枚</span>（名前記入やアレルギー配慮済みの目印に）`,
+              qtyNum: sealPacks,
+              qtyUnit: 'シート',
+              qtyNote: `計${sealPacks * 30}片・100均基準`,
+              price: sealPacks * 110,
+              unitPriceText: sealPacks > 1 ? `1シート 約${fmtYen(110)}` : ''
+            },
+            {
+              id: 'wrap_carry',
+              name: '持ち帰り用 手提げポリ袋（15枚入）',
+              detail: `<span class="req-highlight">必要目安 約${tieReq}枚</span>（小さな子どもが腕にかけて持ち帰りやすい）`,
+              qtyNum: carryPacks,
+              qtyUnit: 'パック',
+              qtyNote: `計${carryPacks * 15}枚・100均基準`,
+              price: carryPacks * 110,
+              unitPriceText: carryPacks > 1 ? `1パック 約${fmtYen(110)}` : ''
+            }
+          );
+        }
+      }
+      if (wrapItems.length > 0) {
+        categories.push({ id: 'wrapping', title: 'ラッピング資材（100均基準）', items: wrapItems, tipHtml: wrapTipHtml });
+      }
+
+      // Filter Excluded Items
+      const excludedList = [];
+      const visibleCategories = [];
+      categories.forEach(cat => {
+        const kept = [];
+        cat.items.forEach(it => {
+          if (state.excludedItems.has(it.id)) {
+            excludedList.push({ id: it.id, name: it.name });
+          } else {
+            kept.push(it);
+          }
+        });
+        if (kept.length > 0) {
+          visibleCategories.push({ ...cat, items: kept });
+        }
+      });
+
+      let totalCost = 0;
+      const allItemIds = [];
+      visibleCategories.forEach(c => c.items.forEach(it => {
+        totalCost += it.price;
+        allItemIds.push(it.id);
+      }));
+
+      state.checkedItems.forEach(id => {
+        if (!allItemIds.includes(id)) state.checkedItems.delete(id);
+      });
+
+      const costPerBag = totalBags > 0 ? totalCost / totalBags : 0;
+      const costPerPerson = totalPeople > 0 ? totalCost / totalPeople : 0;
+
+      latestCalc = {
+        totalPeople,
+        totalBags,
+        extraBags,
+        piecesPerBag,
+        oppSpec,
+        includeWrap,
+        isSummer,
+        isAllergy,
+        modeConf,
+        totalCost,
+        costPerBag,
+        costPerPerson,
+        categories: visibleCategories,
+        excludedList,
+        allItemIds
+      };
+
+      render();
+    }
+
+    function render() {
+      const c = latestCalc;
+
+      $('wrapStyleWrap').classList.toggle('hidden', !c.includeWrap);
+
+      const extraTxt = c.extraBags > 0 ? `＋予備${c.extraBags}袋` : '（予備なし）';
+      $('summarySubtitle').textContent = `合計 ${c.totalPeople}名分（子ども${state.kids}・幼児${state.toddlers}）${extraTxt}`;
+
+      $('metricPieces').innerHTML = `${c.piecesPerBag}<small>品</small>`;
+      if (c.totalBags === 0) {
+        $('metricBudgetStatus').textContent = '人数を1人以上にしてください';
+      } else {
+        const bagYen = Math.round(c.costPerBag);
+        const diff = bagYen - state.budgetPerBag;
+        if (diff <= 0) {
+          $('metricBudgetStatus').textContent = `1袋 約${bagYen.toLocaleString()}円（目標${state.budgetPerBag}円内）`;
+        } else {
+          $('metricBudgetStatus').textContent = `1袋 約${bagYen.toLocaleString()}円（目標+${diff.toLocaleString()}円）`;
+        }
+      }
+
+      $('metricBags').innerHTML = `${c.totalBags}<small>袋</small>`;
+      $('metricOppSub').textContent = c.totalBags > 0
+        ? (c.includeWrap ? `OPP袋：${c.oppSpec.label}目安` : `袋自前（推奨 ${c.oppSpec.label}）`)
+        : '—';
+
+      $('metricTotalCost').textContent = fmtYen(c.totalCost);
+      if (c.totalPeople === 0) {
+        $('metricPerPerson').textContent = '—';
+      } else if (c.extraBags > 0) {
+        $('metricPerPerson').textContent = `${c.totalPeople}名割 約${Math.round(c.costPerPerson).toLocaleString()}円（1袋 約${Math.round(c.costPerBag).toLocaleString()}円）`;
+      } else {
+        $('metricPerPerson').textContent = `1人あたり 約${Math.round(c.costPerPerson).toLocaleString()}円`;
+      }
+
+      // Sticky bar
+      $('stickyLabel').textContent = c.extraBags > 0
+        ? `合計予算の目安（計${c.totalPeople}名・${c.totalBags}袋）`
+        : `合計予算の目安（計${c.totalPeople}名）`;
+      $('stickyCost').textContent = fmtYen(c.totalCost);
+      $('stickyPerPerson').textContent = `（1袋 約${Math.round(c.costPerBag).toLocaleString()}円）`;
+      $('stickySummary').textContent = `1袋 ${c.piecesPerBag}品・OPP袋 ${c.oppSpec.label}`;
+
+      const body = $('shoppingBody');
+      const exJump = $('excludedJumpBtn');
+      if (exJump) {
+        if (c.totalPeople > 0 && c.excludedList.length > 0) {
+          exJump.textContent = `除外中 ${c.excludedList.length}件`;
+          exJump.classList.remove('hidden');
+        } else {
+          exJump.classList.add('hidden');
+        }
+      }
+
+      if (c.totalPeople === 0) {
+        body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:32px 0;">左側のパネルから配る人数を1人以上に設定してください。</p>`;
+        updateProgress();
+        return;
+      }
+
+      // Care / Allergy / Over-budget dynamic notices
+      const notes = [];
+      if (Math.round(c.costPerBag) > state.budgetPerBag && c.piecesPerBag > 0) {
+        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>予算調整のヒント：</strong>選んだジャンルをすべて1品ずつ入れると1袋あたり約${Math.round(c.costPerBag).toLocaleString()}円になります。目標${state.budgetPerBag}円以内に収めるには、ジャンルを1〜2種類絞るか「大袋シェア」をお試しください。</div></div>`);
+      }
+      if (state.toddlers > 0) {
+        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>幼児（${state.toddlers}名）への配慮：</strong>硬い飴・ガム・こんにゃくゼリー・ナッツ類は誤嚥リスクがあるため避け、ラムネ・ボーロ・柔らかいせんべい等を選ぶと安心です。</div></div>`);
+      }
+      if (c.isSummer) {
+        notes.push(`<div class="care-note is-info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><strong>夏場対策ON：</strong>溶けやすいチョコを焼き菓子・ビスケット類へ切り替えています。保管や運搬も直射日光を避けて涼しい場所に置いてください。</div></div>`);
+      }
+      if (c.isAllergy) {
+        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>アレルギー配慮メモ：</strong>大袋から小分けにすると個包装に原材料表示がない場合があります。卵・乳・小麦・落花生等の対象児には、個包装に表記がある商品や事前確認済みの別袋を用意して色違いのタイで区別しましょう。</div></div>`);
+      }
+
+      const notesHtml = notes.length > 0 ? `<div class="care-notes">${notes.join('')}</div>` : '';
+
+      body.innerHTML = notesHtml + c.categories.map(cat => `
+        <div class="shop-category">
+          <div class="cat-header">
+            <span class="cat-title">${cat.title}</span>
+            <span class="cat-count">${cat.items.length}品目</span>
+          </div>
+          <div class="shop-list">
+            ${cat.items.map(it => {
+              const isChecked = state.checkedItems.has(it.id);
+              return `
+                <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${it.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                  <div class="item-left">
+                    <span class="custom-check" aria-hidden="true">
+                      ${isChecked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                    </span>
+                    <div>
+                      <div class="item-name">${it.name}</div>
+                      <div class="item-detail">${it.detail}</div>
+                    </div>
+                  </div>
+                  <div class="item-right">
+                    <div class="qty-box">
+                      <span class="qty-badge">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
+                      ${it.qtyNote ? `<span class="qty-sub">${it.qtyNote}</span>` : ''}
+                    </div>
+                    <div class="item-price-box">
+                      <span class="price-label">予算目安</span>
+                      <span class="item-price">${fmtYen(it.price)}</span>
+                      ${it.unitPriceText ? `<span class="unit-price">${it.unitPriceText}</span>` : ''}
+                    </div>
+                  </div>
+                  <button type="button" class="item-exclude-btn" data-exclude-id="${it.id}" data-exclude-name="${it.name}" aria-label="${it.name}をリストから除外" title="不要・用意済みのものを除外">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${cat.tipHtml || ''}
+        </div>
+      `).join('');
+
+      if (c.categories.length === 0 && c.excludedList.length === 0) {
+        body.innerHTML = notesHtml + `<p style="text-align:center; color:var(--text-muted); padding:24px 0; font-size:0.86rem;">左側のパネルから、入れるお菓子のジャンルを1つ以上選んでください。</p>`;
+      } else if (c.categories.length === 0 && c.excludedList.length > 0) {
+        body.innerHTML = notesHtml + `<p style="text-align:center; color:var(--text-muted); padding:20px 0 6px; font-size:0.86rem;">すべての品目がリストから除外されています。下のボタンから戻してください。</p>`;
+      }
+
+      if (c.excludedList.length > 0) {
+        body.innerHTML += `
+          <div class="excluded-panel" id="excludedPanel">
+            <div class="excluded-head">
+              <span><strong>リストから外した品目（${c.excludedList.length}件）</strong>・タップで戻せます</span>
+              <button type="button" class="restore-all-btn" id="restoreAllBtn">すべて戻す</button>
+            </div>
+            <div class="excluded-chips">
+              ${c.excludedList.map(ex => `<button type="button" class="restore-chip" data-restore-id="${ex.id}">＋ ${ex.name}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      body.querySelectorAll('.shop-item').forEach(row => {
+        const toggle = () => {
+          const id = row.dataset.itemId;
+          if (state.checkedItems.has(id)) state.checkedItems.delete(id);
+          else state.checkedItems.add(id);
+          render();
+        };
+        row.addEventListener('click', toggle);
+        row.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+
+      body.querySelectorAll('.item-exclude-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.excludeId;
+          const name = btn.dataset.excludeName;
+          state.excludedItems.add(id);
+          calculate();
+          showToast(`「${name}」をリストから外しました`);
+        });
+      });
+
+      body.querySelectorAll('.restore-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.excludedItems.delete(btn.dataset.restoreId);
+          calculate();
+          showToast('リストに戻しました');
+        });
+      });
+
+      const restoreAllBtn = $('restoreAllBtn');
+      if (restoreAllBtn) {
+        restoreAllBtn.addEventListener('click', () => {
+          state.excludedItems.clear();
+          calculate();
+          showToast('除外した品目をすべて戻しました');
+        });
+      }
+
+      const switchBtn = body.querySelector('[data-switch-care]');
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          state.wrapStyle = 'care';
+          document.querySelectorAll('#wrapStyleGroup .seg-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.val === 'care');
+          });
+          calculate();
+          showToast('ラッピングを「気配り・充実」に切り替えました');
+        });
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = latestCalc.allItemIds.length;
+      const done = state.checkedItems.size;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      $('progressText').textContent = `${done} / ${total} 完了`;
+      $('progressFill').style.width = `${pct}%`;
+    }
+
+    // Steppers & Inputs
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.target;
+        const delta = Number(btn.dataset.delta);
+        const input = $(key);
+        const next = Math.max(0, Math.min(500, (Number(input.value) || 0) + delta));
+        input.value = next;
+        state[key] = next;
+        calculate();
+      });
+    });
+
+    ['kids', 'toddlers'].forEach(key => {
+      $(key).addEventListener('input', e => {
+        const val = Math.max(0, Math.min(500, Number(e.target.value) || 0));
+        state[key] = val;
+        calculate();
+      });
+    });
+
+    // Budget presets + Custom Budget
+    const budgetBtns = document.querySelectorAll('#budgetGroup .seg-btn');
+    budgetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        budgetBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = parseInt(btn.dataset.val, 10);
+        state.budgetPerBag = val;
+        $('customBudget').value = val;
+        calculate();
+      });
+    });
+
+    $('customBudget').addEventListener('input', e => {
+      const val = Math.max(50, Math.min(2000, Number(e.target.value) || 100));
+      state.budgetPerBag = val;
+      budgetBtns.forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.val, 10) === val);
+      });
+      calculate();
+    });
+
+    function bindSegGroup(groupId, stateKey, isFloat = true) {
+      const btns = document.querySelectorAll(`#${groupId} .seg-btn`);
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[stateKey] = isFloat ? parseFloat(btn.dataset.val) : btn.dataset.val;
+          calculate();
+        });
+      });
+    }
+    bindSegGroup('buyModeGroup', 'buyMode', false);
+    bindSegGroup('bufferGroup', 'buffer', true);
+    bindSegGroup('wrapStyleGroup', 'wrapStyle', false);
+
+    function bindChipGroup(groupId, setRef) {
+      document.querySelectorAll(`#${groupId} .chip-btn`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          if (setRef.has(key)) {
+            setRef.delete(key);
+            btn.classList.remove('active');
+          } else {
+            setRef.add(key);
+            btn.classList.add('active');
+          }
+          calculate();
+        });
+      });
+    }
+    bindChipGroup('genreGroup', state.genres);
+    bindChipGroup('optionGroup', state.options);
+
+    $('resetChecksBtn').addEventListener('click', () => {
+      state.checkedItems.clear();
+      render();
+      showToast('買い物チェックをリセットしました');
+    });
+
+    $('excludedJumpBtn').addEventListener('click', () => {
+      const panel = $('excludedPanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Copy Shopping List for LINE
+    function copyShoppingList() {
+      const c = latestCalc;
+      if (c.totalPeople === 0) {
+        showToast('人数を1人以上に設定してください');
+        return;
+      }
+      if (c.allItemIds.length === 0) {
+        showToast('コピーする品目がありません（下の除外リストから戻せます）');
+        return;
+      }
+      const lines = [
+        `【お菓子詰め合わせ 買い物リスト】`,
+        `対象：合計${c.totalPeople}名（子ども${state.kids} / 幼児${state.toddlers}）`,
+        `作成袋数：${c.totalBags}袋（予備${c.extraBags}袋込）｜買い方：${c.modeConf.label}`,
+        `1袋構成：${c.piecesPerBag}品・実費 約${Math.round(c.costPerBag).toLocaleString()}円（目標${state.budgetPerBag}円）`,
+        `推奨OPP袋サイズ：${c.oppSpec.label}`,
+        `合計予算の目安：${fmtYen(c.totalCost)}（${c.totalPeople}名割 約${Math.round(c.costPerPerson).toLocaleString()}円）`,
+        ``
+      ];
+      c.categories.forEach(cat => {
+        lines.push(`■ ${cat.title}`);
+        cat.items.forEach(it => {
+          const mark = state.checkedItems.has(it.id) ? '☑' : '☐';
+          const unitInfo = it.unitPriceText ? ` / ${it.unitPriceText}` : '';
+          const qtyExtra = it.qtyNote ? `（${it.qtyNote}）` : '';
+          const perBagTxt = it.perBagCount ? ` [1袋${it.perBagCount}個]` : '';
+          lines.push(`${mark} ${it.name}${perBagTxt}：${it.qtyNum.toLocaleString()}${it.qtyUnit}${qtyExtra}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
+        });
+        lines.push('');
+      });
+      if (state.toddlers > 0) {
+        lines.push(`※幼児${state.toddlers}名あり：硬い飴・ガム・ナッツ類を避けると安心です`);
+      }
+      if (c.isAllergy) {
+        lines.push(`※アレルギー配慮：個包装の原材料表示と別袋の区別を確認してください`);
+      }
+      lines.push('※くらしの行事計算帳より作成');
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('買い物リストをコピーしました！LINE等に貼り付けできます');
+      }).catch(() => {
+        showToast('コピーに失敗しました。ブラウザの権限をご確認ください');
+      });
+    }
+
+    $('copyShoppingBtn').addEventListener('click', copyShoppingList);
+    $('stickyCopyBtn').addEventListener('click', copyShoppingList);
+    $('printBtn').addEventListener('click', () => window.print());
+
+    // Timeline Tabs & Checkboxes
+    const tlTabs = document.querySelectorAll('#tlTabs .tl-tab');
+    const tlPhases = document.querySelectorAll('#timelineList .tl-phase');
+    tlTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tlTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.phase;
+        tlPhases.forEach(p => {
+          if (target === 'all' || p.dataset.phase === target) p.classList.remove('hidden');
+          else p.classList.add('hidden');
+        });
+      });
+    });
+
+    document.querySelectorAll('.tl-task input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.tl-task').classList.toggle('done', cb.checked);
+      });
+    });
+
+    $('copyTimelineBtn').addEventListener('click', () => {
+      const lines = [
+        `【お菓子詰め合わせ 時系列段取りチェックリスト】`,
+        ``
+      ];
+      tlPhases.forEach(phase => {
+        const timing = phase.querySelector('.tl-timing').textContent.trim();
+        const heading = phase.querySelector('h3').textContent.trim();
+        lines.push(`■ ${timing}：${heading}`);
+        phase.querySelectorAll('.tl-task').forEach(t => {
+          const done = t.querySelector('input').checked;
+          const txt = t.querySelector('span').textContent.trim();
+          lines.push(`${done ? '☑' : '☐'} ${txt}`);
+        });
+        lines.push('');
+      });
+      lines.push('※くらしの行事計算帳より作成');
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('段取りチェックリストをコピーしました！');
+      }).catch(() => {
+        showToast('コピーに失敗しました。ブラウザの権限をご確認ください');
+      });
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      const panel = item.querySelector('.faq-a');
+      btn.addEventListener('click', () => {
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        panel.style.maxHeight = open ? panel.scrollHeight + 'px' : null;
+      });
+    });
+
+    // Modal
+    const modalContents = {
+      privacy: {
+        title: 'プライバシーポリシー',
+        html: `
+          <p>「くらしの行事計算帳」（以下、「当サイト」）では、利用者のプライバシーを尊重し、個人情報の適切な保護に努めています。</p>
+          <h4>1. 入力データの取り扱い</h4>
+          <p>当サイトの計算ツールに入力された人数・予算・チェック状態などの情報は、すべてご利用のブラウザ内のみで処理されます。外部サーバーへの送信は一切行いません。</p>
+          <h4>2. 広告の配信について（Google AdSense）</h4>
+          <p>当サイトでは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者はユーザーの興味に応じた広告を表示するためにCookie（クッキー）を使用することがあります。</p>
+          <h4>3. アクセス解析ツールについて</h4>
+          <p>当サイトでは、サイト改善のためGoogleアナリティクスを利用する場合があります。データは匿名で収集され、個人を特定するものではありません。</p>
+        `
+      },
+      disclaimer: {
+        title: '免責事項・運営者情報',
+        html: `
+          <h4>免責事項</h4>
+          <p>当サイトの計算結果・予算相場・段取りガイドは一般的な目安です。商品の入り数・価格変動、食物アレルギーや誤嚥防止等の安全確認については主催者様の責任にて最終確認を行ってください。</p>
+          <h4>運営者情報</h4>
+          <p>サイト名：くらしの行事計算帳<br>運営者：くらしの行事計算帳 運営事務局（個人運営）</p>
+        `
+      },
+      contact: {
+        title: 'お問い合わせ',
+        html: `
+          <p>不具合報告や新ツールのリクエストは、公開後に設置するGoogleフォームよりご連絡ください。</p>
+          <p style="background:#F4F6F3; padding:12px 14px; border-radius:8px; border:1px solid #DCE2DC;">
+            <strong>設定メモ：</strong>公開時にこの箇所へGoogleフォームのURLを貼り付けてご利用いただけます。
+          </p>
+        `
+      }
+    };
+
+    const modal = $('infoModal');
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = modalContents[btn.dataset.modal];
+        if (!data) return;
+        $('modalTitle').textContent = data.title;
+        $('modalBody').innerHTML = data.html;
+        modal.classList.add('open');
+      });
+    });
+    const closeModal = () => modal.classList.remove('open');
+    $('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Initial Run
+    calculate();
+  </script>
+</body>
+</html>
