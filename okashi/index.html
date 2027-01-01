@@ -1299,9 +1299,10 @@
       padding: 1px 7px;
       border-radius: 5px;
       font-size: 0.68rem;
-      font-weight: 700;
-      background: var(--sage-light);
-      color: var(--sage-dark);
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
       line-height: 1.4;
     }
 
@@ -1405,26 +1406,45 @@
       line-height: 1.5;
     }
 
+    .req-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
     .req-highlight {
-      display: inline-block;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
       font-weight: 700;
-      color: var(--sage-dark);
-      background: var(--sage-light);
-      padding: 1px 7px;
-      border-radius: 5px;
-      margin-right: 4px;
-      font-size: 0.78rem;
+      color: #2A453A;
+      background: #DFECE5;
+      border: 1px solid rgba(74, 107, 93, 0.34);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 2px;
+      font-size: 0.83rem;
+      line-height: 1.35;
+    }
+
+    .req-highlight strong {
+      font-family: var(--font-num);
+      font-size: 0.96rem;
+      font-weight: 700;
     }
 
     .shop-item.checked .req-highlight {
       background: #E5E9E5;
+      border-color: transparent;
       color: var(--text-muted);
     }
 
     .item-right {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-end;
+      gap: 14px;
       flex-shrink: 0;
       text-align: right;
     }
@@ -1432,37 +1452,50 @@
     .qty-box {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       gap: 3px;
+    }
+
+    @media (min-width: 541px) {
+      .qty-box { align-items: center; }
+    }
+
+    .qty-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
     }
 
     .qty-badge {
       display: inline-flex;
       align-items: baseline;
       gap: 3px;
-      background: var(--terracotta-light);
-      color: var(--terracotta-dark);
-      padding: 6px 13px;
+      background: #F6E3DB;
+      color: #8E3F29;
+      padding: 7px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(184, 100, 75, 0.22);
+      border: 1.5px solid rgba(184, 100, 75, 0.42);
       font-family: var(--font-num);
-      font-size: 1.12rem;
+      font-size: 1.32rem;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.08;
       white-space: nowrap;
     }
 
     .qty-badge small {
       font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.77rem;
+      font-weight: 700;
     }
 
     .qty-sub {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
+      font-weight: 600;
       color: var(--text-sub);
       white-space: nowrap;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .item-price-box {
@@ -1513,8 +1546,12 @@
       }
       .item-right {
         width: 100%;
-        justify-content: flex-end;
+        justify-content: space-between;
+        align-items: flex-end;
         padding-left: 34px;
+        padding-top: 8px;
+        margin-top: 2px;
+        border-top: 1px dashed #E4EAE4;
       }
       .item-edit-bar {
         padding: 0 13px 10px 47px;
@@ -3045,7 +3082,7 @@
         wrapRaw.push({
           id: 'wrap_opp',
           name: oppSpec.name,
-          detail: `<span class="req-highlight">必要目安 約${oppReq}枚</span>（${totalBags}袋＋予備｜現在の大きさに合う推奨サイズ）`,
+          detail: `<span class="req-highlight">必要目安 約<strong>${oppReq}</strong>枚</span>（${totalBags}袋＋予備｜現在の大きさに合う推奨サイズ）`,
           qtyNum: oppPacks,
           qtyUnit: 'パック',
           qtyNote: `計${oppPacks * oppSpec.perPack}枚・100均基準`,
@@ -3058,7 +3095,7 @@
           wrapRaw.push({
             id: 'wrap_tie_simple',
             name: 'ビニールタイ（ラッピングタイ・50本入）',
-            detail: `<span class="req-highlight">必要目安 約${tieReq}本</span>（袋の口を留める用・予備含む）`,
+            detail: `<span class="req-highlight">必要目安 約<strong>${tieReq}</strong>本</span>（袋の口を留める用・予備含む）`,
             qtyNum: tiePacks,
             qtyUnit: '袋',
             qtyNote: `計${tiePacks * 50}本・100均基準`,
@@ -3084,7 +3121,7 @@
             {
               id: 'wrap_tie_ribbon',
               name: 'リボン付きカラータイ（20本入）',
-              detail: `<span class="req-highlight">必要目安 約${tieReq}本</span>（幼児・アレルギー別袋は色違いで識別可）`,
+              detail: `<span class="req-highlight">必要目安 約<strong>${tieReq}</strong>本</span>（幼児・アレルギー別袋は色違いで識別可）`,
               qtyNum: ribbonPacks,
               qtyUnit: 'パック',
               qtyNote: `計${ribbonPacks * 20}本・100均基準`,
@@ -3094,7 +3131,7 @@
             {
               id: 'wrap_seal',
               name: '名札・メッセージシール（アレルギー確認兼用・30片入）',
-              detail: `<span class="req-highlight">必要目安 約${tieReq}枚</span>（名前記入やアレルギー配慮済みの目印に）`,
+              detail: `<span class="req-highlight">必要目安 約<strong>${tieReq}</strong>枚</span>（名前記入やアレルギー配慮済みの目印に）`,
               qtyNum: sealPacks,
               qtyUnit: 'シート',
               qtyNote: `計${sealPacks * 30}片・100均基準`,
@@ -3104,7 +3141,7 @@
             {
               id: 'wrap_carry',
               name: '持ち帰り用 手提げポリ袋（15枚入）',
-              detail: `<span class="req-highlight">必要目安 約${tieReq}枚</span>（小さな子どもが腕にかけて持ち帰りやすい）`,
+              detail: `<span class="req-highlight">必要目安 約<strong>${tieReq}</strong>枚</span>（小さな子どもが腕にかけて持ち帰りやすい）`,
               qtyNum: carryPacks,
               qtyUnit: 'パック',
               qtyNote: `計${carryPacks * 15}枚・100均基準`,
@@ -3342,9 +3379,10 @@
         const isChecked = state.checkedItems.has(r.uid);
         const isEditing = state.editingUid === r.uid;
         const m = r.metrics;
-        const detailLine = m.perPack > 1
-          ? `${escHtml(r.example)}<br>必要 ${c.totalBags}${r.pieceUnit}（${m.perPack}${r.pieceUnit}入を${m.buyQty}${r.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}${r.pieceUnit}は予備・役員用に` : ''}）`
-          : `${escHtml(r.example)}<br>必要 ${c.totalBags}${r.pieceUnit}（単品でちょうど${m.buyQty}${r.unitWord}購入）`;
+        const extraMemo = m.perPack > 1
+          ? (m.leftover > 0 ? `余り${m.leftover}${r.pieceUnit}（予備・役員用）` : 'ぴったり無駄なし')
+          : '単品でぴったり';
+        const detailLine = `${escHtml(r.example)}<div class="req-line"><span class="req-highlight">必要 <strong>${c.totalBags}</strong>${r.pieceUnit}</span><span>${extraMemo}</span></div>`;
 
         return `
           <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${r.uid}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
@@ -3365,6 +3403,7 @@
               </div>
               <div class="item-right">
                 <div class="qty-box">
+                  <span class="qty-label">購入目安</span>
                   <span class="qty-badge" data-card-qty="${r.uid}">${m.buyQty.toLocaleString()}<small>${m.qtyUnit}</small></span>
                   <span class="qty-sub" data-card-sub="${r.uid}">${m.qtyNote}</span>
                 </div>
@@ -3470,6 +3509,7 @@
                       </div>
                       <div class="item-right">
                         <div class="qty-box">
+                          <span class="qty-label">購入目安</span>
                           <span class="qty-badge">${w.qtyNum.toLocaleString()}<small>${w.qtyUnit}</small></span>
                           ${w.qtyNote ? `<span class="qty-sub">${w.qtyNote}</span>` : ''}
                         </div>
@@ -3576,9 +3616,10 @@
             const unitEl = body.querySelector(`[data-card-unit="${uid}"]`);
             if (nameEl) nameEl.textContent = updatedRow.name;
             if (detailEl) {
-              detailEl.innerHTML = m.perPack > 1
-                ? `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}${updatedRow.pieceUnit}（${m.perPack}${updatedRow.pieceUnit}入を${m.buyQty}${updatedRow.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}${updatedRow.pieceUnit}は予備・役員用に` : ''}）`
-                : `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}${updatedRow.pieceUnit}（単品でちょうど${m.buyQty}${updatedRow.unitWord}購入）`;
+              const extraMemo = m.perPack > 1
+                ? (m.leftover > 0 ? `余り${m.leftover}${updatedRow.pieceUnit}（予備・役員用）` : 'ぴったり無駄なし')
+                : '単品でぴったり';
+              detailEl.innerHTML = `${escHtml(updatedRow.example)}<div class="req-line"><span class="req-highlight">必要 <strong>${latestCalc.totalBags}</strong>${updatedRow.pieceUnit}</span><span>${extraMemo}</span></div>`;
             }
             if (qtyEl) qtyEl.innerHTML = `${m.buyQty.toLocaleString()}<small>${m.qtyUnit}</small>`;
             if (subEl) subEl.textContent = m.qtyNote;
