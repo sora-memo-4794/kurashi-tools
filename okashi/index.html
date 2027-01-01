@@ -2741,6 +2741,7 @@
   <script>
     const SIZE_LABEL = { L: '大・見栄え', M: '中・主軸', S: '小・スキマ' };
     const SIZE_VOL = { L: 3, M: 2, S: 1 };
+    const SIZE_ORDER = { L: 0, M: 1, S: 2 };
     const TASTE_LABEL = { salty: 'しょっぱい', sweet: '甘い', fresh: 'さっぱり', drink: '飲み物' };
     const BUY_MODE_LABEL = {
       share: '大袋シェア（スーパー向け）',
@@ -2983,6 +2984,7 @@
         selected.push(makePlanItem(byId[order[0]]));
       }
 
+      selected.sort((a, b) => (SIZE_ORDER[a.size] ?? 9) - (SIZE_ORDER[b.size] ?? 9));
       state.planItems = selected;
       calculate();
     }
@@ -2996,7 +2998,7 @@
       const totalPrice = buyQty * price;
       const qtyUnit = perPack > 1 ? `${it.unitWord} (${perPack}${it.pieceUnit}入)` : it.unitWord;
       const qtyNote = perPack > 1
-        ? (leftover > 0 ? `計${buyPieces.toLocaleString()}${it.pieceUnit}・余り${leftover}` : `ちょうど${buyPieces.toLocaleString()}${it.pieceUnit}`)
+        ? (leftover > 0 ? `計${buyPieces.toLocaleString()}${it.pieceUnit}・余り${leftover}${it.pieceUnit}` : `ちょうど${buyPieces.toLocaleString()}${it.pieceUnit}`)
         : '';
       const unitPriceText = buyQty > 1 ? `1${it.unitWord} ${fmtYen(price)}` : '';
       return { perPack, price, buyQty, buyPieces, leftover, totalPrice, qtyUnit, qtyNote, unitPriceText };
@@ -3021,6 +3023,8 @@
           activeSnacks.push(it);
         }
       });
+
+      activeSnacks.sort((a, b) => (SIZE_ORDER[a.size] ?? 9) - (SIZE_ORDER[b.size] ?? 9));
 
       const snackRows = activeSnacks.map(it => {
         const m = computeSnackMetrics(it, totalBags);
@@ -3339,8 +3343,8 @@
         const isEditing = state.editingUid === r.uid;
         const m = r.metrics;
         const detailLine = m.perPack > 1
-          ? `${escHtml(r.example)}<br>必要 ${c.totalBags}個（${m.perPack}${r.pieceUnit}入を${m.buyQty}${r.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}個は予備・役員用に` : ''}）`
-          : `${escHtml(r.example)}<br>必要 ${c.totalBags}個（単品でちょうど${m.buyQty}${r.unitWord}購入）`;
+          ? `${escHtml(r.example)}<br>必要 ${c.totalBags}${r.pieceUnit}（${m.perPack}${r.pieceUnit}入を${m.buyQty}${r.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}${r.pieceUnit}は予備・役員用に` : ''}）`
+          : `${escHtml(r.example)}<br>必要 ${c.totalBags}${r.pieceUnit}（単品でちょうど${m.buyQty}${r.unitWord}購入）`;
 
         return `
           <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${r.uid}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
@@ -3353,7 +3357,7 @@
                   <div class="item-tags">
                     <span class="sz-pill sz-${r.size}" data-card-sz="${r.uid}">${SIZE_LABEL[r.size]}</span>
                     <span class="taste-pill">${TASTE_LABEL[r.taste]}</span>
-                    <span class="per-one-pill">1人 1個</span>
+                    <span class="per-one-pill">1人 1${r.pieceUnit}</span>
                   </div>
                   <div class="item-name" data-card-name="${r.uid}">${escHtml(r.name)}</div>
                   <div class="item-detail" data-card-detail="${r.uid}">${detailLine}</div>
@@ -3414,7 +3418,7 @@
           <div class="cat-header">
             <div class="cat-title-wrap">
               <span class="cat-title">お菓子・飲み物</span>
-              <span class="cat-sub-hint">すべて別品目・1人1個ずつ</span>
+              <span class="cat-sub-hint">大→中→小の順・すべて別品目</span>
             </div>
             <div class="cat-right-actions">
               <button type="button" class="auto-reset-btn" id="autoRebuildBtn">おすすめ再提案</button>
@@ -3573,8 +3577,8 @@
             if (nameEl) nameEl.textContent = updatedRow.name;
             if (detailEl) {
               detailEl.innerHTML = m.perPack > 1
-                ? `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}個（${m.perPack}${updatedRow.pieceUnit}入を${m.buyQty}${updatedRow.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}個は予備・役員用に` : ''}）`
-                : `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}個（単品でちょうど${m.buyQty}${updatedRow.unitWord}購入）`;
+                ? `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}${updatedRow.pieceUnit}（${m.perPack}${updatedRow.pieceUnit}入を${m.buyQty}${updatedRow.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}${updatedRow.pieceUnit}は予備・役員用に` : ''}）`
+                : `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}${updatedRow.pieceUnit}（単品でちょうど${m.buyQty}${updatedRow.unitWord}購入）`;
             }
             if (qtyEl) qtyEl.innerHTML = `${m.buyQty.toLocaleString()}<small>${m.qtyUnit}</small>`;
             if (subEl) subEl.textContent = m.qtyNote;
@@ -3597,7 +3601,10 @@
           const item = state.planItems.find(x => x.uid === uid);
           if (!item) return;
           item.size = sz;
+          state.planItems.sort((a, b) => (SIZE_ORDER[a.size] ?? 9) - (SIZE_ORDER[b.size] ?? 9));
           calculate();
+          const movedCard = $('shoppingBody').querySelector(`[data-item-id="${uid}"]`);
+          if (movedCard) movedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       });
 
@@ -3672,8 +3679,11 @@
             };
           }
           state.planItems.push(added);
+          state.planItems.sort((a, b) => (SIZE_ORDER[a.size] ?? 9) - (SIZE_ORDER[b.size] ?? 9));
           state.editingUid = added.uid;
           calculate();
+          const newCard = $('shoppingBody').querySelector(`[data-item-id="${added.uid}"]`);
+          if (newCard) newCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           showToast(`「${added.name}」を追加しました`);
         });
       });
