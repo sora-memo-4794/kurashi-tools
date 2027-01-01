@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>子ども会 お菓子詰め合わせ 予算・単価 計算シミュレーター | くらしの行事計算帳</title>
-  <meta name="description" content="子ども会・学童・お祭り・ハロウィン・クリスマスのお菓子詰め合わせを人数と1人予算（200円・300円・500円等）から一発計算。大袋シェア・駄菓子箱買い・小袋セット別の購入数、1袋あたりの品数と実費、推奨OPP袋サイズ、夏場・アレルギー配慮メモまで自動算出します。">
+  <meta name="description" content="決まっている総額予算や1人予算から、子ども会・お祭り・ハロウィン・クリスマスのお菓子詰め合わせを逆算計算。大きさ（大・中・小）と味（しょっぱい・甘い・さっぱり）のバランス自動提案、売り場での入り数・単価リアルタイム調整、100均OPP袋サイズ判定まで一発算出します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@
       font-size: 0.92rem;
       color: var(--text-sub);
       margin-top: 8px;
-      max-width: 680px;
+      max-width: 700px;
     }
 
     /* Main 2-Column Workspace */
@@ -201,7 +201,7 @@
 
     @media (min-width: 960px) {
       .workspace {
-        grid-template-columns: minmax(320px, 355px) 1fr;
+        grid-template-columns: minmax(320px, 360px) 1fr;
         gap: 28px;
       }
       .input-panel {
@@ -358,6 +358,8 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
+    .seg-group.mb-8 { margin-bottom: 8px; }
+
     .seg-btn {
       padding: 8px 6px;
       border-radius: 7px;
@@ -385,6 +387,72 @@
     }
 
     .seg-btn.active .seg-sub { color: var(--sage-dark); opacity: 0.85; }
+
+    /* Direct Budget Input Box */
+    .budget-input-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #F9FAF8;
+      border: 1px solid #E4EAE4;
+      border-radius: var(--radius-sm);
+    }
+
+    .budget-input-box.hidden { display: none; }
+
+    .budget-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .budget-input-row label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .budget-num-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .budget-num-wrap input {
+      width: 112px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: var(--font-num);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .budget-num-wrap input:focus {
+      outline: 2px solid var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    .budget-num-wrap span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .budget-calc-sub {
+      margin-top: 6px;
+      font-size: 0.73rem;
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      padding: 5px 9px;
+      border-radius: 7px;
+      line-height: 1.45;
+    }
 
     /* Supply Style Box */
     .supply-style-wrap {
@@ -454,72 +522,6 @@
     }
 
     .supply-tip-btn:hover { background: var(--birch); color: #fff; }
-
-    /* Inline Unit Price / Budget Accordion */
-    .price-details {
-      margin-top: 10px;
-      background: #F9FAF8;
-      border: 1px solid #E4EAE4;
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-    }
-
-    .price-details summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
-    }
-
-    .price-details summary::-webkit-details-marker { display: none; }
-    .price-details[open] summary svg { transform: rotate(180deg); }
-    .price-details summary svg { transition: transform 0.2s ease; color: var(--sage); }
-
-    .price-inline {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .price-inline label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 5px;
-    }
-
-    .price-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .price-input-wrap input {
-      width: 112px;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      font-family: var(--font-num);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .price-input-wrap input:focus {
-      outline: 2px solid var(--sage-light);
-      border-color: var(--sage);
-    }
-
-    .price-input-wrap span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
 
     /* Option Chips */
     .chip-grid {
@@ -802,12 +804,134 @@
       }
     }
 
-    /* Care & Allergy Notes inside Shopping Body */
+    /* Budget & Balance Dashboard Card */
+    .balance-board {
+      background: #F8FAF7;
+      border: 1px solid #DCE5DD;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .balance-budget-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .balance-budget-text {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .balance-budget-text strong {
+      font-family: var(--font-num);
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .remain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-family: var(--font-num);
+    }
+
+    .remain-pill.is-over {
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+    }
+
+    .budget-meter-track {
+      width: 100%;
+      height: 8px;
+      background: #E2E7E1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .budget-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .budget-meter-fill.is-over {
+      background: var(--terracotta);
+    }
+
+    .balance-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #D7E0D8;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    @media (min-width: 640px) {
+      .balance-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    .balance-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .balance-row-label {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-right: 2px;
+    }
+
+    .bal-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .bal-tag.sz-L { background: #F7EFE7; border-color: #E2C6AA; color: #7C5027; }
+    .bal-tag.sz-M { background: #E6EFEA; border-color: #BBD0C4; color: #385347; }
+    .bal-tag.sz-S { background: #EDF0F3; border-color: #CBD4DC; color: #4A5F70; }
+
+    .balance-advice {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--sage-dark);
+      line-height: 1.5;
+    }
+
+    /* Care & Allergy Notes */
     .care-notes {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .care-note {
@@ -841,18 +965,51 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
-    .cat-title {
+    .cat-title-wrap {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-title {
       font-size: 0.94rem;
       font-weight: 700;
       color: var(--sage-dark);
+    }
+
+    .cat-sub-hint {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cat-right-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auto-reset-btn {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .auto-reset-btn:hover {
+      background: var(--sage);
+      color: #fff;
     }
 
     .cat-count {
@@ -867,21 +1024,25 @@
     .shop-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .shop-item {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 40px 13px 15px;
       border: 1px solid #E5EAE4;
       border-radius: 12px;
       background: #FCFDFA;
       transition: all 0.18s ease;
       cursor: pointer;
+      overflow: hidden;
+    }
+
+    .shop-item-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 40px 13px 15px;
     }
 
     .shop-item:hover { border-color: #C7D3C9; background: #FFFFFF; }
@@ -889,7 +1050,7 @@
     .shop-item.checked {
       background: #F4F6F3;
       border-color: transparent;
-      opacity: 0.62;
+      opacity: 0.65;
     }
 
     .shop-item.checked .item-name {
@@ -899,9 +1060,8 @@
 
     .item-exclude-btn {
       position: absolute;
-      top: 50%;
+      top: 13px;
       right: 8px;
-      transform: translateY(-50%);
       width: 26px;
       height: 26px;
       border-radius: 50%;
@@ -916,6 +1076,233 @@
     .item-exclude-btn:active {
       background: var(--terracotta-light);
       color: var(--terracotta-dark);
+    }
+
+    /* Inline Store Editor inside Snack Card */
+    .item-edit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px 10px 49px;
+      margin-top: -4px;
+    }
+
+    .btn-inline-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--sage);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F0F5F2;
+      transition: all 0.15s ease;
+    }
+
+    .btn-inline-edit:hover {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-inline-edit.is-open {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .item-editor {
+      display: none;
+      padding: 12px 15px 14px;
+      background: #F4F7F4;
+      border-top: 1px dashed #CFD9D0;
+      cursor: default;
+    }
+
+    .item-editor.open { display: block; }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .editor-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 10px;
+      }
+    }
+
+    .editor-field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .editor-field input,
+    .editor-field select {
+      width: 100%;
+      height: 36px;
+      padding: 0 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 1rem;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+    }
+
+    .editor-field input[type="number"] {
+      font-family: var(--font-num);
+      font-weight: 600;
+    }
+
+    .editor-field input:focus,
+    .editor-field select:focus {
+      outline: 2px solid var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    .editor-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .editor-size-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+
+    .editor-size-btn {
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .editor-size-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .editor-done-btn {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Quick Add Snack Bar */
+    .add-snack-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: #F6F8F5;
+      border: 1px dashed #C7D3C8;
+    }
+
+    .add-snack-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .add-snack-head strong {
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .add-snack-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .add-snack-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .add-snack-btn:hover {
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      background: var(--sage-light);
+    }
+
+    /* Size & Taste Badges on Item */
+    .item-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+
+    .sz-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .sz-pill.sz-L { background: #F7EFE7; color: #7C5027; border: 1px solid #E2C6AA; }
+    .sz-pill.sz-M { background: #E6EFEA; color: #385347; border: 1px solid #BBD0C4; }
+    .sz-pill.sz-S { background: #EDF0F3; color: #4A5F70; border: 1px solid #CBD4DC; }
+
+    .taste-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: var(--bg-base);
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .per-one-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      line-height: 1.4;
     }
 
     .excluded-panel {
@@ -980,7 +1367,7 @@
 
     .item-left {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       min-width: 0;
     }
@@ -988,6 +1375,7 @@
     .custom-check {
       width: 22px;
       height: 22px;
+      margin-top: 2px;
       border-radius: 6px;
       border: 1.6px solid #B8C3BA;
       background: #fff;
@@ -1007,10 +1395,11 @@
       font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-main);
+      line-height: 1.38;
     }
 
     .item-detail {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 3px;
       line-height: 1.5;
@@ -1110,7 +1499,7 @@
     }
 
     @media (max-width: 540px) {
-      .shop-item {
+      .shop-item-main {
         flex-wrap: wrap;
         padding: 12px 13px;
       }
@@ -1121,12 +1510,14 @@
       .item-exclude-btn {
         top: 9px;
         right: 8px;
-        transform: none;
       }
       .item-right {
         width: 100%;
         justify-content: flex-end;
         padding-left: 34px;
+      }
+      .item-edit-bar {
+        padding: 0 13px 10px 47px;
       }
     }
 
@@ -1136,7 +1527,7 @@
       min-height: 0;
     }
 
-    /* Section Block (Timeline, Guide, FAQ) */
+    /* Section Block */
     .content-section {
       margin-top: 40px;
       background: var(--bg-card);
@@ -1668,7 +2059,7 @@
         font-size: 11pt;
       }
       header, .breadcrumb, .input-panel, .action-bar, .progress-bar-wrap,
-      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop, .supply-tip-btn, .item-exclude-btn, .excluded-panel, .excluded-jump {
+      .tl-controls, .seo-hide-print, .ad-slot, footer, .mobile-sticky, .toast, .modal-backdrop, .supply-tip-btn, .item-exclude-btn, .excluded-panel, .excluded-jump, .item-edit-bar, .item-editor, .add-snack-box, .auto-reset-btn {
         display: none !important;
       }
       .workspace { display: block; }
@@ -1728,7 +2119,7 @@
       <div>
         <span class="page-eyebrow">通年の行事シミュレーター</span>
         <h1><span class="ib">子ども会</span> <span class="ib">お菓子詰め合わせ</span> <span class="ib">予算・単価計算ツール</span></h1>
-        <p>配る人数と1人あたりの予算（200円・300円・500円など）を入れるだけで、大袋シェア・駄菓子箱買い・小袋別の購入数、1袋の品数、推奨OPP袋サイズまで自動算出します。</p>
+        <p>決まっている総額予算や1人予算から、資材代を差し引いた「お菓子本体予算」を逆算。大きさ（大・中・小）と味のバランスを考えた別々のお菓子構成を自動提案し、売り場での入り数・価格の変更にもリアルタイム対応します。</p>
       </div>
     </div>
 
@@ -1747,7 +2138,7 @@
           人数と予算を設定
         </div>
 
-        <!-- Step 1: People (Default: Kids 25, Toddlers 5 = Total 30) -->
+        <!-- Step 1: People -->
         <div class="field-group">
           <div class="field-label">
             <span class="field-label-main"><span class="step-badge">1</span>配る人数</span>
@@ -1779,46 +2170,79 @@
           </div>
         </div>
 
-        <!-- Step 2: Budget per bag + Custom accordion -->
+        <!-- Step 2: Budget (Total Budget OR Per-person Budget) -->
         <div class="field-group">
           <div class="field-label">
-            <span class="field-label-main"><span class="step-badge">2</span>1袋あたりの目標予算</span>
-            <span class="field-hint">袋代込みで配分</span>
-          </div>
-          <div class="seg-group" id="budgetGroup">
-            <button type="button" class="seg-btn" data-val="200">
-              200円
-              <span class="seg-sub">プチギフト</span>
-            </button>
-            <button type="button" class="seg-btn active" data-val="300">
-              300円
-              <span class="seg-sub">子ども会定番</span>
-            </button>
-            <button type="button" class="seg-btn" data-val="500">
-              500円
-              <span class="seg-sub">豪華・Xmas等</span>
-            </button>
+            <span class="field-label-main"><span class="step-badge">2</span>決まっている予算</span>
+            <span class="field-hint">資材代込みで逆算</span>
           </div>
 
-          <details class="price-details">
-            <summary>
-              <span>1袋あたりの目標予算を細かく指定する（任意）</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="price-inline">
-              <label for="customBudget">1袋あたりの目標予算（円）</label>
-              <div class="price-input-wrap">
-                <input type="number" inputmode="numeric" id="customBudget" value="300" step="10" min="100" max="2000">
-                <span>円 / 1袋</span>
+          <div class="seg-group cols-2 mb-8" id="budgetModeGroup" role="tablist">
+            <button type="button" class="seg-btn active" data-val="total" role="tab" aria-selected="true">総額予算から</button>
+            <button type="button" class="seg-btn" data-val="perPerson" role="tab" aria-selected="false">1人予算から</button>
+          </div>
+
+          <!-- Total Budget Input -->
+          <div class="budget-input-box" id="boxTotalBudget">
+            <div class="seg-group" id="totalPresetGroup">
+              <button type="button" class="seg-btn" data-val="5000">5,000円</button>
+              <button type="button" class="seg-btn active" data-val="10000">10,000円</button>
+              <button type="button" class="seg-btn" data-val="15000">15,000円</button>
+            </div>
+            <div class="budget-input-row">
+              <label for="inputTotalBudget">総額予算を入力</label>
+              <div class="budget-num-wrap">
+                <input type="number" inputmode="numeric" id="inputTotalBudget" value="10000" step="500" min="500" max="500000">
+                <span>円</span>
               </div>
             </div>
-          </details>
+            <div class="budget-calc-sub" id="totalBudgetHint">33袋分 → 1袋あたり上限 約303円（資材代込）</div>
+          </div>
+
+          <!-- Per-Person Budget Input -->
+          <div class="budget-input-box hidden" id="boxPerBudget">
+            <div class="seg-group" id="perPresetGroup">
+              <button type="button" class="seg-btn" data-val="200">200円</button>
+              <button type="button" class="seg-btn active" data-val="300">300円</button>
+              <button type="button" class="seg-btn" data-val="500">500円</button>
+            </div>
+            <div class="budget-input-row">
+              <label for="inputPerBudget">1人予算を入力</label>
+              <div class="budget-num-wrap">
+                <input type="number" inputmode="numeric" id="inputPerBudget" value="300" step="50" min="50" max="5000">
+                <span>円 / 人</span>
+              </div>
+            </div>
+            <div class="budget-calc-sub" id="perBudgetHint">30名 × 300円 ＝ 総額予算 ¥9,000（予備袋もこの中でやりくり）</div>
+          </div>
         </div>
 
-        <!-- Step 3: Buying Method -->
+        <!-- Step 3: Assortment Direction (Size / Volume balance) -->
         <div class="field-group">
           <div class="field-label">
-            <span class="field-label-main"><span class="step-badge">3</span>お菓子の買い方</span>
+            <span class="field-label-main"><span class="step-badge">3</span>詰め合わせの方向性</span>
+            <span class="field-hint">大・中・小の配分</span>
+          </div>
+          <div class="seg-group" id="styleGroup">
+            <button type="button" class="seg-btn active" data-val="balance">
+              バランス標準
+              <span class="seg-sub">大・中・小均等</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="volume">
+              ボリューム重視
+              <span class="seg-sub">【大】多め</span>
+            </button>
+            <button type="button" class="seg-btn" data-val="variety">
+              品数たっぷり
+              <span class="seg-sub">【小】多め</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buying Method -->
+        <div class="field-group">
+          <div class="field-label">
+            <span>お菓子の買い方</span>
             <span class="field-hint">購入単位が連動</span>
           </div>
           <div class="seg-group" id="buyModeGroup">
@@ -1831,7 +2255,7 @@
               <span class="seg-sub">問屋・通販</span>
             </button>
             <button type="button" class="seg-btn" data-val="small">
-              小袋セット
+              小袋・単品
               <span class="seg-sub">少人数・手軽</span>
             </button>
           </div>
@@ -1849,29 +2273,14 @@
           </div>
         </div>
 
-        <!-- Genres -->
+        <!-- Options -->
         <div class="field-group">
           <div class="field-label">
-            <span>入れるお菓子のジャンル</span>
-            <span class="field-hint">複数選択可</span>
-          </div>
-          <div class="chip-grid" id="genreGroup">
-            <button type="button" class="chip-btn active" data-key="snack"><span class="chip-dot"></span>スナック系</button>
-            <button type="button" class="chip-btn active" data-key="choco"><span class="chip-dot"></span>チョコ・クッキー</button>
-            <button type="button" class="chip-btn active" data-key="senbei"><span class="chip-dot"></span>せんべい・あられ</button>
-            <button type="button" class="chip-btn active" data-key="ramune"><span class="chip-dot"></span>ラムネ・グミ・ゼリー</button>
-            <button type="button" class="chip-btn active" data-key="dagashi"><span class="chip-dot"></span>駄菓子・ボリューム枠</button>
-            <button type="button" class="chip-btn" data-key="juice"><span class="chip-dot"></span>ミニ紙パックジュース</button>
-          </div>
-        </div>
-
-        <!-- Care & Wrapping Options -->
-        <div class="field-group">
-          <div class="field-label">
-            <span>季節・アレルギー・資材オプション</span>
+            <span>季節・飲み物・資材オプション</span>
             <span class="field-hint">複数選択可</span>
           </div>
           <div class="chip-grid" id="optionGroup">
+            <button type="button" class="chip-btn" data-key="juice"><span class="chip-dot"></span>ミニ紙パックジュース</button>
             <button type="button" class="chip-btn" data-key="summer"><span class="chip-dot"></span>夏場対策（溶けにくい）</button>
             <button type="button" class="chip-btn" data-key="allergy"><span class="chip-dot"></span>アレルギー配慮メモ</button>
             <button type="button" class="chip-btn active" data-key="wrapping"><span class="chip-dot"></span>ラッピング資材を含める</button>
@@ -1934,9 +2343,9 @@
 
           <div class="metrics-strip">
             <div class="metric-box">
-              <div class="metric-label">1袋の品数・単価目安</div>
-              <div class="metric-val" id="metricPieces">10<small>品</small></div>
-              <div class="metric-sub" id="metricBudgetStatus">1袋 約298円（目標300円内）</div>
+              <div class="metric-label">1袋の構成（各1個ずつ）</div>
+              <div class="metric-val" id="metricPieces">9<small>品</small></div>
+              <div class="metric-sub" id="metricSizeSub">大2・中3・小4（別々の種類）</div>
             </div>
             <div class="metric-box">
               <div class="metric-label">作る袋数・推奨OPP袋</div>
@@ -1945,8 +2354,8 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">合計予算の目安</div>
-              <div class="metric-val" id="metricTotalCost">¥9,850</div>
-              <div class="metric-sub" id="metricPerPerson">30名割 約328円（1袋 約298円）</div>
+              <div class="metric-val" id="metricTotalCost">¥9,800</div>
+              <div class="metric-sub" id="metricBudgetRemain">残り あと¥200（1袋 約297円）</div>
             </div>
           </div>
         </div>
@@ -2016,16 +2425,16 @@
               <span class="tl-badge">PHASE 01</span>
               <span class="tl-timing">2週間〜1週間前</span>
             </div>
-            <h3>人数・予算上限・アレルギーの事前確認</h3>
+            <h3>総額予算・人数・アレルギーの事前確認</h3>
           </div>
           <div class="tl-tasks">
-            <label class="tl-task"><input type="checkbox"><span>参加予定の子ども人数（未就学児の人数も含む）と、1人あたりの予算上限（袋代込みか別か）を役員で確認する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>参加予定の子ども人数（未就学児の人数も含む）と、決まっている総額予算（袋代込みか別か）を役員で確認する</span></label>
             <label class="tl-task"><input type="checkbox"><span>食物アレルギー（卵・乳・小麦・落花生・えび等）の有無を事前にアンケートまたは連絡網で確認する</span></label>
             <label class="tl-task"><input type="checkbox"><span>スーパーの大袋シェアにするか、お菓子問屋・ネット通販の箱買いにするか購入先を決める</span></label>
           </div>
           <div class="tl-caution">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div><strong>ここだけは注意：</strong>ハロウィン（10月）やクリスマス（12月）・卒園時期（3月）は100均の柄入りOPP袋や大袋お菓子が売り切れやすいため、資材は早めに確保しておくと安心です。</div>
+            <div><strong>ここだけは注意：</strong>ハロウィン（10月）・クリスマス（12月）・卒園時期（3月）は100均の柄入りOPP袋や大袋お菓子が売り切れやすいため、資材は早めに確保しておくと安心です。</div>
           </div>
         </div>
 
@@ -2036,12 +2445,12 @@
               <span class="tl-badge">PHASE 02</span>
               <span class="tl-timing">1週間〜3日前</span>
             </div>
-            <h3>お菓子と100均ラッピング資材の買い出し</h3>
+            <h3>売り場での入り数・価格確認と買い出し</h3>
           </div>
           <div class="tl-tasks">
+            <label class="tl-task"><input type="checkbox"><span>売り場で見つけた商品の「入り数」と「価格」をリストの編集欄に入力し、必要パック数と残り予算を確認する</span></label>
             <label class="tl-task"><input type="checkbox"><span>すべて「個包装」かつ「イベント当日より十分長い賞味期限」であることを確認して購入する</span></label>
-            <label class="tl-task"><input type="checkbox"><span>100均でOPP袋（推奨サイズ）・ラッピングタイ・必要なら名札シールや手提げ袋を買い揃える</span></label>
-            <label class="tl-task"><input type="checkbox"><span>会計提出用のレシート・領収書（宛名・但し書き「お菓子代として」等）を忘れずに保管する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>100均で推奨サイズのOPP袋・タイを揃え、会計提出用のレシート・領収書を忘れずに保管する</span></label>
           </div>
           <div class="tl-caution">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -2056,11 +2465,11 @@
               <span class="tl-badge">PHASE 03</span>
               <span class="tl-timing">前日〜当日朝</span>
             </div>
-            <h3>流れ作業での袋詰めと検品</h3>
+            <h3>「大→中→小」の順で流れ作業の袋詰め</h3>
           </div>
           <div class="tl-tasks">
-            <label class="tl-task"><input type="checkbox"><span>テーブルにお菓子を種類ごとに並べ、「大きいスナック・ジュースを奥、カラフルな小菓子を手前」に詰める見本を1袋作る</span></label>
-            <label class="tl-task"><input type="checkbox"><span>複数人で「袋を開いて入れる係」「口をタイで留める係」「個数チェック＆箱詰め係」に分かれて作業する</span></label>
+            <label class="tl-task"><input type="checkbox"><span>【大】スナックやジュースを奥の土台にし、【中】チョコ・せんべいを中央、【小】ラムネ・駄菓子を手前に見えるよう見本を1袋作る</span></label>
+            <label class="tl-task"><input type="checkbox"><span>複数人で「袋を開いて大・中を入れる係」「小を入れて口を留める係」「検品＆箱詰め係」に分担する</span></label>
             <label class="tl-task"><input type="checkbox"><span>幼児用やアレルギー対応の別袋を作った場合は、色違いのタイや名札シールで一目で分かるように区別する</span></label>
           </div>
           <div class="tl-caution">
@@ -2105,7 +2514,7 @@
           </div>
           <div class="tl-caution">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div><strong>ここだけは注意：</strong>お菓子は軽減税率（8%）、OPP袋やリボンなどのラッピング資材は標準税率（10%）と税率が異なるため、会計ソフトや報告書に記入する際はレシートの税率区分も確認しておきましょう。</div>
+            <div><strong>ここだけは注意：</strong>お菓子は軽減税率（8%）、OPP袋やリボンなどのラッピング資材は標準税率（10%）と税率が異なるため、会計報告書へ記入する際はレシートの税率区分も確認しておきましょう。</div>
           </div>
         </div>
       </div>
@@ -2124,42 +2533,41 @@
 
       <div class="guide-grid">
         <div class="guide-box">
-          <h4>予算内に収める自動配分ルール</h4>
-          <p>選んだ買い方（大袋・箱買い・小袋）の市販パック単位で切り上げた<strong>実際の購入金額</strong>を計算しながら、1袋あたりが目標予算を超えない範囲で最大限の品数をバランスよく配分しています。</p>
+          <h4>総額予算からの逆算ルール</h4>
+          <p>決まっている総額予算から先に<strong>100均ラッピング資材代</strong>を差し引き、残りのお菓子予算内に収まるよう<strong>1行＝別のお菓子を1人1個ずつ</strong>で自動選定しています。</p>
         </div>
         <div class="guide-box">
-          <h4>買い方3パターンの使い分け</h4>
-          <p><strong>大袋シェア</strong>は近所のスーパーでコスパ良く揃う万能型、<strong>駄菓子箱買い</strong>は30人以上のお祭り・問屋買い向け、<strong>小袋セット</strong>は10人前後の少人数や袋詰めを手早く済ませたい時におすすめです。</p>
+          <h4>大きさ「大・中・小」の見栄え設計</h4>
+          <p><strong>【大】見栄えの土台</strong>（スナック小袋・ジュース）、<strong>【中】満足感の主軸</strong>（チョコ・せんべい）、<strong>【小】品数＆スキマ埋め</strong>（ラムネ・棒菓子）に分けることで、袋を開けた瞬間に喜ばれる構成になります。</p>
         </div>
         <div class="guide-box">
-          <h4>OPP袋サイズの自動判定基準</h4>
-          <p>100均の定番規格をもとに、<strong>〜5品はM（15×25cm）</strong>、<strong>6〜9品またはジュース入りはL（18×28cm）</strong>、<strong>10品以上のボリューム構成はLL（20×30cm）</strong>を自動で案内します。</p>
+          <h4>売り場での入り数・単価リアルタイム調整</h4>
+          <p>大袋や駄菓子箱は店舗によって入り数（12個入・14個入等）が異なります。各カードの<strong>「売り場の入り数・価格に変更」</strong>から実物の数値を入れれば、その場で必要袋数と残り予算が再計算されます。</p>
         </div>
       </div>
 
       <h3 class="table-caption">
-        人数別 お菓子詰め合わせ 予算・品数・OPP袋の早見表
-        <small>1袋あたり目標300円／大袋シェア・5ジャンル選択／予備袋+10%・シンプルラッピング込み想定</small>
+        人数別 お菓子詰め合わせ 構成・予算の早見表
+        <small>1人300円相当の総額予算／大袋シェア・バランス標準／予備袋+10%・シンプルラッピング込み想定</small>
       </h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>配る人数</th>
-              <th>作成袋数（+10%）</th>
-              <th>1袋の品数目安</th>
+              <th>総額予算（予備込袋数）</th>
+              <th>1袋の構成（大・中・小）</th>
               <th>推奨OPP袋</th>
-              <th>1袋実費（1人割）</th>
-              <th>合計予算目安</th>
+              <th>合計目安（残り予算）</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10人</strong>（少人数・誕生日会）</td><td class="num">11 袋</td><td class="num">8 品</td><td class="num">L（18×28cm）</td><td class="num">約298円（328円）</td><td class="num">約 3,300円</td></tr>
-            <tr><td><strong>20人</strong>（学童・クラブ）</td><td class="num">22 袋</td><td class="num">9 品</td><td class="num">L（18×28cm）</td><td class="num">約285円（314円）</td><td class="num">約 6,300円</td></tr>
-            <tr><td><strong>30人</strong>（子ども会・1クラス）</td><td class="num">33 袋</td><td class="num">10 品</td><td class="num">LL（20×30cm）</td><td class="num">約298円（328円）</td><td class="num">約 9,900円</td></tr>
-            <tr><td><strong>50人</strong>（地域子ども会・お祭り）</td><td class="num">56 袋</td><td class="num">10 品</td><td class="num">LL（20×30cm）</td><td class="num">約288円（322円）</td><td class="num">約 16,100円</td></tr>
-            <tr><td><strong>80人</strong>（町内会・学校行事）</td><td class="num">88 袋</td><td class="num">11 品</td><td class="num">LL（20×30cm）</td><td class="num">約298円（328円）</td><td class="num">約 26,300円</td></tr>
-            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">111 袋</td><td class="num">11 品</td><td class="num">LL（20×30cm）</td><td class="num">約300円（332円）</td><td class="num">約 33,300円</td></tr>
+            <tr><td><strong>10人</strong>（少人数・誕生日会）</td><td class="num">¥3,000（11袋）</td><td class="num">9品（大1・中4・小4）</td><td class="num">L（18×28cm）</td><td class="num">約 ¥2,940（残 ¥60）</td></tr>
+            <tr><td><strong>20人</strong>（学童・クラブ）</td><td class="num">¥6,000（22袋）</td><td class="num">9品（大1・中4・小4）</td><td class="num">L（18×28cm）</td><td class="num">約 ¥5,770（残 ¥230）</td></tr>
+            <tr><td><strong>30人</strong>（子ども会・1クラス）</td><td class="num">¥9,000（33袋）</td><td class="num">10品（大1・中4・小5）</td><td class="num">LL（20×30cm）</td><td class="num">約 ¥8,970（残 ¥30）</td></tr>
+            <tr><td><strong>50人</strong>（地域子ども会・お祭り）</td><td class="num">¥15,000（56袋）</td><td class="num">9品（大2・中3・小4）</td><td class="num">LL（20×30cm）</td><td class="num">約 ¥14,910（残 ¥90）</td></tr>
+            <tr><td><strong>80人</strong>（町内会・学校行事）</td><td class="num">¥24,000（88袋）</td><td class="num">9品（大2・中3・小4）</td><td class="num">LL（20×30cm）</td><td class="num">約 ¥23,060（残 ¥940）</td></tr>
+            <tr><td><strong>100人</strong>（大規模イベント）</td><td class="num">¥30,000（111袋）</td><td class="num">9品（大2・中3・小4）</td><td class="num">LL（20×30cm）</td><td class="num">約 ¥28,970（残 ¥1,030）</td></tr>
           </tbody>
         </table>
       </div>
@@ -2180,10 +2588,18 @@
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">
-            <span>子ども会のお菓子詰め合わせは1人いくらくらいが相場ですか？</span>
+            <span>スーパーの売り場で実際に商品を見ながら計算し直せますか？</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">最も多い定番は<strong>1人300円（袋代込み）</strong>です。ちょっとした参加賞やハロウィン配り用なら<strong>150〜200円</strong>、クリスマス会や卒園・歓送迎会など特別な行事なら<strong>500円前後</strong>で組むと満足度が高くなります。</div></div>
+          <div class="faq-a"><div class="faq-a-inner">はい。各お菓子の下にある<strong>「売り場の入り数・価格に変更」</strong>をタップすると、その場で「品名」「1袋の入り数（例：14個入）」「1袋の価格（例：298円）」を書き換えられます。必要パック数・余り個数・残り予算が即座に更新されるため、予算オーバーを防ぎながら買い物できます。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>予算が数百円余ったときはどうやって調整するのがおすすめですか？</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">リスト下部にある<strong>「＋【小】スキマ埋め」</strong>から単価の低い駄菓子（うまい棒・ラムネ等）を1品足すか、ラッピング資材を「気配り・充実（リボンタイ・名札シール・手提げ袋）」へアップグレードすると、子どもたちの満足度を上げながら予算をきれいに使い切れます。</div></div>
         </div>
 
         <div class="faq-item">
@@ -2204,18 +2620,10 @@
 
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false">
-            <span>OPP袋は何センチのサイズを選べば口がきちんと留まりますか？</span>
+            <span>OPP袋のサイズ（M・L・LL）はどう選べば口がきちんと留まりますか？</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">お菓子を入れて上部をタイで絞るには<strong>高さに6〜8cmほどの余裕</strong>が必要です。小袋5品程度なら<strong>15×25cm（M）</strong>、7〜9品やミニジュース付きなら<strong>18×28cm（L）</strong>、10品以上のたっぷり詰め合わせなら<strong>20×30cm（LL）</strong>を選んでおくと口が留まらない失敗を防げます。</div></div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q" aria-expanded="false">
-            <span>大袋から小分けにするとき、余ったお菓子はどう計算されていますか？</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a"><div class="faq-a-inner">各品目の補足欄に「必要数」と「市販パック単位で切り上げた購入計・余り個数」を明記しています。予算は切り上げ後の実際のレジ支払い合計で計算しているため、会計が足りなくなる心配がありません。余った端数は予備袋の増量や役員スタッフのお茶請けに活用できます。</div></div>
+          <div class="faq-a"><div class="faq-a-inner">お菓子を入れて上部をタイで絞るには<strong>高さに6〜8cmほどの余裕</strong>が必要です。本ツールでは【大】【中】【小】それぞれの品数とジュースの有無からボリュームを計算し、<strong>M（15×25cm）／L（18×28cm）／LL（20×30cm）</strong>のうち失敗しにくいサイズを自動で提案しています。</div></div>
         </div>
       </div>
     </section>
@@ -2303,10 +2711,10 @@
     <div class="sticky-nums">
       <span class="sticky-label" id="stickyLabel">合計予算の目安（計30名・33袋）</span>
       <div class="sticky-price-line">
-        <strong id="stickyCost">¥9,850</strong>
-        <span class="sticky-per" id="stickyPerPerson">（1袋 約298円）</span>
+        <strong id="stickyCost">¥9,800</strong>
+        <span class="sticky-per" id="stickyRemain">（残り ¥200）</span>
       </div>
-      <span class="sticky-sub" id="stickySummary">1袋 10品・OPP袋 LL（20×30cm）</span>
+      <span class="sticky-sub" id="stickySummary">9品（大2・中3・小4）・OPP袋 LL</span>
     </div>
     <button type="button" class="btn-action-main" id="stickyCopyBtn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2331,57 +2739,138 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const BUY_MODES = {
-      share: {
-        label: '大袋シェア（スーパー向け）',
-        items: {
-          snack:        { name: '食べきりミニスナック（4連パック）',           perPack: 4,  price: 240, unit: '連 (4袋入)',  unitWord: '1連',    pieceUnit: '袋', weight: 1.3, maxPerBag: 4, hint: 'ポテチ・かっぱえびせん・ベビースター等の4連小袋' },
-          choco:        { name: 'チョコ・クッキー大袋（個包装ファミリーパック）', perPack: 12, price: 300, unit: '袋 (12個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.2, maxPerBag: 5, hint: 'カントリーマアム・アルフォート・ミニキットカット等' },
-          choco_summer: { name: '焼き菓子・ビスケット大袋（溶けにくい個包装）',   perPack: 12, price: 290, unit: '袋 (12個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.2, maxPerBag: 5, hint: 'たべっ子どうぶつ・ミニビスケット・ウエハース等' },
-          senbei:       { name: 'おせんべい・あられ大袋（個包装）',               perPack: 16, price: 240, unit: '袋 (16個入)', unitWord: '1袋',    pieceUnit: '枚', weight: 1.1, maxPerBag: 5, hint: 'ハッピーターン・ぱりんこ・星たべよ等（しょっぱい枠）' },
-          ramune:       { name: 'ラムネ・ミニゼリー・グミ大袋（個包装）',         perPack: 15, price: 240, unit: '袋 (15個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.0, maxPerBag: 5, hint: 'クッピーラムネ・プチゼリー等（幼児は硬い飴を避ける）' },
-          dagashi:      { name: '定番駄菓子パック（うまい棒・ミニ菓子等）',       perPack: 20, price: 300, unit: '袋 (20個入)', unitWord: '1袋',    pieceUnit: '個', weight: 1.1, maxPerBag: 5, hint: 'うまい棒・ミニチョコ・マシュマロ等のボリューム枠' },
-          juice:        { name: 'ミニ紙パックジュース（125ml・3本パック）',       perPack: 3,  price: 210, unit: 'パック (3本)',unitWord: '1パック', pieceUnit: '本', fixed: 1, hint: 'りんご・オレンジ・麦茶等（ストロー付き125ml）' }
-        }
-      },
-      box: {
-        label: '駄菓子箱買い（問屋・通販向け）',
-        items: {
-          snack:        { name: '小袋スナック駄菓子（30袋入ボックス）',           perPack: 30, price: 1050, unit: '箱 (30袋入)', unitWord: '1箱', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'キャベツ太郎・もろこし輪太郎・ベビースター等' },
-          choco:        { name: '個包装チョコ駄菓子（20個入ボックス）',           perPack: 20, price: 760,  unit: '箱 (20個入)', unitWord: '1箱', pieceUnit: '個', weight: 1.2, maxPerBag: 4, hint: 'ブラックサンダー・チロルチョコ・ミニチョコ等' },
-          choco_summer: { name: 'ビスケット・焼き菓子駄菓子（20袋入ボックス）',   perPack: 20, price: 800,  unit: '箱 (20袋入)', unitWord: '1箱', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: '溶けにくいミニビスケット・クッキー小袋' },
-          senbei:       { name: 'ミニせんべい・餅太郎等（30袋入ボックス）',       perPack: 30, price: 600,  unit: '箱 (30袋入)', unitWord: '1箱', pieceUnit: '袋', weight: 1.1, maxPerBag: 5, hint: '餅太郎・どんどん焼・ミニサラダせんべい等' },
-          ramune:       { name: '個包装ラムネ・グミ・ゼリー（30個入ボックス）',   perPack: 30, price: 660,  unit: '箱 (30個入)', unitWord: '1箱', pieceUnit: '個', weight: 1.0, maxPerBag: 5, hint: 'クッピーラムネ・プチゼリー・ミニグミ等' },
-          dagashi:      { name: 'うまい棒・棒スナック（30本入袋）',               perPack: 30, price: 450,  unit: '袋 (30本入)', unitWord: '1袋', pieceUnit: '本', weight: 1.1, maxPerBag: 5, hint: 'コーンポタージュ・チーズ・めんたい等の定番味' },
-          juice:        { name: 'ミニ紙パックジュース（125ml・24本ケース）',      perPack: 24, price: 1440, unit: '箱 (24本入)', unitWord: '1箱', pieceUnit: '本', fixed: 1, hint: 'まとめ買いケース（1本あたり約60円）' }
-        }
-      },
-      small: {
-        label: '小袋セット（少人数・手軽）',
-        items: {
-          snack:        { name: '食べきりミニスナック小袋',                       perPack: 1, price: 65, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'ミニポテチ・おっとっと・じゃがりこミニ等' },
-          choco:        { name: 'ミニチョコ・クッキー小袋',                       perPack: 1, price: 75, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'コアラのマーチミニ・小枝・アポロミニ等' },
-          choco_summer: { name: 'ミニクッキー・ビスケット小袋（溶けにくい）',     perPack: 1, price: 75, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.2, maxPerBag: 4, hint: 'たべっ子どうぶつミニ・マリー小袋等' },
-          senbei:       { name: 'ミニせんべい・あられ小袋',                       perPack: 1, price: 60, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.0, maxPerBag: 4, hint: 'ハッピーターンミニ・歌舞伎揚ミニ等' },
-          ramune:       { name: 'ミニグミ・ラムネ・ゼリー小袋',                   perPack: 1, price: 55, unit: '袋', unitWord: '1袋', pieceUnit: '袋', weight: 1.0, maxPerBag: 4, hint: 'ミニラムネ・小袋グミ・フルーツゼリー等' },
-          dagashi:      { name: '定番駄菓子（単品・ボリューム枠）',               perPack: 1, price: 40, unit: '個', unitWord: '1個', pieceUnit: '個', weight: 1.1, maxPerBag: 5, hint: 'うまい棒・ポテトフライ・ヤッターめん等' },
-          juice:        { name: 'ミニ紙パックジュース（125ml）',                  perPack: 1, price: 70, unit: '本', unitWord: '1本', pieceUnit: '本', fixed: 1, hint: '125ml飲みきりサイズ（ストロー付き）' }
-        }
-      }
+    const SIZE_LABEL = { L: '大・見栄え', M: '中・主軸', S: '小・スキマ' };
+    const SIZE_VOL = { L: 3, M: 2, S: 1 };
+    const TASTE_LABEL = { salty: 'しょっぱい', sweet: '甘い', fresh: 'さっぱり', drink: '飲み物' };
+    const BUY_MODE_LABEL = {
+      share: '大袋シェア（スーパー向け）',
+      box:   '駄菓子箱買い（問屋・通販向け）',
+      small: '小袋・単品（少人数・手軽）'
     };
 
-    // State (Default: Kids 25, Toddlers 5 = Total 30, Budget 300, Buffer +10%)
+    // Distinct items catalog: 1 item = 1 piece per person (no duplicate same snack confusion!)
+    const CATALOG = [
+      {
+        id: 'snack_a', size: 'L', taste: 'salty',
+        name: '食べきりスナック①（ポテチ系）', example: 'ミニポテチ・うすしお・コンソメ小袋など',
+        share: { perPack: 4,  price: 240,  unitWord: '連', pieceUnit: '袋' },
+        box:   { perPack: 30, price: 1050, unitWord: '箱', pieceUnit: '袋' },
+        small: { perPack: 1,  price: 65,   unitWord: '袋', pieceUnit: '袋' }
+      },
+      {
+        id: 'choco_a', size: 'M', taste: 'sweet',
+        name: '個包装チョコ・クッキー', example: 'カントリーマアム・アルフォート・ミニキットカットなど',
+        summerName: '焼き菓子・ビスケット（溶けにくい）', summerExample: 'たべっ子どうぶつ・ミニビスケット・サブレなど',
+        share: { perPack: 12, price: 300,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 20, price: 760,  unitWord: '箱', pieceUnit: '個' },
+        small: { perPack: 1,  price: 65,   unitWord: '袋', pieceUnit: '個' }
+      },
+      {
+        id: 'senbei_a', size: 'M', taste: 'salty',
+        name: 'おせんべい・ソフトサラダ系', example: 'ハッピーターン・ぱりんこ・星たべよなど',
+        share: { perPack: 16, price: 240,  unitWord: '袋', pieceUnit: '枚' },
+        box:   { perPack: 30, price: 600,  unitWord: '箱', pieceUnit: '袋' },
+        small: { perPack: 1,  price: 55,   unitWord: '袋', pieceUnit: '袋' }
+      },
+      {
+        id: 'ramune_a', size: 'S', taste: 'fresh',
+        name: '個包装ラムネ', example: 'クッピーラムネ・ミニラムネ（幼児も安心）',
+        share: { perPack: 15, price: 220,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 30, price: 600,  unitWord: '箱', pieceUnit: '個' },
+        small: { perPack: 1,  price: 35,   unitWord: '個', pieceUnit: '個' }
+      },
+      {
+        id: 'bou_a', size: 'S', taste: 'salty',
+        name: '棒スナック・うまい棒系', example: 'うまい棒（コーンポタージュ・チーズ等）',
+        share: { perPack: 15, price: 220,  unitWord: '袋', pieceUnit: '本' },
+        box:   { perPack: 30, price: 450,  unitWord: '袋', pieceUnit: '本' },
+        small: { perPack: 1,  price: 18,   unitWord: '本', pieceUnit: '本' }
+      },
+      {
+        id: 'snack_b', size: 'L', taste: 'salty',
+        name: '食べきりスナック②（えび・コーン系）', example: 'かっぱえびせん・キャラメルコーン・キャベツ太郎など',
+        share: { perPack: 4,  price: 230,  unitWord: '連', pieceUnit: '袋' },
+        box:   { perPack: 30, price: 960,  unitWord: '箱', pieceUnit: '袋' },
+        small: { perPack: 1,  price: 60,   unitWord: '袋', pieceUnit: '袋' }
+      },
+      {
+        id: 'bake_a', size: 'M', taste: 'sweet',
+        name: '個包装ビスケット・ウエハース', example: 'ミニオレオ・ビスコ・しみチョココーンなど',
+        summerName: 'ミニビスケット・クラッカー', summerExample: 'ビスコ・リッツ小袋・動物ビスケットなど',
+        share: { perPack: 14, price: 280,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 24, price: 720,  unitWord: '箱', pieceUnit: '袋' },
+        small: { perPack: 1,  price: 55,   unitWord: '袋', pieceUnit: '袋' }
+      },
+      {
+        id: 'jelly_a', size: 'S', taste: 'fresh',
+        name: 'プチゼリー・個包装グミ', example: 'フルーツプチゼリー・小袋グミ（こんにゃく系以外）',
+        share: { perPack: 16, price: 240,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 30, price: 660,  unitWord: '箱', pieceUnit: '個' },
+        small: { perPack: 1,  price: 45,   unitWord: '個', pieceUnit: '個' }
+      },
+      {
+        id: 'arare_a', size: 'M', taste: 'salty',
+        name: 'あられ・おつまみスナック系', example: '餅太郎・どんどん焼・ミニ歌舞伎揚など',
+        share: { perPack: 15, price: 240,  unitWord: '袋', pieceUnit: '袋' },
+        box:   { perPack: 30, price: 580,  unitWord: '箱', pieceUnit: '袋' },
+        small: { perPack: 1,  price: 45,   unitWord: '袋', pieceUnit: '袋' }
+      },
+      {
+        id: 'sweet_s', size: 'S', taste: 'sweet',
+        name: 'プチチョコ・マシュマロ駄菓子', example: 'チロルチョコ・ブラックサンダーミニ・個包装マシュマロ',
+        summerName: 'ミニボーロ・個包装マシュマロ', summerExample: 'たまごボーロ小袋・個包装マシュマロなど',
+        share: { perPack: 18, price: 260,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 20, price: 620,  unitWord: '箱', pieceUnit: '個' },
+        small: { perPack: 1,  price: 35,   unitWord: '個', pieceUnit: '個' }
+      },
+      {
+        id: 'big_sweet', size: 'L', taste: 'sweet',
+        name: '大きめ焼き菓子・パイ小袋', example: 'ホームパイ・ミニバウム・チョコパイ個包装など',
+        summerName: '大きめ焼き菓子・ミニドーナツ', summerExample: 'ホームパイ・ミニマドレーヌ・カステラ個包装など',
+        share: { perPack: 6,  price: 280,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 20, price: 960,  unitWord: '箱', pieceUnit: '個' },
+        small: { perPack: 1,  price: 70,   unitWord: '個', pieceUnit: '個' }
+      },
+      {
+        id: 'dagashi_s', size: 'S', taste: 'salty',
+        name: 'ひとくち駄菓子（スキマ埋め枠）', example: 'ベビースターミニ・ヤッターめん・ミニフライなど',
+        share: { perPack: 20, price: 260,  unitWord: '袋', pieceUnit: '個' },
+        box:   { perPack: 30, price: 540,  unitWord: '箱', pieceUnit: '個' },
+        small: { perPack: 1,  price: 25,   unitWord: '個', pieceUnit: '個' }
+      }
+    ];
+
+    const JUICE_SPEC = {
+      id: 'juice_a', size: 'L', taste: 'drink',
+      name: 'ミニ紙パックジュース（125ml）', example: 'りんご・オレンジ・麦茶など（ストロー付き）',
+      share: { perPack: 3,  price: 210,  unitWord: 'パック', pieceUnit: '本' },
+      box:   { perPack: 24, price: 1440, unitWord: '箱',     pieceUnit: '本' },
+      small: { perPack: 1,  price: 70,   unitWord: '本',     pieceUnit: '本' }
+    };
+
+    const STYLE_ORDER = {
+      balance: ['snack_a', 'choco_a', 'senbei_a', 'ramune_a', 'bou_a', 'bake_a', 'jelly_a', 'snack_b', 'sweet_s', 'arare_a', 'big_sweet', 'dagashi_s'],
+      volume:  ['snack_a', 'snack_b', 'big_sweet', 'choco_a', 'senbei_a', 'bake_a', 'arare_a', 'ramune_a', 'bou_a', 'jelly_a', 'sweet_s', 'dagashi_s'],
+      variety: ['ramune_a', 'bou_a', 'jelly_a', 'sweet_s', 'dagashi_s', 'senbei_a', 'choco_a', 'arare_a', 'bake_a', 'snack_a', 'snack_b', 'big_sweet']
+    };
+
+    // State
     const state = {
       kids: 25,
       toddlers: 5,
-      budgetPerBag: 300,
-      buyMode: 'share',
+      budgetMode: 'total', // 'total' | 'perPerson'
+      totalBudget: 10000,
+      perPersonBudget: 300,
+      style: 'balance', // 'balance' | 'volume' | 'variety'
+      buyMode: 'share', // 'share' | 'box' | 'small'
       buffer: 0.1,
-      genres: new Set(['snack', 'choco', 'senbei', 'ramune', 'dagashi']),
       options: new Set(['wrapping']),
       wrapStyle: 'simple',
+      planItems: [], // Active snack items: [{ uid, catalogId, name, example, size, taste, perPack, price, unitWord, pieceUnit }]
+      customSeq: 1,
+      editingUid: null,
       checkedItems: new Set(),
-      excludedItems: new Set()
+      excludedItems: new Set() // for wrapping & snack exclusion/restore
     };
 
     let latestCalc = null;
@@ -2390,6 +2879,7 @@
     const $ = id => document.getElementById(id);
     const fmtYen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
     const calcWithSpare = (base, minSpare) => base + Math.max(minSpare, Math.ceil(base * 0.2));
+    const escHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
     function showToast(msg) {
       const el = $('toast');
@@ -2399,140 +2889,159 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    function getOppSpec(piecesPerBag, hasJuice) {
-      if (piecesPerBag >= 10 || (hasJuice && piecesPerBag >= 7)) {
-        return { label: 'LL（20×30cm）', short: 'LL(20×30cm)', perPack: 10, name: '透明OPP袋 LLサイズ（約20×30cm・10枚入）' };
-      }
-      if (piecesPerBag >= 6 || hasJuice) {
-        return { label: 'L（18×28cm）', short: 'L(18×28cm)', perPack: 15, name: '透明OPP袋 Lサイズ（約18×28cm・15枚入）' };
-      }
-      return { label: 'M（15×25cm）', short: 'M(15×25cm)', perPack: 20, name: '透明OPP袋 Mサイズ（約15×25cm・20枚入）' };
+    function getTargetBudget(totalPeople) {
+      if (state.budgetMode === 'total') return state.totalBudget;
+      return totalPeople * state.perPersonBudget;
     }
 
-    function calcWrapCostForAllocation(totalBags, piecesPerBag, hasJuice, includeWrap, wrapStyle) {
-      if (!includeWrap || totalBags <= 0) return 0;
-      const opp = getOppSpec(piecesPerBag, hasJuice);
+    function getOppSpec(activeSnacks) {
+      const vol = activeSnacks.reduce((acc, it) => acc + (SIZE_VOL[it.size] || 2), 0);
+      const hasJuice = activeSnacks.some(it => it.taste === 'drink');
+      if (vol >= 16 || (hasJuice && vol >= 12)) {
+        return { label: 'LL（20×30cm）', short: 'LL', perPack: 10, name: '透明OPP袋 LLサイズ（約20×30cm・10枚入）' };
+      }
+      if (vol >= 9 || hasJuice) {
+        return { label: 'L（18×28cm）', short: 'L', perPack: 15, name: '透明OPP袋 Lサイズ（約18×28cm・15枚入）' };
+      }
+      return { label: 'M（15×25cm）', short: 'M', perPack: 20, name: '透明OPP袋 Mサイズ（約15×25cm・20枚入）' };
+    }
+
+    function estimateWrapCost(totalBags, snacks) {
+      if (!state.options.has('wrapping') || totalBags <= 0) return 0;
+      const opp = getOppSpec(snacks);
       const req = calcWithSpare(totalBags, 3);
       const oppPacks = Math.max(1, Math.ceil(req / opp.perPack));
-      const tiePer = wrapStyle === 'simple' ? 50 : 20;
+      const tiePer = state.wrapStyle === 'simple' ? 50 : 20;
       const tiePacks = Math.max(1, Math.ceil(req / tiePer));
       let cost = (oppPacks + tiePacks) * 110;
-      if (wrapStyle === 'care') {
+      if (state.wrapStyle === 'care') {
         cost += (Math.max(1, Math.ceil(req / 30)) + Math.max(1, Math.ceil(req / 15))) * 110;
       }
       return cost;
     }
 
-    // Core Calculation
-    function calculate() {
+    function makePlanItem(spec) {
+      const isSummer = state.options.has('summer');
+      const m = spec[state.buyMode];
+      return {
+        uid: 'item_' + spec.id,
+        catalogId: spec.id,
+        name: (isSummer && spec.summerName) ? spec.summerName : spec.name,
+        example: (isSummer && spec.summerExample) ? spec.summerExample : spec.example,
+        size: spec.size,
+        taste: spec.taste,
+        perPack: m.perPack,
+        price: m.price,
+        unitWord: m.unitWord,
+        pieceUnit: m.pieceUnit
+      };
+    }
+
+    // Auto-build recommended assortment fitting inside target budget
+    function rebuildAutoPlan() {
+      const totalPeople = state.kids + state.toddlers;
+      const totalBags = totalPeople > 0 ? Math.ceil(totalPeople * (1 + state.buffer)) : 0;
+      const targetBudget = getTargetBudget(totalPeople);
+      state.editingUid = null;
+
+      // Clear snack exclusions when rebuilding automatically
+      state.excludedItems.forEach(id => {
+        if (id.startsWith('item_') || id.startsWith('custom_')) {
+          state.excludedItems.delete(id);
+        }
+      });
+
+      if (totalBags === 0) {
+        state.planItems = [];
+        calculate();
+        return;
+      }
+
+      const byId = {};
+      CATALOG.forEach(c => { byId[c.id] = c; });
+
+      const selected = [];
+      if (state.options.has('juice')) {
+        selected.push(makePlanItem(JUICE_SPEC));
+      }
+
+      const evalTotal = arr => {
+        const snackCost = arr.reduce((sum, it) => sum + Math.max(1, Math.ceil(totalBags / Math.max(1, it.perPack))) * it.price, 0);
+        return snackCost + estimateWrapCost(totalBags, arr);
+      };
+
+      const order = STYLE_ORDER[state.style] || STYLE_ORDER.balance;
+      order.forEach(cid => {
+        const item = makePlanItem(byId[cid]);
+        const cand = selected.concat([item]);
+        if (evalTotal(cand) <= targetBudget) {
+          selected.push(item);
+        }
+      });
+
+      if (selected.length === 0) {
+        selected.push(makePlanItem(byId[order[0]]));
+      }
+
+      state.planItems = selected;
+      calculate();
+    }
+
+    function computeSnackMetrics(it, totalBags) {
+      const perPack = Math.max(1, parseInt(it.perPack, 10) || 1);
+      const price = Math.max(0, parseInt(it.price, 10) || 0);
+      const buyQty = totalBags > 0 ? Math.max(1, Math.ceil(totalBags / perPack)) : 0;
+      const buyPieces = buyQty * perPack;
+      const leftover = Math.max(0, buyPieces - totalBags);
+      const totalPrice = buyQty * price;
+      const qtyUnit = perPack > 1 ? `${it.unitWord} (${perPack}${it.pieceUnit}入)` : it.unitWord;
+      const qtyNote = perPack > 1
+        ? (leftover > 0 ? `計${buyPieces.toLocaleString()}${it.pieceUnit}・余り${leftover}` : `ちょうど${buyPieces.toLocaleString()}${it.pieceUnit}`)
+        : '';
+      const unitPriceText = buyQty > 1 ? `1${it.unitWord} ${fmtYen(price)}` : '';
+      return { perPack, price, buyQty, buyPieces, leftover, totalPrice, qtyUnit, qtyNote, unitPriceText };
+    }
+
+    function buildCalcData() {
       const totalPeople = state.kids + state.toddlers;
       const totalBags = totalPeople > 0 ? Math.ceil(totalPeople * (1 + state.buffer)) : 0;
       const extraBags = Math.max(0, totalBags - totalPeople);
-      const targetTotal = state.budgetPerBag * totalBags;
+      const targetBudget = getTargetBudget(totalPeople);
+      const includeWrap = state.options.has('wrapping');
       const isSummer = state.options.has('summer');
       const isAllergy = state.options.has('allergy');
-      const includeWrap = state.options.has('wrapping');
-      const hasJuice = state.genres.has('juice');
 
-      const modeConf = BUY_MODES[state.buyMode];
-      const getSpec = key => (key === 'choco' && isSummer) ? modeConf.items.choco_summer : modeConf.items[key];
+      const activeSnacks = [];
+      const excludedList = [];
 
-      const snackKeys = ['snack', 'choco', 'senbei', 'ramune', 'dagashi'].filter(k => state.genres.has(k));
-      const counts = {};
-
-      if (totalBags > 0) {
-        if (hasJuice) counts.juice = 1;
-        snackKeys.forEach(k => { counts[k] = 1; });
-
-        const evalCost = cntMap => {
-          let sc = 0;
-          Object.keys(cntMap).forEach(k => {
-            const sp = getSpec(k);
-            sc += Math.ceil((cntMap[k] * totalBags) / sp.perPack) * sp.price;
-          });
-          const pcs = Object.values(cntMap).reduce((a, b) => a + b, 0);
-          const wc = calcWrapCostForAllocation(totalBags, pcs, hasJuice, includeWrap, state.wrapStyle);
-          return sc + wc;
-        };
-
-        // Greedily add items while actual pack purchase cost <= targetTotal
-        for (let step = 0; step < 30; step++) {
-          let bestK = null;
-          let bestScore = -1;
-          snackKeys.forEach(k => {
-            const sp = getSpec(k);
-            if (counts[k] >= sp.maxPerBag) return;
-            const cand = { ...counts, [k]: counts[k] + 1 };
-            const nextTotal = evalCost(cand);
-            if (nextTotal <= targetTotal) {
-              const score = sp.weight / (counts[k] + 0.4);
-              if (score > bestScore) {
-                bestScore = score;
-                bestK = k;
-              }
-            }
-          });
-          if (!bestK) break;
-          counts[bestK] += 1;
+      state.planItems.forEach(it => {
+        if (state.excludedItems.has(it.uid)) {
+          excludedList.push({ id: it.uid, name: it.name });
+        } else {
+          activeSnacks.push(it);
         }
-      }
-
-      const categories = [];
-      let piecesPerBag = 0;
-
-      // 1. お菓子・飲み物
-      const snackItems = [];
-      if (totalBags > 0) {
-        const orderKeys = ['snack', 'choco', 'senbei', 'ramune', 'dagashi', 'juice'];
-        orderKeys.forEach(k => {
-          if (!counts[k]) return;
-          const sp = getSpec(k);
-          const perBag = counts[k];
-          const reqPieces = perBag * totalBags;
-          const buyQty = Math.max(1, Math.ceil(reqPieces / sp.perPack));
-          const buyPieces = buyQty * sp.perPack;
-          const leftover = buyPieces - reqPieces;
-          const perBagDetail = `1袋あたり <strong>${perBag}${sp.pieceUnit}</strong>（必要 ${reqPieces.toLocaleString()}${sp.pieceUnit}）`;
-          const packNote = sp.perPack > 1
-            ? (leftover > 0 ? `計${buyPieces.toLocaleString()}${sp.pieceUnit}・余り${leftover}${sp.pieceUnit}` : `ちょうど${buyPieces.toLocaleString()}${sp.pieceUnit}`)
-            : '';
-
-          snackItems.push({
-            id: `ok_${k}`,
-            perBagCount: perBag,
-            name: sp.name,
-            detail: `<span class="req-highlight">1袋 ${perBag}${sp.pieceUnit}入</span>${sp.hint}<br>必要 ${reqPieces.toLocaleString()}${sp.pieceUnit}${leftover > 0 ? `（余り ${leftover}${sp.pieceUnit}は予備・役員用に）` : ''}`,
-            qtyNum: buyQty,
-            qtyUnit: sp.unit,
-            qtyNote: packNote,
-            price: buyQty * sp.price,
-            unitPriceText: buyQty > 1 ? `${sp.unitWord} 約${fmtYen(sp.price)}` : ''
-          });
-        });
-      }
-      if (snackItems.length > 0) {
-        categories.push({ id: 'snacks', title: 'お菓子・飲み物', items: snackItems });
-      }
-
-      // Compute visible piecesPerBag (excluding user-excluded snack items)
-      snackItems.forEach(it => {
-        if (!state.excludedItems.has(it.id)) piecesPerBag += it.perBagCount;
       });
-      const activeHasJuice = hasJuice && !state.excludedItems.has('ok_juice');
-      const oppSpec = getOppSpec(piecesPerBag || 5, activeHasJuice);
 
-      // 2. ラッピング資材（100均基準）
-      const wrapItems = [];
+      const snackRows = activeSnacks.map(it => {
+        const m = computeSnackMetrics(it, totalBags);
+        return { ...it, metrics: m };
+      });
+
+      const snackCost = snackRows.reduce((sum, r) => sum + r.metrics.totalPrice, 0);
+      const oppSpec = getOppSpec(activeSnacks.length > 0 ? activeSnacks : [{ size: 'M', taste: 'salty' }]);
+
+      // Wrapping items (100均基準)
+      const wrapRaw = [];
       let wrapTipHtml = '';
       if (totalBags > 0 && includeWrap) {
         const oppReq = calcWithSpare(totalBags, 3);
         const oppPacks = Math.max(1, Math.ceil(oppReq / oppSpec.perPack));
         const tieReq = calcWithSpare(totalBags, 3);
 
-        wrapItems.push({
+        wrapRaw.push({
           id: 'wrap_opp',
           name: oppSpec.name,
-          detail: `<span class="req-highlight">必要目安 約${oppReq}枚</span>（${totalBags}袋＋予備｜${piecesPerBag}品に合うサイズ）`,
+          detail: `<span class="req-highlight">必要目安 約${oppReq}枚</span>（${totalBags}袋＋予備｜現在の大きさに合う推奨サイズ）`,
           qtyNum: oppPacks,
           qtyUnit: 'パック',
           qtyNote: `計${oppPacks * oppSpec.perPack}枚・100均基準`,
@@ -2542,7 +3051,7 @@
 
         if (state.wrapStyle === 'simple') {
           const tiePacks = Math.max(1, Math.ceil(tieReq / 50));
-          wrapItems.push({
+          wrapRaw.push({
             id: 'wrap_tie_simple',
             name: 'ビニールタイ（ラッピングタイ・50本入）',
             detail: `<span class="req-highlight">必要目安 約${tieReq}本</span>（袋の口を留める用・予備含む）`,
@@ -2567,7 +3076,7 @@
           const ribbonPacks = Math.max(1, Math.ceil(tieReq / 20));
           const sealPacks = Math.max(1, Math.ceil(tieReq / 30));
           const carryPacks = Math.max(1, Math.ceil(tieReq / 15));
-          wrapItems.push(
+          wrapRaw.push(
             {
               id: 'wrap_tie_ribbon',
               name: 'リボン付きカラータイ（20本入）',
@@ -2601,82 +3110,91 @@
           );
         }
       }
-      if (wrapItems.length > 0) {
-        categories.push({ id: 'wrapping', title: 'ラッピング資材（100均基準）', items: wrapItems, tipHtml: wrapTipHtml });
-      }
 
-      // Filter Excluded Items
-      const excludedList = [];
-      const visibleCategories = [];
-      categories.forEach(cat => {
-        const kept = [];
-        cat.items.forEach(it => {
-          if (state.excludedItems.has(it.id)) {
-            excludedList.push({ id: it.id, name: it.name });
-          } else {
-            kept.push(it);
-          }
-        });
-        if (kept.length > 0) {
-          visibleCategories.push({ ...cat, items: kept });
+      const wrapRows = [];
+      wrapRaw.forEach(w => {
+        if (state.excludedItems.has(w.id)) {
+          excludedList.push({ id: w.id, name: w.name });
+        } else {
+          wrapRows.push(w);
         }
       });
 
-      let totalCost = 0;
-      const allItemIds = [];
-      visibleCategories.forEach(c => c.items.forEach(it => {
-        totalCost += it.price;
-        allItemIds.push(it.id);
-      }));
+      const wrapCost = wrapRows.reduce((sum, w) => sum + w.price, 0);
+      const totalCost = snackCost + wrapCost;
+      const remainBudget = targetBudget - totalCost;
+      const costPerBag = totalBags > 0 ? totalCost / totalBags : 0;
+      const costPerPerson = totalPeople > 0 ? totalCost / totalPeople : 0;
 
+      const sizeCounts = { L: 0, M: 0, S: 0 };
+      const tasteCounts = { salty: 0, sweet: 0, fresh: 0, drink: 0 };
+      activeSnacks.forEach(it => {
+        if (sizeCounts[it.size] !== undefined) sizeCounts[it.size] += 1;
+        if (tasteCounts[it.taste] !== undefined) tasteCounts[it.taste] += 1;
+      });
+
+      let advice = '大きさ・味のバランスが良く、見栄えと満足感の揃った構成です。';
+      if (activeSnacks.length === 0) {
+        advice = 'お菓子が入っていません。下の「＋ お菓子を1品追加」から選んでください。';
+      } else if (remainBudget < 0) {
+        advice = `総額予算を ${fmtYen(Math.abs(remainBudget))} オーバーしています。品目を1つ外すか、売り場で安い商品へ変更して調整してください。`;
+      } else if (sizeCounts.L === 0 && activeSnacks.length >= 3) {
+        advice = '【大】の見栄え枠がないため、少し小ぶりに見える場合があります。食べきりスナックを1品足すと見栄えが良くなります。';
+      } else if (tasteCounts.salty === 0 && tasteCounts.sweet >= 2) {
+        advice = '甘いお菓子に偏っています。せんべい・スナックなど「しょっぱい系」を1品入れると飽きずに喜ばれます。';
+      } else if (tasteCounts.sweet === 0 && tasteCounts.salty >= 2) {
+        advice = 'しょっぱいお菓子に偏っています。チョコ・ビスケット・ラムネなど甘い系を1品入れるとバランスが整います。';
+      } else if (remainBudget >= 600) {
+        advice = `予算にまだ ${fmtYen(remainBudget)} の余裕があります。下の「＋ 1品追加」でお菓子を増やすか、ラッピングを「気配り・充実」にできます。`;
+      }
+
+      const allItemIds = [
+        ...snackRows.map(r => r.uid),
+        ...wrapRows.map(w => w.id)
+      ];
       state.checkedItems.forEach(id => {
         if (!allItemIds.includes(id)) state.checkedItems.delete(id);
       });
 
-      const costPerBag = totalBags > 0 ? totalCost / totalBags : 0;
-      const costPerPerson = totalPeople > 0 ? totalCost / totalPeople : 0;
-
-      latestCalc = {
-        totalPeople,
-        totalBags,
-        extraBags,
-        piecesPerBag,
-        oppSpec,
-        includeWrap,
-        isSummer,
-        isAllergy,
-        modeConf,
-        totalCost,
-        costPerBag,
-        costPerPerson,
-        categories: visibleCategories,
-        excludedList,
-        allItemIds
+      return {
+        totalPeople, totalBags, extraBags, targetBudget,
+        includeWrap, isSummer, isAllergy,
+        snackRows, wrapRows, wrapTipHtml, excludedList, allItemIds,
+        snackCost, wrapCost, totalCost, remainBudget,
+        costPerBag, costPerPerson,
+        oppSpec, sizeCounts, tasteCounts, advice
       };
+    }
 
+    function calculate() {
+      latestCalc = buildCalcData();
       render();
     }
 
-    function render() {
+    // Update top header, budget dashboard, sticky bar WITHOUT destroying open editor inputs
+    function updateSummaryUI() {
       const c = latestCalc;
 
+      // Left panel hints
+      $('boxTotalBudget').classList.toggle('hidden', state.budgetMode !== 'total');
+      $('boxPerBudget').classList.toggle('hidden', state.budgetMode !== 'perPerson');
       $('wrapStyleWrap').classList.toggle('hidden', !c.includeWrap);
+
+      if (c.totalBags > 0) {
+        $('totalBudgetHint').textContent = `${c.totalBags}袋分 → 1袋あたり上限 約${Math.floor(c.targetBudget / c.totalBags).toLocaleString()}円（資材代込）`;
+        $('perBudgetHint').textContent = `${c.totalPeople}名 × ${state.perPersonBudget.toLocaleString()}円 ＝ 総額予算 ${fmtYen(c.targetBudget)}`;
+      } else {
+        $('totalBudgetHint').textContent = '配る人数を1人以上に設定してください';
+        $('perBudgetHint').textContent = '配る人数を1人以上に設定してください';
+      }
 
       const extraTxt = c.extraBags > 0 ? `＋予備${c.extraBags}袋` : '（予備なし）';
       $('summarySubtitle').textContent = `合計 ${c.totalPeople}名分（子ども${state.kids}・幼児${state.toddlers}）${extraTxt}`;
 
-      $('metricPieces').innerHTML = `${c.piecesPerBag}<small>品</small>`;
-      if (c.totalBags === 0) {
-        $('metricBudgetStatus').textContent = '人数を1人以上にしてください';
-      } else {
-        const bagYen = Math.round(c.costPerBag);
-        const diff = bagYen - state.budgetPerBag;
-        if (diff <= 0) {
-          $('metricBudgetStatus').textContent = `1袋 約${bagYen.toLocaleString()}円（目標${state.budgetPerBag}円内）`;
-        } else {
-          $('metricBudgetStatus').textContent = `1袋 約${bagYen.toLocaleString()}円（目標+${diff.toLocaleString()}円）`;
-        }
-      }
+      $('metricPieces').innerHTML = `${c.snackRows.length}<small>品</small>`;
+      $('metricSizeSub').textContent = c.snackRows.length > 0
+        ? `大${c.sizeCounts.L}・中${c.sizeCounts.M}・小${c.sizeCounts.S}（各1個ずつ）`
+        : 'お菓子を1品以上追加してください';
 
       $('metricBags').innerHTML = `${c.totalBags}<small>袋</small>`;
       $('metricOppSub').textContent = c.totalBags > 0
@@ -2684,12 +3202,12 @@
         : '—';
 
       $('metricTotalCost').textContent = fmtYen(c.totalCost);
-      if (c.totalPeople === 0) {
-        $('metricPerPerson').textContent = '—';
-      } else if (c.extraBags > 0) {
-        $('metricPerPerson').textContent = `${c.totalPeople}名割 約${Math.round(c.costPerPerson).toLocaleString()}円（1袋 約${Math.round(c.costPerBag).toLocaleString()}円）`;
+      if (c.totalBags === 0) {
+        $('metricBudgetRemain').textContent = '—';
+      } else if (c.remainBudget >= 0) {
+        $('metricBudgetRemain').textContent = `残り あと${fmtYen(c.remainBudget)}（1袋 約${Math.round(c.costPerBag).toLocaleString()}円）`;
       } else {
-        $('metricPerPerson').textContent = `1人あたり 約${Math.round(c.costPerPerson).toLocaleString()}円`;
+        $('metricBudgetRemain').textContent = `予算オーバー +${fmtYen(Math.abs(c.remainBudget))}（1袋 約${Math.round(c.costPerBag).toLocaleString()}円）`;
       }
 
       // Sticky bar
@@ -2697,10 +3215,12 @@
         ? `合計予算の目安（計${c.totalPeople}名・${c.totalBags}袋）`
         : `合計予算の目安（計${c.totalPeople}名）`;
       $('stickyCost').textContent = fmtYen(c.totalCost);
-      $('stickyPerPerson').textContent = `（1袋 約${Math.round(c.costPerBag).toLocaleString()}円）`;
-      $('stickySummary').textContent = `1袋 ${c.piecesPerBag}品・OPP袋 ${c.oppSpec.label}`;
+      $('stickyRemain').textContent = c.remainBudget >= 0
+        ? `（残り ${fmtYen(c.remainBudget)}）`
+        : `（超過 +${fmtYen(Math.abs(c.remainBudget))}）`;
+      $('stickySummary').textContent = `${c.snackRows.length}品（大${c.sizeCounts.L}・中${c.sizeCounts.M}・小${c.sizeCounts.S}）・OPP袋 ${c.oppSpec.short}`;
 
-      const body = $('shoppingBody');
+      // Excluded jump badge
       const exJump = $('excludedJumpBtn');
       if (exJump) {
         if (c.totalPeople > 0 && c.excludedList.length > 0) {
@@ -2711,91 +3231,282 @@
         }
       }
 
+      // Update balance dashboard if present in DOM
+      const bText = $('balBudgetText');
+      if (bText) {
+        const wrapPart = c.wrapCost > 0 ? `（お菓子 ${fmtYen(c.snackCost)} ＋ 資材 ${fmtYen(c.wrapCost)}）` : '';
+        bText.innerHTML = `総額予算 <strong>${fmtYen(c.targetBudget)}</strong> に対し <strong>${fmtYen(c.totalCost)}</strong> ${wrapPart}`;
+      }
+      const rPill = $('balRemainPill');
+      if (rPill) {
+        const over = c.remainBudget < 0;
+        rPill.className = 'remain-pill' + (over ? ' is-over' : '');
+        rPill.textContent = over
+          ? `予算オーバー +${fmtYen(Math.abs(c.remainBudget))}`
+          : `残り あと ${fmtYen(c.remainBudget)}`;
+      }
+      const mFill = $('balMeterFill');
+      if (mFill) {
+        const ratio = c.targetBudget > 0 ? Math.min(100, Math.round((c.totalCost / c.targetBudget) * 100)) : 0;
+        mFill.style.width = `${ratio}%`;
+        mFill.classList.toggle('is-over', c.remainBudget < 0);
+      }
+      const sRow = $('balSizeRow');
+      if (sRow) {
+        sRow.innerHTML = `
+          <span class="balance-row-label">大きさ配分：</span>
+          <span class="bal-tag sz-L">大 ${c.sizeCounts.L}</span>
+          <span class="bal-tag sz-M">中 ${c.sizeCounts.M}</span>
+          <span class="bal-tag sz-S">小 ${c.sizeCounts.S}</span>
+          <span>→ OPP袋 <strong>${c.oppSpec.label}</strong></span>
+        `;
+      }
+      const tRow = $('balTasteRow');
+      if (tRow) {
+        tRow.innerHTML = `
+          <span class="balance-row-label">味バランス：</span>
+          <span class="bal-tag">しょっぱい ${c.tasteCounts.salty}</span>
+          <span class="bal-tag">甘い ${c.tasteCounts.sweet}</span>
+          <span class="bal-tag">さっぱり ${c.tasteCounts.fresh}</span>
+          ${c.tasteCounts.drink > 0 ? `<span class="bal-tag">飲み物 ${c.tasteCounts.drink}</span>` : ''}
+        `;
+      }
+      const adv = $('balAdvice');
+      if (adv) adv.textContent = c.advice;
+
+      const addHead = $('addSnackRemainText');
+      if (addHead) {
+        addHead.textContent = c.remainBudget >= 0
+          ? `残り予算 ${fmtYen(c.remainBudget)} で1品足せます`
+          : `現在 ${fmtYen(Math.abs(c.remainBudget))} オーバー中`;
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = latestCalc.allItemIds.length;
+      const done = state.checkedItems.size;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      $('progressText').textContent = `${done} / ${total} 完了`;
+      $('progressFill').style.width = `${pct}%`;
+    }
+
+    function render() {
+      const c = latestCalc;
+      updateSummaryUI();
+
+      const body = $('shoppingBody');
       if (c.totalPeople === 0) {
         body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:32px 0;">左側のパネルから配る人数を1人以上に設定してください。</p>`;
-        updateProgress();
         return;
       }
 
-      // Care / Allergy / Over-budget dynamic notices
+      // Dynamic notices
       const notes = [];
-      if (Math.round(c.costPerBag) > state.budgetPerBag && c.piecesPerBag > 0) {
-        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>予算調整のヒント：</strong>選んだジャンルをすべて1品ずつ入れると1袋あたり約${Math.round(c.costPerBag).toLocaleString()}円になります。目標${state.budgetPerBag}円以内に収めるには、ジャンルを1〜2種類絞るか「大袋シェア」をお試しください。</div></div>`);
-      }
       if (state.toddlers > 0) {
-        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>幼児（${state.toddlers}名）への配慮：</strong>硬い飴・ガム・こんにゃくゼリー・ナッツ類は誤嚥リスクがあるため避け、ラムネ・ボーロ・柔らかいせんべい等を選ぶと安心です。</div></div>`);
+        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>幼児（${state.toddlers}名）への配慮：</strong>硬い飴・ガム・こんにゃくゼリー・ナッツ類は誤嚥リスクがあるため避け、ラムネ・ボーロ・ソフトせんべい等を選ぶと安心です。</div></div>`);
       }
       if (c.isSummer) {
         notes.push(`<div class="care-note is-info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><strong>夏場対策ON：</strong>溶けやすいチョコを焼き菓子・ビスケット類へ切り替えています。保管や運搬も直射日光を避けて涼しい場所に置いてください。</div></div>`);
       }
       if (c.isAllergy) {
-        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>アレルギー配慮メモ：</strong>大袋から小分けにすると個包装に原材料表示がない場合があります。卵・乳・小麦・落花生等の対象児には、個包装に表記がある商品や事前確認済みの別袋を用意して色違いのタイで区別しましょう。</div></div>`);
+        notes.push(`<div class="care-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>アレルギー配慮メモ：</strong>大袋から小分けにすると個包装に原材料表示がない場合があります。対象のお子様には原材料表記のある小袋で別袋を用意し、色違いのタイで区別しましょう。</div></div>`);
       }
+
+      const balanceHtml = `
+        <div class="balance-board">
+          <div class="balance-budget-top">
+            <div class="balance-budget-text" id="balBudgetText"></div>
+            <span class="remain-pill" id="balRemainPill"></span>
+          </div>
+          <div class="budget-meter-track">
+            <div class="budget-meter-fill" id="balMeterFill"></div>
+          </div>
+          <div class="balance-grid">
+            <div class="balance-row" id="balSizeRow"></div>
+            <div class="balance-row" id="balTasteRow"></div>
+          </div>
+          <div class="balance-advice" id="balAdvice"></div>
+        </div>
+      `;
 
       const notesHtml = notes.length > 0 ? `<div class="care-notes">${notes.join('')}</div>` : '';
 
-      body.innerHTML = notesHtml + c.categories.map(cat => `
+      // 1. Snack category
+      const snackCardsHtml = c.snackRows.map(r => {
+        const isChecked = state.checkedItems.has(r.uid);
+        const isEditing = state.editingUid === r.uid;
+        const m = r.metrics;
+        const detailLine = m.perPack > 1
+          ? `${escHtml(r.example)}<br>必要 ${c.totalBags}個（${m.perPack}${r.pieceUnit}入を${m.buyQty}${r.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}個は予備・役員用に` : ''}）`
+          : `${escHtml(r.example)}<br>必要 ${c.totalBags}個（単品でちょうど${m.buyQty}${r.unitWord}購入）`;
+
+        return `
+          <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${r.uid}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+            <div class="shop-item-main">
+              <div class="item-left">
+                <span class="custom-check" aria-hidden="true">
+                  ${isChecked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                </span>
+                <div>
+                  <div class="item-tags">
+                    <span class="sz-pill sz-${r.size}" data-card-sz="${r.uid}">${SIZE_LABEL[r.size]}</span>
+                    <span class="taste-pill">${TASTE_LABEL[r.taste]}</span>
+                    <span class="per-one-pill">1人 1個</span>
+                  </div>
+                  <div class="item-name" data-card-name="${r.uid}">${escHtml(r.name)}</div>
+                  <div class="item-detail" data-card-detail="${r.uid}">${detailLine}</div>
+                </div>
+              </div>
+              <div class="item-right">
+                <div class="qty-box">
+                  <span class="qty-badge" data-card-qty="${r.uid}">${m.buyQty.toLocaleString()}<small>${m.qtyUnit}</small></span>
+                  <span class="qty-sub" data-card-sub="${r.uid}">${m.qtyNote}</span>
+                </div>
+                <div class="item-price-box">
+                  <span class="price-label">予算目安</span>
+                  <span class="item-price" data-card-price="${r.uid}">${fmtYen(m.totalPrice)}</span>
+                  <span class="unit-price" data-card-unit="${r.uid}" style="${m.unitPriceText ? '' : 'display:none;'}">${m.unitPriceText}</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="item-exclude-btn" data-exclude-id="${r.uid}" data-exclude-name="${escHtml(r.name)}" aria-label="${escHtml(r.name)}をリストから除外" title="このお菓子を外す">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="item-edit-bar">
+              <button type="button" class="btn-inline-edit ${isEditing ? 'is-open' : ''}" data-edit-toggle="${r.uid}">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                ${isEditing ? '編集を閉じる' : '売り場の入り数・価格に変更'}
+              </button>
+            </div>
+            <div class="item-editor ${isEditing ? 'open' : ''}" data-editor-for="${r.uid}">
+              <div class="editor-grid">
+                <div class="editor-field">
+                  <label>商品名・メモ</label>
+                  <input type="text" data-edit-field="name" data-uid="${r.uid}" value="${escHtml(r.name)}">
+                </div>
+                <div class="editor-field">
+                  <label>1パックの入り数（個）</label>
+                  <input type="number" inputmode="numeric" min="1" max="500" data-edit-field="perPack" data-uid="${r.uid}" value="${r.perPack}">
+                </div>
+                <div class="editor-field">
+                  <label>1パックの価格（円）</label>
+                  <input type="number" inputmode="numeric" min="0" max="50000" step="10" data-edit-field="price" data-uid="${r.uid}" value="${r.price}">
+                </div>
+              </div>
+              <div class="editor-sub-row">
+                <div class="editor-size-group">
+                  <span>大きさ：</span>
+                  <button type="button" class="editor-size-btn ${r.size === 'L' ? 'active' : ''}" data-edit-size="L" data-uid="${r.uid}">大</button>
+                  <button type="button" class="editor-size-btn ${r.size === 'M' ? 'active' : ''}" data-edit-size="M" data-uid="${r.uid}">中</button>
+                  <button type="button" class="editor-size-btn ${r.size === 'S' ? 'active' : ''}" data-edit-size="S" data-uid="${r.uid}">小</button>
+                </div>
+                <button type="button" class="editor-done-btn" data-edit-close="${r.uid}">完了</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const snackSectionHtml = `
         <div class="shop-category">
           <div class="cat-header">
-            <span class="cat-title">${cat.title}</span>
-            <span class="cat-count">${cat.items.length}品目</span>
+            <div class="cat-title-wrap">
+              <span class="cat-title">お菓子・飲み物</span>
+              <span class="cat-sub-hint">すべて別品目・1人1個ずつ</span>
+            </div>
+            <div class="cat-right-actions">
+              <button type="button" class="auto-reset-btn" id="autoRebuildBtn">おすすめ再提案</button>
+              <span class="cat-count">${c.snackRows.length}品目</span>
+            </div>
           </div>
           <div class="shop-list">
-            ${cat.items.map(it => {
-              const isChecked = state.checkedItems.has(it.id);
-              return `
-                <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${it.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
-                  <div class="item-left">
-                    <span class="custom-check" aria-hidden="true">
-                      ${isChecked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                    </span>
-                    <div>
-                      <div class="item-name">${it.name}</div>
-                      <div class="item-detail">${it.detail}</div>
-                    </div>
-                  </div>
-                  <div class="item-right">
-                    <div class="qty-box">
-                      <span class="qty-badge">${it.qtyNum.toLocaleString()}<small>${it.qtyUnit}</small></span>
-                      ${it.qtyNote ? `<span class="qty-sub">${it.qtyNote}</span>` : ''}
-                    </div>
-                    <div class="item-price-box">
-                      <span class="price-label">予算目安</span>
-                      <span class="item-price">${fmtYen(it.price)}</span>
-                      ${it.unitPriceText ? `<span class="unit-price">${it.unitPriceText}</span>` : ''}
-                    </div>
-                  </div>
-                  <button type="button" class="item-exclude-btn" data-exclude-id="${it.id}" data-exclude-name="${it.name}" aria-label="${it.name}をリストから除外" title="不要・用意済みのものを除外">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                  </button>
-                </div>
-              `;
-            }).join('')}
+            ${snackCardsHtml || `<p style="text-align:center; color:var(--text-muted); padding:16px 0; font-size:0.84rem;">お菓子がすべて外されています。下のボタンから追加するか「おすすめ再提案」を押してください。</p>`}
           </div>
-          ${cat.tipHtml || ''}
+          <div class="add-snack-box">
+            <div class="add-snack-head">
+              <strong>＋ お菓子を1品追加する（大きさで選ぶ）</strong>
+              <span id="addSnackRemainText"></span>
+            </div>
+            <div class="add-snack-btns">
+              <button type="button" class="add-snack-btn" data-add-size="L">＋ 【大】見栄えスナック</button>
+              <button type="button" class="add-snack-btn" data-add-size="M">＋ 【中】チョコ・せんべい</button>
+              <button type="button" class="add-snack-btn" data-add-size="S">＋ 【小】スキマ埋め駄菓子</button>
+            </div>
+          </div>
         </div>
-      `).join('');
+      `;
 
-      if (c.categories.length === 0 && c.excludedList.length === 0) {
-        body.innerHTML = notesHtml + `<p style="text-align:center; color:var(--text-muted); padding:24px 0; font-size:0.86rem;">左側のパネルから、入れるお菓子のジャンルを1つ以上選んでください。</p>`;
-      } else if (c.categories.length === 0 && c.excludedList.length > 0) {
-        body.innerHTML = notesHtml + `<p style="text-align:center; color:var(--text-muted); padding:20px 0 6px; font-size:0.86rem;">すべての品目がリストから除外されています。下のボタンから戻してください。</p>`;
+      // 2. Wrapping category
+      let wrapSectionHtml = '';
+      if (c.wrapRows.length > 0) {
+        wrapSectionHtml = `
+          <div class="shop-category">
+            <div class="cat-header">
+              <div class="cat-title-wrap">
+                <span class="cat-title">ラッピング資材（100均基準）</span>
+              </div>
+              <span class="cat-count">${c.wrapRows.length}品目</span>
+            </div>
+            <div class="shop-list">
+              ${c.wrapRows.map(w => {
+                const isChecked = state.checkedItems.has(w.id);
+                return `
+                  <div class="shop-item ${isChecked ? 'checked' : ''}" data-item-id="${w.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                    <div class="shop-item-main">
+                      <div class="item-left">
+                        <span class="custom-check" aria-hidden="true">
+                          ${isChecked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                        </span>
+                        <div>
+                          <div class="item-name">${w.name}</div>
+                          <div class="item-detail">${w.detail}</div>
+                        </div>
+                      </div>
+                      <div class="item-right">
+                        <div class="qty-box">
+                          <span class="qty-badge">${w.qtyNum.toLocaleString()}<small>${w.qtyUnit}</small></span>
+                          ${w.qtyNote ? `<span class="qty-sub">${w.qtyNote}</span>` : ''}
+                        </div>
+                        <div class="item-price-box">
+                          <span class="price-label">予算目安</span>
+                          <span class="item-price">${fmtYen(w.price)}</span>
+                          ${w.unitPriceText ? `<span class="unit-price">${w.unitPriceText}</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <button type="button" class="item-exclude-btn" data-exclude-id="${w.id}" data-exclude-name="${escHtml(w.name)}" aria-label="${escHtml(w.name)}をリストから除外" title="不要・家にあるものを除外">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${c.wrapTipHtml || ''}
+          </div>
+        `;
       }
 
+      let excludedHtml = '';
       if (c.excludedList.length > 0) {
-        body.innerHTML += `
+        excludedHtml = `
           <div class="excluded-panel" id="excludedPanel">
             <div class="excluded-head">
               <span><strong>リストから外した品目（${c.excludedList.length}件）</strong>・タップで戻せます</span>
               <button type="button" class="restore-all-btn" id="restoreAllBtn">すべて戻す</button>
             </div>
             <div class="excluded-chips">
-              ${c.excludedList.map(ex => `<button type="button" class="restore-chip" data-restore-id="${ex.id}">＋ ${ex.name}</button>`).join('')}
+              ${c.excludedList.map(ex => `<button type="button" class="restore-chip" data-restore-id="${ex.id}">＋ ${escHtml(ex.name)}</button>`).join('')}
             </div>
           </div>
         `;
       }
 
+      body.innerHTML = balanceHtml + notesHtml + snackSectionHtml + wrapSectionHtml + excludedHtml;
+      updateSummaryUI();
+
+      // Bind item check toggles
       body.querySelectorAll('.shop-item').forEach(row => {
         const toggle = () => {
           const id = row.dataset.itemId;
@@ -2805,21 +3516,105 @@
         };
         row.addEventListener('click', toggle);
         row.addEventListener('keydown', e => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
       });
 
+      // Stop propagation inside editors & edit bar
+      body.querySelectorAll('.item-editor, .item-edit-bar').forEach(el => {
+        el.addEventListener('click', e => e.stopPropagation());
+      });
+
+      // Toggle editor open/close
+      body.querySelectorAll('[data-edit-toggle]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const uid = btn.dataset.editToggle;
+          state.editingUid = (state.editingUid === uid) ? null : uid;
+          render();
+        });
+      });
+
+      body.querySelectorAll('[data-edit-close]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          state.editingUid = null;
+          render();
+        });
+      });
+
+      // Live input inside inline editor (updates card & summary WITHOUT losing focus!)
+      body.querySelectorAll('[data-edit-field]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const uid = inp.dataset.uid;
+          const field = inp.dataset.editField;
+          const item = state.planItems.find(x => x.uid === uid);
+          if (!item) return;
+
+          if (field === 'name') {
+            item.name = inp.value || 'お菓子';
+          } else if (field === 'perPack') {
+            item.perPack = Math.max(1, Math.min(500, parseInt(inp.value, 10) || 1));
+          } else if (field === 'price') {
+            item.price = Math.max(0, Math.min(50000, parseInt(inp.value, 10) || 0));
+          }
+
+          latestCalc = buildCalcData();
+          const updatedRow = latestCalc.snackRows.find(r => r.uid === uid);
+          if (updatedRow) {
+            const m = updatedRow.metrics;
+            const nameEl = body.querySelector(`[data-card-name="${uid}"]`);
+            const detailEl = body.querySelector(`[data-card-detail="${uid}"]`);
+            const qtyEl = body.querySelector(`[data-card-qty="${uid}"]`);
+            const subEl = body.querySelector(`[data-card-sub="${uid}"]`);
+            const priceEl = body.querySelector(`[data-card-price="${uid}"]`);
+            const unitEl = body.querySelector(`[data-card-unit="${uid}"]`);
+            if (nameEl) nameEl.textContent = updatedRow.name;
+            if (detailEl) {
+              detailEl.innerHTML = m.perPack > 1
+                ? `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}個（${m.perPack}${updatedRow.pieceUnit}入を${m.buyQty}${updatedRow.unitWord}購入${m.leftover > 0 ? `／余り${m.leftover}個は予備・役員用に` : ''}）`
+                : `${escHtml(updatedRow.example)}<br>必要 ${latestCalc.totalBags}個（単品でちょうど${m.buyQty}${updatedRow.unitWord}購入）`;
+            }
+            if (qtyEl) qtyEl.innerHTML = `${m.buyQty.toLocaleString()}<small>${m.qtyUnit}</small>`;
+            if (subEl) subEl.textContent = m.qtyNote;
+            if (priceEl) priceEl.textContent = fmtYen(m.totalPrice);
+            if (unitEl) {
+              unitEl.textContent = m.unitPriceText;
+              unitEl.style.display = m.unitPriceText ? '' : 'none';
+            }
+          }
+          updateSummaryUI();
+        });
+      });
+
+      // Size change inside editor
+      body.querySelectorAll('[data-edit-size]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const uid = btn.dataset.uid;
+          const sz = btn.dataset.editSize;
+          const item = state.planItems.find(x => x.uid === uid);
+          if (!item) return;
+          item.size = sz;
+          calculate();
+        });
+      });
+
+      // Exclude buttons
       body.querySelectorAll('.item-exclude-btn').forEach(btn => {
         btn.addEventListener('click', e => {
           e.stopPropagation();
           const id = btn.dataset.excludeId;
           const name = btn.dataset.excludeName;
+          if (state.editingUid === id) state.editingUid = null;
           state.excludedItems.add(id);
           calculate();
           showToast(`「${name}」をリストから外しました`);
         });
       });
 
+      // Restore buttons
       body.querySelectorAll('.restore-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           state.excludedItems.delete(btn.dataset.restoreId);
@@ -2837,6 +3632,53 @@
         });
       }
 
+      // Auto rebuild button
+      const rebuildBtn = $('autoRebuildBtn');
+      if (rebuildBtn) {
+        rebuildBtn.addEventListener('click', () => {
+          rebuildAutoPlan();
+          showToast('予算に合わせておすすめ構成を再提案しました');
+        });
+      }
+
+      // Quick add snack by size
+      body.querySelectorAll('[data-add-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sz = btn.dataset.addSize;
+          const usedCatalogIds = new Set(state.planItems.map(x => x.catalogId));
+          const candidate = CATALOG.find(c => c.size === sz && !usedCatalogIds.has(c.id));
+          let added;
+          if (candidate) {
+            added = makePlanItem(candidate);
+          } else {
+            const seq = state.customSeq++;
+            const defaults = {
+              L: { name: `追加スナック（大）#${seq}`, taste: 'salty', share: [4, 240, '連', '袋'], box: [30, 980, '箱', '袋'], small: [1, 65, '袋', '袋'] },
+              M: { name: `追加お菓子（中）#${seq}`, taste: 'sweet', share: [14, 260, '袋', '個'], box: [24, 720, '箱', '個'], small: [1, 55, '袋', '個'] },
+              S: { name: `追加駄菓子（小）#${seq}`, taste: 'fresh', share: [18, 220, '袋', '個'], box: [30, 540, '箱', '個'], small: [1, 30, '個', '個'] }
+            }[sz];
+            const m = defaults[state.buyMode];
+            added = {
+              uid: `custom_${seq}`,
+              catalogId: null,
+              name: defaults.name,
+              example: '売り場で見つけたお好みのお菓子（下の編集から名称・入り数を変更可）',
+              size: sz,
+              taste: defaults.taste,
+              perPack: m[0],
+              price: m[1],
+              unitWord: m[2],
+              pieceUnit: m[3]
+            };
+          }
+          state.planItems.push(added);
+          state.editingUid = added.uid;
+          calculate();
+          showToast(`「${added.name}」を追加しました`);
+        });
+      });
+
+      // Switch to care wrapping
       const switchBtn = body.querySelector('[data-switch-care]');
       if (switchBtn) {
         switchBtn.addEventListener('click', () => {
@@ -2848,19 +3690,10 @@
           showToast('ラッピングを「気配り・充実」に切り替えました');
         });
       }
-
-      updateProgress();
     }
 
-    function updateProgress() {
-      const total = latestCalc.allItemIds.length;
-      const done = state.checkedItems.size;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      $('progressText').textContent = `${done} / ${total} 完了`;
-      $('progressFill').style.width = `${pct}%`;
-    }
-
-    // Steppers & Inputs
+    // ===== Event Bindings =====
+    // People steppers & inputs (keep current plan items & recalculate pack counts!)
     document.querySelectorAll('.step-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.target;
@@ -2869,7 +3702,8 @@
         const next = Math.max(0, Math.min(500, (Number(input.value) || 0) + delta));
         input.value = next;
         state[key] = next;
-        calculate();
+        if (state.planItems.length === 0 && (state.kids + state.toddlers) > 0) rebuildAutoPlan();
+        else calculate();
       });
     });
 
@@ -2877,64 +3711,101 @@
       $(key).addEventListener('input', e => {
         const val = Math.max(0, Math.min(500, Number(e.target.value) || 0));
         state[key] = val;
-        calculate();
+        if (state.planItems.length === 0 && (state.kids + state.toddlers) > 0) rebuildAutoPlan();
+        else calculate();
       });
     });
 
-    // Budget presets + Custom Budget
-    const budgetBtns = document.querySelectorAll('#budgetGroup .seg-btn');
-    budgetBtns.forEach(btn => {
+    // Budget Mode 2-way switch
+    const budgetModeBtns = document.querySelectorAll('#budgetModeGroup .seg-btn');
+    budgetModeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        budgetBtns.forEach(b => b.classList.remove('active'));
+        budgetModeBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        state.budgetMode = btn.dataset.val;
+        rebuildAutoPlan();
+      });
+    });
+
+    // Total Budget Presets & Direct Input
+    const totalPresetBtns = document.querySelectorAll('#totalPresetGroup .seg-btn');
+    totalPresetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        totalPresetBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const val = parseInt(btn.dataset.val, 10);
-        state.budgetPerBag = val;
-        $('customBudget').value = val;
-        calculate();
+        state.totalBudget = val;
+        $('inputTotalBudget').value = val;
+        rebuildAutoPlan();
       });
     });
 
-    $('customBudget').addEventListener('input', e => {
-      const val = Math.max(50, Math.min(2000, Number(e.target.value) || 100));
-      state.budgetPerBag = val;
-      budgetBtns.forEach(b => {
-        b.classList.toggle('active', parseInt(b.dataset.val, 10) === val);
-      });
-      calculate();
+    $('inputTotalBudget').addEventListener('input', e => {
+      const val = Math.max(100, Math.min(500000, Number(e.target.value) || 100));
+      state.totalBudget = val;
+      totalPresetBtns.forEach(b => b.classList.toggle('active', parseInt(b.dataset.val, 10) === val));
+      rebuildAutoPlan();
     });
 
-    function bindSegGroup(groupId, stateKey, isFloat = true) {
+    // Per-Person Budget Presets & Direct Input
+    const perPresetBtns = document.querySelectorAll('#perPresetGroup .seg-btn');
+    perPresetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        perPresetBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = parseInt(btn.dataset.val, 10);
+        state.perPersonBudget = val;
+        $('inputPerBudget').value = val;
+        rebuildAutoPlan();
+      });
+    });
+
+    $('inputPerBudget').addEventListener('input', e => {
+      const val = Math.max(50, Math.min(5000, Number(e.target.value) || 50));
+      state.perPersonBudget = val;
+      perPresetBtns.forEach(b => b.classList.toggle('active', parseInt(b.dataset.val, 10) === val));
+      rebuildAutoPlan();
+    });
+
+    // Style, BuyMode, Buffer, WrapStyle
+    function bindSegRebuild(groupId, stateKey, isFloat, shouldRebuild) {
       const btns = document.querySelectorAll(`#${groupId} .seg-btn`);
       btns.forEach(btn => {
         btn.addEventListener('click', () => {
           btns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           state[stateKey] = isFloat ? parseFloat(btn.dataset.val) : btn.dataset.val;
-          calculate();
+          if (shouldRebuild) rebuildAutoPlan();
+          else calculate();
         });
       });
     }
-    bindSegGroup('buyModeGroup', 'buyMode', false);
-    bindSegGroup('bufferGroup', 'buffer', true);
-    bindSegGroup('wrapStyleGroup', 'wrapStyle', false);
+    bindSegRebuild('styleGroup', 'style', false, true);
+    bindSegRebuild('buyModeGroup', 'buyMode', false, true);
+    bindSegRebuild('bufferGroup', 'buffer', true, false);
+    bindSegRebuild('wrapStyleGroup', 'wrapStyle', false, false);
 
-    function bindChipGroup(groupId, setRef) {
-      document.querySelectorAll(`#${groupId} .chip-btn`).forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.key;
-          if (setRef.has(key)) {
-            setRef.delete(key);
-            btn.classList.remove('active');
-          } else {
-            setRef.add(key);
-            btn.classList.add('active');
-          }
+    // Options Chips
+    document.querySelectorAll('#optionGroup .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (state.options.has(key)) {
+          state.options.delete(key);
+          btn.classList.remove('active');
+        } else {
+          state.options.add(key);
+          btn.classList.add('active');
+        }
+        if (key === 'juice' || key === 'summer') {
+          rebuildAutoPlan();
+        } else {
           calculate();
-        });
+        }
       });
-    }
-    bindChipGroup('genreGroup', state.genres);
-    bindChipGroup('optionGroup', state.options);
+    });
 
     $('resetChecksBtn').addEventListener('click', () => {
       state.checkedItems.clear();
@@ -2955,29 +3826,43 @@
         return;
       }
       if (c.allItemIds.length === 0) {
-        showToast('コピーする品目がありません（下の除外リストから戻せます）');
+        showToast('コピーする品目がありません');
         return;
       }
+      const remainTxt = c.remainBudget >= 0
+        ? `残り ${fmtYen(c.remainBudget)}`
+        : `予算超過 +${fmtYen(Math.abs(c.remainBudget))}`;
       const lines = [
         `【お菓子詰め合わせ 買い物リスト】`,
         `対象：合計${c.totalPeople}名（子ども${state.kids} / 幼児${state.toddlers}）`,
-        `作成袋数：${c.totalBags}袋（予備${c.extraBags}袋込）｜買い方：${c.modeConf.label}`,
-        `1袋構成：${c.piecesPerBag}品・実費 約${Math.round(c.costPerBag).toLocaleString()}円（目標${state.budgetPerBag}円）`,
+        `作成袋数：${c.totalBags}袋（予備${c.extraBags}袋込）｜買い方：${BUY_MODE_LABEL[state.buyMode]}`,
+        `1袋構成：計${c.snackRows.length}品（大${c.sizeCounts.L}・中${c.sizeCounts.M}・小${c.sizeCounts.S}／各1個ずつ）`,
         `推奨OPP袋サイズ：${c.oppSpec.label}`,
-        `合計予算の目安：${fmtYen(c.totalCost)}（${c.totalPeople}名割 約${Math.round(c.costPerPerson).toLocaleString()}円）`,
+        `予算状況：合計 ${fmtYen(c.totalCost)} ／ 予算 ${fmtYen(c.targetBudget)}（${remainTxt}）`,
         ``
       ];
-      c.categories.forEach(cat => {
-        lines.push(`■ ${cat.title}`);
-        cat.items.forEach(it => {
-          const mark = state.checkedItems.has(it.id) ? '☑' : '☐';
-          const unitInfo = it.unitPriceText ? ` / ${it.unitPriceText}` : '';
-          const qtyExtra = it.qtyNote ? `（${it.qtyNote}）` : '';
-          const perBagTxt = it.perBagCount ? ` [1袋${it.perBagCount}個]` : '';
-          lines.push(`${mark} ${it.name}${perBagTxt}：${it.qtyNum.toLocaleString()}${it.qtyUnit}${qtyExtra}（予算目安 ${fmtYen(it.price)}${unitInfo}）`);
+      if (c.snackRows.length > 0) {
+        lines.push('■ お菓子・飲み物（1人1個ずつ）');
+        c.snackRows.forEach(r => {
+          const m = r.metrics;
+          const mark = state.checkedItems.has(r.uid) ? '☑' : '☐';
+          const sz = r.size === 'L' ? '大' : (r.size === 'M' ? '中' : '小');
+          const unitInfo = m.unitPriceText ? ` / ${m.unitPriceText}` : '';
+          const qtyExtra = m.qtyNote ? `（${m.qtyNote}）` : '';
+          lines.push(`${mark} [${sz}] ${r.name}：${m.buyQty.toLocaleString()}${m.qtyUnit}${qtyExtra}（予算目安 ${fmtYen(m.totalPrice)}${unitInfo}）`);
         });
         lines.push('');
-      });
+      }
+      if (c.wrapRows.length > 0) {
+        lines.push('■ ラッピング資材（100均基準）');
+        c.wrapRows.forEach(w => {
+          const mark = state.checkedItems.has(w.id) ? '☑' : '☐';
+          const unitInfo = w.unitPriceText ? ` / ${w.unitPriceText}` : '';
+          const qtyExtra = w.qtyNote ? `（${w.qtyNote}）` : '';
+          lines.push(`${mark} ${w.name}：${w.qtyNum.toLocaleString()}${w.qtyUnit}${qtyExtra}（予算目安 ${fmtYen(w.price)}${unitInfo}）`);
+        });
+        lines.push('');
+      }
       if (state.toddlers > 0) {
         lines.push(`※幼児${state.toddlers}名あり：硬い飴・ガム・ナッツ類を避けると安心です`);
       }
@@ -3102,7 +3987,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     // Initial Run
-    calculate();
+    rebuildAutoPlan();
   </script>
 </body>
 </html>
